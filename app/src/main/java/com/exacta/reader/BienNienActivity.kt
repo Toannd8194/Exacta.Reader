@@ -168,6 +168,8 @@ class BienNienActivity : TabActivity() {
                 "Pháp bảo luyện qua sáu giai đoạn, từ phôi liệu tới thành hình; khai lô theo phẩm: nhiệm vụ đọc, điều kiện hoặc tụ linh, kiếp phá lô; Home cân lại ô pháp bảo."),
             Era("4.2", "Bách Luyện Thành Cương",
                 "Mỗi phẩm luyện ra thanh kiếm riêng qua sáu giai đoạn; mọi icon trong app vẽ lại thành pixel đen trắng trên lưới 64."),
+            Era("4.2.1", "Linh Quang Nội Uẩn",
+                "Từ giai đoạn 4 bảo vật không còn là kiếm mà là bảo phôi chung, càng về sau càng hoàn mỹ; mọi icon vẽ lại theo chuẩn icon pháp bảo: pixel có khối, sáu sắc xám."),
         )
     }
 }

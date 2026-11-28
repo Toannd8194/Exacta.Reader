@@ -14,9 +14,11 @@ and the stages:
     1 Phôi liệu      the grade's own ore over the fire
     2 Luyện hỏa      the ore molten into one drop
     3 Đúc phôi       the blank of a blade, hot, a tang below
-    4 Khắc trận văn  the blade in its metal, runes cut along it, a rough guard
-    5 Khai phong     the edge ground bright, guard and grip in place, sparks flying
-    6 Thành hình     the sword whole, waiting for its furnace to be opened
+    4 Khắc trận văn  a rough block of the grade's matter over a circle of runes, runes cut into it
+    5 Uẩn linh       the block cut into a jewel, set in a cradle of the grade's metal, light round it
+    6 Thành hình     the treasure whole, sealed in its own light on a richer cradle, rays round it
+
+(4.2.1: from the fourth stage no sword: the core may open into any treasure.)
 
     python tools/luyen_bao.py            writes art_stage_<grade>_<stage> into res/drawable-nodpi
     python tools/luyen_bao.py out.png    a preview sheet only
@@ -286,48 +288,201 @@ def stage3(grade):
     return c.image()
 
 
+# --- Stages 4 – 6: the treasure's core, any shape it may open into ---------------------------------
+# 4.2.1: from the fourth stage the blank is no sword: a core of the grade's own matter, worked in three
+# steps from a rough block on a circle of runes to a jewel in its cradle to a treasure sealed in its
+# own light, each grade a little richer than the one below.
+
+class Core:
+    def __init__(self, mat, mat2=None, metal=4, prongs=2, halo=None, rays=0, curls=False, lotus=False, ghost=False, runes=8):
+        self.mat, self.mat2, self.metal, self.prongs, self.halo = mat, mat2, metal, prongs, halo
+        self.rays, self.curls, self.lotus, self.ghost, self.runes = rays, curls, lotus, ghost, runes
+
+
+CORES = [
+    Core(mat=0, metal=4, prongs=2, halo=None, rays=4, runes=0),
+    Core(mat=2, metal=2, prongs=3, halo=8, rays=4),
+    Core(mat=3, metal=9, prongs=3, halo=3, rays=6, curls=True),
+    Core(mat=5, metal=9, prongs=4, halo=5, rays=8, curls=True),
+    Core(mat=6, mat2=7, metal=7, prongs=4, halo=8, rays=8),
+    Core(mat=10, metal=9, prongs=0, halo=10, rays=8, lotus=True, ghost=True, runes=9),
+]
+
+
+def rune_circle(c, k, cy=108, rx=46, ry=14):
+    """The circle of runes on the ground the core floats over."""
+    mat = k.runes if k.runes else 0
+    lay = K.Layer(mat)
+    ring = K.ellipse_mask(64, cy, rx, ry) & ~K.ellipse_mask(64, cy, rx - 6, ry - 5)
+    lay.put(ring, 0.8 if k.runes else 0.5)
+    c.paste(lay)
+    for j in range(6):
+        ang = j * math.pi / 3 + 0.3
+        x, y = 64 + (rx - 3) * math.cos(ang), cy + (ry - 2.5) * math.sin(ang)
+        d = K.Layer(mat)
+        d.put(K.ellipse_mask(x, y, 3.5, 3.5), 0.97 if k.runes else 0.15)
+        c.paste(d)
+
+
+def gem_mask(cx, cy, r):
+    return K.poly_mask(K._octagon(cx - r, cy - r, cx + r, cy + r, r * 0.42))
+
+
+def core_layer(k, cx, cy, r, polish):
+    """The core: a rough block (polish 0), a cut jewel (1), a jewel lit from within (2)."""
+    if polish == 0:
+        pts = [(cx - r, cy + r * 0.3), (cx - r * 0.6, cy - r * 0.8), (cx + r * 0.5, cy - r * 0.9), (cx + r, cy - r * 0.1),
+               (cx + r * 0.7, cy + r * 0.8), (cx - r * 0.4, cy + r)]
+        lay = K.rock(pts, albedo=0.95, seed=7 + k.mat, cells=5, tilt=0.7, cracks=0.2, dome=12, mat=k.mat)
+        if k.mat2 is not None:
+            dark = lay.a & (K.XX + 0.5 > cx + 4 * np.sin((K.YY - cy) / 6))
+            lay.put(dark, lay.v * 0.6 + 0.1, mat=k.mat2)
+        return lay
+    m = gem_mask(cx, cy, r)
+    _, nx, ny, nz, n = K._sphere(cx, cy, r * 1.08)
+    v = K.shade(n, 0.82, spec=1.0 + 0.5 * polish, shin=36, trans=0.5, amb=0.28 + 0.12 * polish)
+    # The cut: a table on top lit bright, the facets below it a step darker.
+    table = K.poly_mask(K._octagon(cx - r * 0.55, cy - r * 0.55, cx + r * 0.3, cy + r * 0.1, r * 0.22))
+    v = np.where(table, np.maximum(v, 0.92), v)
+    lower = m & (K.YY + 0.5 > cy + r * 0.35)
+    v = np.where(lower, v * 0.8, v)
+    lay = K.Layer(k.mat)
+    lay.put(m, np.clip(v, 0, 1))
+    if k.mat2 is not None:
+        a = math.radians(24)
+        X = nx * math.cos(a) + ny * math.sin(a)
+        Y = -nx * math.sin(a) + ny * math.cos(a)
+        up = X ** 2 + (Y + 0.5) ** 2 < 0.25
+        down = X ** 2 + (Y - 0.5) ** 2 < 0.25
+        dark = ((X > 0) & ~down) | up
+        dark = np.where(X ** 2 + (Y + 0.5) ** 2 < 0.045, False, dark)
+        dark = np.where(X ** 2 + (Y - 0.5) ** 2 < 0.045, True, dark)
+        lay.put(m & dark, np.clip(v * 0.5 + 0.1, 0, 1), mat=k.mat2)
+        lay.put(m & ~dark, np.clip(np.maximum(v, 0.55), 0, 1), mat=k.mat)
+    if k.lotus:
+        rr = np.hypot(K.XX + 0.5 - cx, K.YY + 0.5 - cy)
+        th = np.arctan2(K.YY + 0.5 - cy, K.XX + 0.5 - cx)
+        sw = (np.cos(2 * (th - 1.4 * np.log(rr + 1))) > 0.6) & (rr < r * 0.75)
+        lay.v = np.where(sw & m, lay.v * 0.7, lay.v)
+    if polish >= 2:
+        # Lit from within: a star of light in the heart of it.
+        glint = (K.line_mask([(cx - 6, cy - 2), (cx + 6, cy - 2)], 4) | K.line_mask([(cx, cy - 8), (cx, cy + 4)], 4)) & m
+        lay.v[glint] = 1.0
+    return lay
+
+
+def cradle_front(c, k, cx, cy, r, rich):
+    """What holds the jewel, in front of it: a cup of the grade's metal, its claws, a stem and a base."""
+    if k.lotus:
+        n = 4 if rich else 2
+        for j in range(n):
+            side = -1 if j % 2 == 0 else 1
+            reach = 18 + 8 * (j // 2)
+            tip = (cx + side * (r + reach * 0.6), cy + r * 0.2 - 4 * (j // 2))
+            c.paste(K._gold(K._petal((cx + side * 4, cy + r + 6), tip, 9, 0.25 * side)), ghost=(side > 0 and rich))
+        c.paste(K._gold([(cx - 9, cy + r + 4), (cx + 9, cy + r + 4), (cx + 7, cy + r + 12), (cx + 18, cy + r + 20), (cx - 18, cy + r + 20), (cx - 7, cy + r + 12)]))
+        return
+    metal = K.Layer(k.metal)
+    alb = 0.7
+    # The cup: a thin crescent holding the jewel's foot, two short claws at its rim.
+    cup = K.ellipse_mask(cx, cy + r * 0.8, r * 0.85, r * 0.36) & ~K.ellipse_mask(cx, cy + r * 0.5, r * 0.78, r * 0.4)
+    metal.put(cup, np.clip(K.shade(K.norm(np.stack([(K.XX - cx) / r, -0.3 * np.ones_like(K.XX), np.ones_like(K.XX)], -1)), alb, spec=0.9, shin=20), 0, 1))
+    for side in (-1, 1):
+        metal.put(K.line_mask([(cx + side * r * 0.82, cy + r * 0.62), (cx + side * r * 0.98, cy + r * 0.2)], 4), 0.85)
+    # Stem and base; a second step and ornaments when rich.
+    sy = cy + r + 2
+    metal.facet([(cx - 5, sy), (cx + 5, sy), (cx + 5, sy + 8), (cx - 5, sy + 8)], K.norm([-0.3, -0.2, 0.9]), alb, spec=0.6, shin=16)
+    metal.facet([(cx - 16, sy + 8), (cx + 16, sy + 8), (cx + 20, sy + 15), (cx - 20, sy + 15)], K.norm([-0.2, -0.6, 0.8]), alb, spec=0.8, shin=20)
+    if rich:
+        metal.facet([(cx - 24, sy + 15), (cx + 24, sy + 15), (cx + 28, sy + 21), (cx - 28, sy + 21)], K.norm([-0.1, -0.3, 0.95]), alb * 0.85, spec=0.6, shin=20)
+        if k.curls:
+            for side in (-1, 1):
+                metal.put(K.ellipse_mask(cx + side * 30, sy + 12, 5, 5), 0.8)
+    c.paste(metal)
+    if rich and k.metal == 9:
+        jewels = K.Layer(k.mat)
+        for x in (cx - 12, cx + 12):
+            jewels.put(K.ellipse_mask(x, sy + 18, 2.6, 2.6), 0.9)
+        c.paste(jewels, line=False)
+
+
+def halo(c, k, cx, cy, r, solid):
+    if k.halo is None:
+        return
+    lay = K.Layer(k.halo)
+    lay.put(K.ellipse_mask(cx, cy, r + 10, r + 10) & ~K.ellipse_mask(cx, cy, r + 5, r + 5), 0.8)
+    c.paste(lay, line=False, ghost=not solid)
+
+
+def rays(c, k, cx, cy, r):
+    if k.halo is None or not k.rays:
+        return
+    for j in range(k.rays):
+        ang = j * 2 * math.pi / k.rays - math.pi / 2
+        far = r + (28 if j % 2 == 0 else 21)
+        p0 = (cx + (r + 13) * math.cos(ang), cy + (r + 13) * math.sin(ang))
+        p1 = (cx + far * math.cos(ang), cy + far * math.sin(ang))
+        lay = K.Layer(k.halo)
+        lay.put(K.line_mask([p0, p1], 4), 0.95)
+        c.paste(lay)
+
+
+def paste_core(c, lay, ghost):
+    if not ghost:
+        c.paste(lay)
+        return
+    far = lay.a & (K.XX + 0.5 > 72)
+    g = K.Layer()
+    g.v, g.m, g.a = lay.v.copy(), lay.m.copy(), far
+    lay.a = lay.a & ~far
+    c.paste(lay)
+    c.paste(g, ghost=True)
+
+
 def stage4(grade):
-    g = GRADES[grade]
+    """Khắc trận văn: a rough block of the grade's matter over a circle of runes, runes cut into it."""
+    k = CORES[grade]
     c = K.Canvas()
-    fire(c, cx=74, h=18, w=34)
-    tang = K.Layer(4)
-    tang.facet([at(0.04, -5), at(0.21, -5), at(0.21, 5), at(0.04, 5)], K.norm([-0.2, -0.3, 0.9]), 0.55, spec=0.2, shin=10)
-    c.paste(tang)
-    blade(c, g, albedo=(0.72, 0.42), ridge=False, ghost=g.ghost)
-    guard(c, g, rough=True)
-    marks = K.Layer(g.runes if g.runes is not None else 0)
-    ts = (0.38, 0.5, 0.62, 0.74, 0.86)[:max(1, g.rune_n)] if g.runes is not None else (0.42, 0.58, 0.74)
-    for t in ts:
-        if g.runes is not None:
-            marks.put(K.line_mask([at(t, -4), at(t + 0.03, 0), at(t, 4)], 4), 0.95)
-        else:
-            marks.put(K.ellipse_mask(*at(t, -3), 2.5, 2.5), 0.25)       # hammer dents in plain iron
-    marks.a &= c.a & (T_AT > 0.3)
-    c.paste(marks, line=False)
-    if g.sparkle:
-        c.sparkle(112, 44, 5, mat=g.sparkle)
+    rune_circle(c, k)
+    lay = core_layer(k, 64, 56, 26, 0)
+    marks = K.line_mask([(50, 46), (56, 54), (50, 62)], 4) | K.line_mask([(70, 44), (76, 52), (70, 60)], 4) | K.line_mask([(58, 70), (70, 70)], 4)
+    if k.runes:
+        lay.put(marks & lay.a, 0.97, mat=k.runes)
+    else:
+        lay.v[marks & lay.a] = 0.15
+    paste_core(c, lay, k.ghost)
+    if grade:
+        c.sparkle(108, 26, 5, mat=k.halo or 0)
     return c.image()
 
 
 def stage5(grade):
-    g = GRADES[grade]
+    """Uẩn linh: the block cut into a jewel, set in its cradle, a breath of light round it."""
+    k = CORES[grade]
     c = K.Canvas()
-    blade(c, g, ghost=g.ghost)
-    grip(c, g)
-    guard(c, g)
-    sparks(c)
+    cx, cy, r = 64, 50, 22
+    halo(c, k, cx, cy, r, solid=False)
+    paste_core(c, core_layer(k, cx, cy, r, 1), k.ghost)
+    cradle_front(c, k, cx, cy, r, rich=False)
+    if grade:
+        c.sparkle(106, 22, 5, mat=k.halo or 0)
     return c.image()
 
 
 def stage6(grade):
-    g = GRADES[grade]
+    """Thành hình: the treasure whole, sealed in its own light on a richer cradle, waiting to be opened."""
+    k = CORES[grade]
     c = K.Canvas()
-    blade(c, g, ghost=g.ghost)
-    grip(c, g)
-    guard(c, g)
-    finish(c, g, grade)
-    if g.sparkle:
-        c.sparkle(108, 46, 6, mat=g.sparkle)
+    cx, cy, r = 64, 46, 24
+    rays(c, k, cx, cy, r)
+    halo(c, k, cx, cy, r, solid=True)
+    paste_core(c, core_layer(k, cx, cy, r, 2), k.ghost)
+    cradle_front(c, k, cx, cy, r, rich=True)
+    c.sparkle(16, 18, 6, mat=k.halo or 0)
+    c.sparkle(114, 16, 5, mat=k.halo or 0)
+    if grade >= 3:
+        c.sparkle(116, 84, 4, mat=k.halo or 0)
+        c.sparkle(12, 80, 4, mat=k.halo or 0)
     return c.image()
 
 

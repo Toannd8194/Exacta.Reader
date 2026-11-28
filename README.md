@@ -4,7 +4,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Van-Quyen-Tien-Do-4.2.apk`](dist/Van-Quyen-Tien-Do-4.2.apk) (chép vào máy rồi cài; cài đè lên bản cũ được). Từ bản 0.3, mỗi bản APK được giữ lại trong `dist/` với tên phiên bản.
+Tải bản cài: [`dist/Van-Quyen-Tien-Do-4.2.1.apk`](dist/Van-Quyen-Tien-Do-4.2.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được). Từ bản 0.3, mỗi bản APK được giữ lại trong `dist/` với tên phiên bản.
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`dist/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](dist/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -23,6 +23,23 @@ Bản thiết kế phần hai (sáu giới sau Lục Giới Môn, lộ trình 2.
 
 Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các (3.1 – 3.4):
 [`docs/Ke-hoach-nang-cap-cong-phap.md`](docs/Ke-hoach-nang-cap-cong-phap.md).
+
+## Bản 4.2.1 · Linh Quang Nội Uẩn
+
+- **Luyện bảo không còn là kiếm**: ba giai đoạn đầu giữ nguyên (khoáng thạch trên lửa, giọt nóng chảy, phôi nóng). Từ
+  giai đoạn 4 là một **bảo phôi** chung, khai lô ra hình gì cũng được, càng về sau càng hoàn mỹ:
+  - Khắc trận văn: khối thô bằng chất của phẩm, trận văn khắc lên, lơ lửng trên vòng trận.
+  - **Uẩn linh** (thay cho «Khai phong», vốn là mài lưỡi kiếm): khối đã cắt thành bảo thạch, đặt trên đài, quanh có linh
+    quang mờ.
+  - Thành hình: bảo thạch sáng từ bên trong, trên đài hai tầng, hào quang và tia sáng quanh.
+  - Mỗi phẩm khác một chút: Hoàng sắt xám đài sắt; Huyền tinh thiết; Địa hồng ngọc đài vàng; Thiên lửa đài vàng cuộn mây;
+    Âm Dương bảo thạch Thái Cực; Hỗn Độn ngọc hỗn độn nửa thực nửa hư trên đài sen vàng.
+- **Icon theo chuẩn icon Pháp bảo**: bộ pixel đen trắng của 4.2 thay bằng bộ vẽ lại từng cái (`tools/icon_art.py`), mỗi icon
+  là một vật có khối, viền tối, đổ sáng từ trên trái, hiện bằng sáu sắc xám như icon Pháp bảo: cửa đá dán phù (bế quan),
+  quyển trục (công pháp), đan đỉnh, lò luyện có lửa, núi có đường lên (Tiên lộ), cửa trăng trong núi (động phủ), cổng
+  tông môn, cung điện ba tầng, mây sấm, thẻ ngọc (đạo hiệu), lịch có trăng (niên kỷ)… và mười dấu cảnh giới (xoáy khí, đài
+  trúc cơ, kim đan, nguyên anh trên sen, ngọn lửa thần, hư không, Thái Cực, pháp luân, phi thăng qua mây sấm, sao tiên).
+- versionCode 421.
 
 ## Bản 4.2 · Bách Luyện Thành Cương
 
@@ -43,7 +60,7 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 ## Bản 4.1 · Lô Hỏa Thuần Thanh
 
 - **Sáu giai đoạn luyện bảo**: mỗi 20% chữ của một ô lò lên một giai đoạn: Phôi liệu, Luyện hỏa, Đúc phôi, Khắc trận văn,
-  Khai phong; đủ chữ là **Thành hình**. Mỗi ô lò (cả ô sách lẫn ô khoáng thạch) hiện chính pháp bảo đang luyện ở giai đoạn
+  Khai phong (từ 4.2.1: Uẩn linh); đủ chữ là **Thành hình**. Mỗi ô lò (cả ô sách lẫn ô khoáng thạch) hiện chính pháp bảo đang luyện ở giai đoạn
   của nó, vẽ pixel cùng phong cách khoáng thạch (`tools/luyen_bao.py`), thay cho bìa sách.
 - **Khai lô theo phẩm**: thành hình chưa phải xuất thế.
   - Hoàng phẩm (phàm binh): thành hình là xuất thế ngay.
@@ -617,6 +634,7 @@ Bước đầu của bản thiết kế nâng cấp: người tu có thân, có 
   | 4.0 | Hỗn Nguyên Nhất Khí | Hồng Hoang, Vong Xuyên, Thư Hải mở cửa; sứ giả, hỗn nguyên khí, Quy Nhất: phần hai viên mãn |
   | 4.1 | Lô Hỏa Thuần Thanh | Sáu giai đoạn luyện bảo, khai lô theo phẩm (nhiệm vụ, điều kiện hoặc tụ linh, kiếp), Home cân lại ô pháp bảo |
   | 4.2 | Bách Luyện Thành Cương | Thanh kiếm riêng cho mỗi phẩm qua sáu giai đoạn; mọi icon pixel đen trắng lưới 64 |
+  | 4.2.1 | Linh Quang Nội Uẩn | Bảo phôi chung từ giai đoạn 4 (Uẩn linh thay Khai phong); icon vẽ lại theo chuẩn icon Pháp bảo |
 
 - **Tối ưu**: các nét chữ và nét viền của giao diện được tạo một lần thay vì mỗi lần vẽ; mã hình vẽ được tra một lần
   rồi nhớ; bỏ hình lò cũ không còn dùng. Luật tu tiên (Cài đặt › Tu tiên) viết lại theo luật hiện tại.

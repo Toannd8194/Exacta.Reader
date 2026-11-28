@@ -448,7 +448,7 @@ class Ink(private val context: Context, width: Int) {
 
     /** A drawable icon (res/drawable-nodpi/ic_<name>.png), drawn black. */
     fun icon(c: Canvas, name: String, x: Float, y: Float, size: Float, color: Int = Color.BLACK) {
-        // 3.6, 4.2: an icon in black-and-white pixel art (icart_<name>) keeps its drawing; only a white one is tinted (ic_<name>).
+        // 3.6, 4.2.1: an icon drawn as pixel art in greys (icart_<name>, tools/icon_art.py) keeps its drawing; only a white one is tinted (ic_<name>).
         if (color == Color.BLACK) {
             val art = drawable("icart_$name")
             if (art != 0) {

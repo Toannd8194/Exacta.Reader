@@ -5,7 +5,7 @@ import com.exacta.reader.game.Treasure
 
 /**
  * 4.1 Khai lô: a treasure takes form in six stages (Phôi liệu, Luyện hỏa, Đúc phôi, Khắc trận văn,
- * Khai phong at each fifth of its words, Thành hình at the end), then the furnace must be opened, and
+ * Uẩn linh at each fifth of its words, Thành hình at the end), then the furnace must be opened, and
  * the rarer the treasure, the harder:
  *
  *  - Hoàng phẩm (phàm binh): formed is done, it comes out at once.
@@ -16,7 +16,7 @@ import com.exacta.reader.game.Treasure
  *    long enough held to its end.
  */
 object KhaiLo {
-    val STAGES = arrayOf("Phôi liệu", "Luyện hỏa", "Đúc phôi", "Khắc trận văn", "Khai phong", "Thành hình")
+    val STAGES = arrayOf("Phôi liệu", "Luyện hỏa", "Đúc phôi", "Khắc trận văn", "Uẩn linh", "Thành hình")
 
     /** Ore phases after the forming. */
     const val TASK = 1

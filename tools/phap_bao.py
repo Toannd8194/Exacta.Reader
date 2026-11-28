@@ -2,7 +2,7 @@
 
     art_crystal.png   in colour, pixel art on the 32 grid of the ores (the empty furnace, the empty
                       Bảo khố, Home); the name is kept so every place that showed the crystal shows it
-    (the icon of Pháp bảo is this drawing in black-and-white pixel art: tools/icon_pixel.py)
+    (the icon of Pháp bảo is this drawing in six greys: tools/icon_art.py)
 
     python tools/phap_bao.py            writes art_crystal into res/drawable-nodpi
     python tools/phap_bao.py out.png    a preview sheet only
@@ -152,7 +152,7 @@ def main():
         sheet.save(sys.argv[1])
         return
     a.save(os.path.join(RES, "art_crystal.png"))
-    # 4.2: the icons (icart_phapbao, ic_phapbao) are made from this drawing by tools/icon_pixel.py.
+    # 4.2.1: the icons (icart_phapbao, ic_phapbao) are made from this drawing by tools/icon_art.py.
     print("phap bao")
 
 

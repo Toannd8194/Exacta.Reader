@@ -29,7 +29,6 @@ object Treasure {
         "Hỗn", "Nguyên", "Khí", "Sinh", "Hóa", "Dục", "Âm", "Dương", "Hư",
         "Thiên", "Địa", "Không", "U", "Minh", "Tử", "Long", "Phượng", "Kỳ",
     )
-    private val STAGES = arrayOf("Khoáng thạch", "Luyện hỏa", "Đúc phôi", "Khắc trận văn", "Khai phong", "Xuất thế")
 
     /** Khí linh: the names a treasure's spirit may wake under (kỳ ngộ), and the mark of a forge trial. */
     val SPIRITS = arrayOf("Thông Linh", "Tụ Hồn", "Ẩn Long", "Lưu Quang", "Thiên Ý", "Huyền Âm", "Liệt Dương", "Vô Cực")
@@ -53,8 +52,6 @@ object Treasure {
         val b = branch(seed)
         return if (s.contains(b)) s else "$b $s"
     }
-
-    fun stageName(percent: Int) = STAGES[if (percent >= 100) 5 else (percent / 20).coerceIn(0, 4)]
 
     fun rollTier(random: kotlin.random.Random = kotlin.random.Random): Int {
         var roll = random.nextInt(1000)
