@@ -4,7 +4,7 @@ or two, then shown in six greys. Simple and whole: one object, its light from th
 
     icart_<name>.png   the drawing in six greys (drawn as it is, on paper)
     ic_<name>.png      its silhouette in black on transparency (tinted white on black buttons)
-    realm_<n>.png      the ten realm marks, in the same greys
+    (the ten realm marks are the user's own drawings since 4.4; the ones here are only previewed)
 
     python tools/icon_art.py            writes them all into res/drawable-nodpi
     python tools/icon_art.py out.png    a preview sheet only
@@ -768,9 +768,12 @@ def build():
     for name, im in (("dao_kiem", sword_only().image()), ("phapbao", PB.art())):
         out["icart_" + name] = grey(im)
         out["ic_" + name] = silhouette(im)
-    with grid(64):
-        for i, f in enumerate(REALMS):
-            out["realm_%d" % i] = grey(f().image())
+    # 4.4: the realm marks (realm_0 … realm_9) are the user's own drawings, used as they are; the
+    # realm functions here are kept only for the preview with a path argument.
+    if len(sys.argv) > 1:
+        with grid(64):
+            for i, f in enumerate(REALMS):
+                out["realm_%d" % i] = grey(f().image())
     return out
 
 

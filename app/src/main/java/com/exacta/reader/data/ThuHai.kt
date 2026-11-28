@@ -12,12 +12,12 @@ import org.json.JSONObject
  *  - Thần quốc: each author read through is an island; the islands give tín niệm each week (half the
  *    islands, an island of three books or more counting twice).
  *  - Văn mạch: five authors read through in one genre make an archipelago, and a văn mạch: +3% văn khí.
- *  - Thư các (Hải đồ, Hàn lâm viện, Mặc trì), the factions Hàn Lâm Thư Viện, Thiên Thư Các, Vạn Thư Đảo,
+ *  - Văn các (Hải đồ, Hàn lâm viện, Mặc trì), the factions Hàn Lâm Thư Viện, Thiên Thư Lâu, Vạn Thư Đảo,
  *    the Văn kiếp (three new authors) and the Đại kiếp Thánh Đế (nine).
  */
 object ThuHai : GioiRules {
     override val CHUC_LABEL = "văn bảo"
-    override val SEAT_NAME = "Thư các"
+    override val SEAT_NAME = "Văn các"   // 4.4: «Thư Các» is the app's name now
     override val GREET = "Biển sách không bờ, ngọn hải đăng đầu tiên vừa sáng."
     override val END_LINE = "Vạn ngọn hải đăng cùng sáng, biển sách lặng sóng."
     override val CHUC = arrayOf("Tùng Yên Mặc", "Lang Hào Bút", "Tuyên Chỉ", "Đoan Nghiễn", "Thanh Đồng Trấn Chỉ", "Ngọc Giản", "Thiên Thư", "Hà Đồ", "Lạc Thư")
@@ -38,7 +38,7 @@ object ThuHai : GioiRules {
         "Nơi nâng văn mạch: mỗi cấp, mỗi văn mạch thêm 1% văn khí.",
         "Ao mực mài bút thần: mỗi cấp +1 cấp tiên khí (+1% văn khí).",
     )
-    override val FACTIONS = arrayOf("Hàn Lâm Thư Viện", "Thiên Thư Các", "Vạn Thư Đảo")
+    override val FACTIONS = arrayOf("Hàn Lâm Thư Viện", "Thiên Thư Lâu", "Vạn Thư Đảo")
     override val FACTION_TEXT = arrayOf(
         "Thư viện của bậc hàn lâm, trọng uyên bác. Văn khí +5%.",
         "Gác giữ thiên thư, trọng tín niệm. Tín niệm thêm 3 mỗi tuần.",

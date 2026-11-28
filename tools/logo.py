@@ -1,6 +1,6 @@
-"""Logo of Vạn Quyển Tiên Đồ (3.6), in the pixel art of the ores and the pháp bảo: three books (red,
-blue, gold, their pages showing) laid as steps climbing to a full moon, a cloud under them, two
-sparkles; on a black tile. Vạn quyển, the books; tiên đồ, the way up they make.
+"""Logo of Tiên Thư Các (4.4; Vạn Quyển Tiên Đồ before), pixel art on a 64 grid in the style of the
+icons: a pavilion of books, three roofs high, standing on clouds; its door open on a book shining;
+the full moon behind it, sparks of qi round it; on a tile of night blue.
 
     python tools/logo.py            writes res/drawable-nodpi/logo.png and every launcher icon
     python tools/logo.py out.png    a preview sheet only
@@ -13,87 +13,79 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import icon_art as A  # noqa: E402
 import khoang_thach as K  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "app", "src", "main", "res")
+G = 64
+TILE = (20, 26, 52, 255)
 
-# Paper, for the pages.
-K.RAMPS[12] = [K._hex(c) for c in ["#4a3c30", "#7a654f", "#a99073", "#d3bd98", "#ecdfc2", "#fffaee"]]
-
-
-def book(c, x0, y0, w, h, depth, mat):
-    """A book lying flat: its cover on top, the pages along the front, the spine to the right."""
-    dx, dy = depth, -depth * 0.8
-    lay = K.Layer(mat)
-    # The cover, seen from above.
-    lay.facet([(x0, y0), (x0 + w, y0), (x0 + w + dx, y0 + dy), (x0 + dx, y0 + dy)], K.norm([-0.2, -0.75, 0.6]), 0.9, spec=0.6, shin=16)
-    # The spine, on the right.
-    lay.facet([(x0 + w, y0), (x0 + w + dx, y0 + dy), (x0 + w + dx, y0 + dy + h), (x0 + w, y0 + h)], K.norm([0.8, 0.1, 0.55]), 0.7, spec=0.3, shin=10)
-    # The front edge: a strip of cover above and below the pages.
-    lay.facet([(x0, y0), (x0 + w, y0), (x0 + w, y0 + h), (x0, y0 + h)], K.norm([0.0, 0.2, 0.98]), 0.62, spec=0.2, shin=10)
-    c.paste(lay)
-    pages = K.Layer(12)
-    pm = K.poly_mask([(x0 + 4, y0 + 4), (x0 + w - 1, y0 + 4), (x0 + w - 1, y0 + h - 4), (x0 + 4, y0 + h - 4)])
-    v = np.where(((K.YY - y0).astype(int) // 4) % 2 == 0, 0.95, 0.78)
-    pages.put(pm, v)
-    c.paste(pages, line=False)
-    # A band of gold on the spine.
-    gold = K.Layer(9)
-    gold.put(K.line_mask([(x0 + w + dx * 0.5, y0 + dy * 0.5 + 2), (x0 + w + dx * 0.5, y0 + dy * 0.5 + h - 2)], 4), np.full((K.N, K.N), 0.9))
-    c.paste(gold, line=False)
+# Tiles of the roofs: dark jade green.
+K.RAMPS[15] = [K._hex(c) for c in ["#0b1f26", "#12333a", "#1c4c4f", "#2a6a66", "#4a9184", "#86c2ac"]]
+ROOFS = 15
 
 
 def motif():
-    """The books, the moon and the cloud on a transparent 128 frame (the 32 grid ×4)."""
-    c = K.Canvas()
-    # The moon, glowing, and its halo of qi.
-    halo = K.Layer(8)
-    halo.put(K.ellipse_mask(100, 24, 20, 20) & ~K.ellipse_mask(100, 24, 16, 16), np.full((K.N, K.N), 0.7))
-    c.paste(halo, line=False, ghost=True)
-    moon = K.Layer(9)
-    mm = K.ellipse_mask(100, 24, 13, 13)
-    nx, ny = (K.XX + 0.5 - 100) / 13, (K.YY + 0.5 - 24) / 13
-    nz = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))
-    n = K.norm(np.stack([nx, ny, nz + 1e-3], -1))
-    mv = np.clip(K.shade(n, 1.0, spec=0.4, shin=10, amb=0.55), 0, 1)
-    for (cx, cy, r) in ((95, 21, 3), (105, 28, 2.4), (101, 17, 1.8)):
-        mv = np.where(K.ellipse_mask(cx, cy, r, r), mv * 0.8, mv)
-    moon.put(mm, mv)
-    c.paste(moon)
-    # The cloud under the steps.
-    cl = K.Layer(6)
-    for (x, y, rx, ry) in ((24, 108, 15, 7), (46, 105, 19, 10), (70, 110, 16, 7)):
-        m = K.ellipse_mask(x, y, rx, ry)
-        nx, ny = (K.XX + 0.5 - x) / rx, (K.YY + 0.5 - y) / ry
-        nz = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))
-        cl.put(m, np.clip(K.shade(K.norm(np.stack([nx, ny, nz + 1e-3], -1)), 0.95, spec=0.2, shin=8, amb=0.45), 0, 1))
-    c.paste(cl)
-    # Three books as steps, the lowest first.
-    book(c, 16, 90, 62, 14, 10, 3)       # red
-    book(c, 32, 70, 56, 14, 10, 8)       # blue
-    book(c, 48, 50, 50, 14, 10, 9)       # gold
-    c.sparkle(22, 26, 6, mat=8)
-    c.sparkle(62, 20, 4, mat=8)
-    return c.image()
+    """The pavilion, the moon and the clouds on a transparent 128 frame (the 64 grid ×2)."""
+    with A.grid(G):
+        c = K.Canvas()
+        # The moon and its halo.
+        A.ring(c, 92, 34, 28, 4, A.QI, ghost=True, line=False)
+        A.ball(c, 92, 34, 22, A.GOLD, alb=1.0, spec=0.6)
+        moon = K.Layer(A.GOLD)
+        for (x, y, r) in ((84, 28, 4), (98, 42, 3), (96, 26, 2.5)):
+            moon.put(K.ellipse_mask(x, y, r, r), 0.62)
+        moon.a &= c.a
+        c.paste(moon, line=False)
+        # Clouds behind the foot.
+        A.cloud(c, [(18, 104, 16, 8), (110, 102, 16, 8)])
+        # The base: a terrace of white stone, two steps.
+        A.block(c, 18, 100, 108, 110, 5, A.CLOUD, alb=0.9)
+        A.block(c, 28, 92, 98, 100, 4, A.CLOUD, alb=0.95)
+        # Ground floor: red walls, pillars of gold, the door open on a shining book.
+        A.block(c, 34, 66, 92, 92, 4, A.RUBY, alb=0.8)
+        for x in (38, 84):
+            A.face(c, [(x, 68), (x + 4, 68), (x + 4, 92), (x, 92)], A.GOLD, alb=0.9, line=False)
+        A.face(c, [(52, 92), (52, 74), (56, 70), (70, 70), (74, 74), (74, 92)], A.NIGHT, alb=0.35)
+        glow = K.Layer(A.GOLD)
+        glow.put(K.ellipse_mask(63, 84, 9, 7), 0.95)
+        c.paste(glow, line=False)
+        book = K.Layer(A.PAPER)
+        book.facet([(54, 86), (63, 82), (63, 90), (54, 92)], K.norm([-0.3, -0.4, 0.85]), 1.0, spec=0.3, shin=10)
+        book.facet([(63, 82), (72, 86), (72, 92), (63, 90)], K.norm([0.3, -0.4, 0.85]), 0.85, spec=0.3, shin=10)
+        c.paste(book)
+        A.roof(c, 63, 54, 42, 14, mat=ROOFS)
+        # Upper floor: a smaller hall, a round window, a second roof, the third.
+        A.block(c, 44, 42, 82, 56, 3, A.RUBY, alb=0.8)
+        A.ring(c, 63, 49, 5, 2, A.GOLD, v=0.95)
+        A.roof(c, 63, 30, 32, 12, mat=ROOFS)
+        A.block(c, 52, 22, 74, 32, 2, A.RUBY, alb=0.8)
+        A.roof(c, 63, 10, 20, 12, mat=ROOFS)
+        A.stroke(c, [(63, 2), (63, 10)], A.GOLD, 0.95, w=3)
+        A.ball(c, 63, 3, 2.5, A.GOLD, line=False)
+        # Clouds in front of the foot, sparks of qi.
+        A.cloud(c, [(28, 116, 20, 8), (64, 120, 26, 7), (102, 116, 20, 8)])
+        c.sparkle(16, 20, 6, mat=A.QI)
+        c.sparkle(28, 48, 4, mat=A.QI)
+        c.sparkle(118, 72, 4, mat=A.GOLD)
+        return c.image()
 
 
 def tile(size, shape="square"):
-    """The motif on its black tile, scaled by whole steps of the grid so the pixels stay square."""
+    """The motif on its night-blue tile, scaled by whole steps of the grid when the size allows."""
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     if shape == "circle":
-        d.ellipse([0, 0, size - 1, size - 1], fill=(0, 0, 0, 255))
+        d.ellipse([0, 0, size - 1, size - 1], fill=TILE)
         room = size * 0.74
     else:
-        d.rounded_rectangle([0, 0, size - 1, size - 1], radius=size * 0.22, fill=(0, 0, 0, 255))
+        d.rounded_rectangle([0, 0, size - 1, size - 1], radius=size * 0.22, fill=TILE)
         room = size * 0.86
     m = motif()
-    small = m.resize((32, 32), Image.NEAREST)
-    step = max(1, int(room // 32))
-    art = small.resize((32 * step, 32 * step), Image.NEAREST)
-    if 32 * step < room * 0.8:
-        art = small.resize((int(room), int(room)), Image.NEAREST)
+    small = m.resize((G, G), Image.NEAREST)
+    step = int(room // G)
+    art = small.resize((G * step, G * step), Image.NEAREST) if step >= 1 and G * step >= room * 0.8 else m.resize((int(room), int(room)), Image.LANCZOS)
     o = (size - art.width) // 2
     im.alpha_composite(art, (o, o))
     return im
@@ -102,10 +94,10 @@ def tile(size, shape="square"):
 def foreground(size):
     """The adaptive icon's foreground: the motif inside the safe circle, on transparency."""
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    room = size * 0.6
-    small = motif().resize((32, 32), Image.NEAREST)
-    step = max(1, int(room // 32))
-    art = small.resize((32 * step, 32 * step), Image.NEAREST)
+    room = size * 0.62
+    m = motif()
+    step = int(room // G)
+    art = m.resize((G, G), Image.NEAREST).resize((G * step, G * step), Image.NEAREST) if step >= 1 else m.resize((int(room), int(room)), Image.LANCZOS)
     o = (size - art.width) // 2
     im.alpha_composite(art, (o, o))
     return im

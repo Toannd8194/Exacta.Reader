@@ -555,7 +555,7 @@ class GioiActivity : TabActivity() {
         val pad = 20 * u
         if (q.united()) {
             val text = "Sáu giới vốn là một. Từ ${TuLuyen.GIOI[TienLo.gioi]}, qua ${q.envoys} sứ giả của năm giới kia, đạo hữu nhận đạo hiệu «${QuyNhat.TITLE}». " +
-                "Vạn Quyển Tiên Đồ phần hai viên mãn; cửa Hỗn Độn để ngỏ cho phần ba."
+                "Tiên Thư Các phần hai viên mãn; cửa Hỗn Độn để ngỏ cho phần ba."
             val lines = k.wrap(text, a.width() - 2 * pad, small, 6)
             val r = RectF(a.left, y, a.right, y + 2 * pad + k.lineH(k.big) + 8 * u + lines.size * sl)
             k.card(c, r, selected = true)

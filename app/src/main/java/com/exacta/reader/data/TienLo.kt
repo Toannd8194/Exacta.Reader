@@ -58,7 +58,7 @@ object TienLo {
         arrayOf("Minh Tiên", "Dẫn Hồn Sứ", "Phán Quan", "Minh Quân", "Luân Hồi Sứ", "Bỉ Ngạn Hành Giả", "Minh Hà Chi Chủ", "Luân Hồi Thánh Giả", "Vong Xuyên Minh Đế"),
         arrayOf("Văn Tiên", "Mặc Khách", "Văn Sĩ", "Học Giả", "Đại Nho", "Văn Tông", "Văn Thánh", "Thư Hải Chi Chủ", "Vạn Quyển Thánh Đế"),
     )
-    val SEAT = arrayOf("Thiên Đình", "Ma Cung", "Thiền Viện", "Tổ Địa", "Minh Phủ", "Thư Các")
+    val SEAT = arrayOf("Thiên Đình", "Ma Cung", "Thiền Viện", "Tổ Địa", "Minh Phủ", "Văn Các")
     /** The pháp tắc that answer each giới: an đạo vực holding one «echoes», +5%. */
     val LAWS_OF = arrayOf(intArrayOf(0, 5), intArrayOf(3, 7), intArrayOf(4), intArrayOf(1, 4), intArrayOf(2, 7), intArrayOf(6))
     val TIEU = arrayOf("sơ kỳ", "trung kỳ", "hậu kỳ", "đại viên mãn")

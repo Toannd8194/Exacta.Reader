@@ -121,7 +121,7 @@ class SettingsActivity : TabActivity() {
         )
         else -> {
             val list = mutableListOf(
-                Row("Vạn Quyển Tiên Đồ ${BuildConfigInfo.VERSION} · ${BienNienActivity.CURRENT}", "Đọc vạn quyển, tu thành tiên đồ · máy đọc e-ink Android", null),
+                Row("Tiên Thư Các ${BuildConfigInfo.VERSION} · ${BienNienActivity.CURRENT}", "Gác sách của người tu tiên · máy đọc e-ink Android", null),
                 Row("Biên niên phát triển", "Từ Exacta.OS trên Xteink X4 · ${BienNienActivity.COUNT} thế hệ, nay là ${BienNienActivity.CURRENT}") { startActivity(android.content.Intent(this, BienNienActivity::class.java)) },
                 Row("Sao lưu dữ liệu", "Chép tiến độ, tu vi, pháp bảo, đạo hiệu vào ExactaReader/backup") { backup() },
                 Row("Khôi phục từ bản sao lưu", "Thay toàn bộ dữ liệu bằng một bản sao lưu") { restore() },

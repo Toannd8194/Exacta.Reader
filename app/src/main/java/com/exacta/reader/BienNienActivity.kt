@@ -8,7 +8,7 @@ import com.exacta.reader.ui.TabActivity
 
 /**
  * Biên niên: how the app came to be. Tab one is its former life, Exacta.OS on the Xteink X4; tab two
- * the generations of Vạn Quyển Tiên Đồ, each with a name of its own, from Nhất Quyển Sơ Khai to Vạn Pháp Quy Nhất.
+ * the generations of Tiên Thư Các (Vạn Quyển Tiên Đồ until 4.4), each with a name of its own, from Nhất Quyển Sơ Khai to Vạn Pháp Quy Nhất.
  */
 class BienNienActivity : TabActivity() {
     private class Era(val name: String, val title: String, val text: String)
@@ -172,6 +172,8 @@ class BienNienActivity : TabActivity() {
                 "Từ giai đoạn 4 bảo vật không còn là kiếm mà là bảo phôi chung, càng về sau càng hoàn mỹ; mọi icon vẽ lại theo chuẩn icon pháp bảo: pixel có khối, sáu sắc xám."),
             Era("4.3", "Ngọc Thiêm Ký Lộ",
                 "Đánh dấu trang bằng ấn giữ góc phải; lò không còn kẹt (tự nạp vừa sức, điều kiện vừa tầm, phong ấn pháp bảo); kiếp phá lô hỏng chỉ độ lại kiếp; nút popup to hơn; dấu cảnh giới vẽ lại nét hơn."),
+            Era("4.4", "Tiên Thư Khai Các",
+                "Đổi tên thành Tiên Thư Các; logo pixel gác sách ba tầng trên mây dưới trăng; mười dấu cảnh giới là tranh của chính đạo hữu."),
         )
     }
 }
