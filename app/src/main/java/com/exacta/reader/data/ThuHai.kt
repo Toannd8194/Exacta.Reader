@@ -75,8 +75,21 @@ object ThuHai : GioiRules {
 
     class Island(val author: String, val books: List<Book>, val genre: String)
 
-    /** The thần quốc: each author read through, with the books read through, largest first. */
-    fun islands(): List<Island> = Store.books.values.filter { it.finishDay >= 0 && it.author.isNotBlank() }
+    private var islandKey = Long.MIN_VALUE
+    private var islandCache: List<Island> = emptyList()
+
+    /** The thần quốc, kept until a book is read through or its author changes (4.3: not counted again each page). */
+    fun islands(): List<Island> {
+        var key = Store.books.size.toLong()
+        for (b in Store.books.values) if (b.finishDay >= 0) key = key * 31 + b.finishDay + b.author.hashCode() + b.genre.hashCode()
+        if (key != islandKey) {
+            islandCache = makeIslands()
+            islandKey = key
+        }
+        return islandCache
+    }
+
+    private fun makeIslands(): List<Island> = Store.books.values.filter { it.finishDay >= 0 && it.author.isNotBlank() }
         .groupBy { NhatKy.key(it.author) }
         .map { (_, bs) -> Island(bs.first().author.trim(), bs.sortedBy { it.finishDay }, bs.flatMap { it.genres() }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key ?: "") }
         .sortedWith(compareByDescending<Island> { it.books.size }.thenBy { it.author.lowercase() })

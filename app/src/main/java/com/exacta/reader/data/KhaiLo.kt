@@ -27,22 +27,30 @@ object KhaiLo {
     val TASK_MIN = intArrayOf(0, 15, 20, 25, 30, 30)
     val TL_MINUTES = intArrayOf(0, 0, 0, 60, 75, 90)
 
-    class Cond(val tier: Int, val text: String, val met: () -> Boolean)
+    /**
+     * A condition, and when it is fair to ask it (4.3): only of one who is near it already, so a
+     * treasure formed early is not held for months; the quiet heart is always fair.
+     */
+    class Cond(val tier: Int, val text: String, val fair: () -> Boolean = { true }, val met: () -> Boolean)
 
     val CONDS = listOf(
         Cond(3, "Cảnh giới từ Trúc Cơ") { Store.realmCap >= 1 },
         Cond(3, "Đã thức tỉnh linh căn") { DaoPhap.awakened() },
-        Cond(3, "Đã bái nhập tông môn") { TongMon.joined() },
+        Cond(3, "Đã bái nhập tông môn", { DaoPhap.awakened() }) { TongMon.joined() },
         Cond(3, "Tâm ma dưới 30") { TuLuyen.tamMa < 30 },
-        Cond(4, "Cảnh giới từ Nguyên Anh") { Store.realmCap >= 3 },
-        Cond(4, "Đệ tử nội môn trở lên") { TongMon.joined() && TongMon.rank() >= 1 },
-        Cond(4, "Đã bước lên tiên lộ") { DaoLo.way >= 0 },
-        Cond(4, "Công pháp đang vận từ tầng 5") { DaoPhap.activeDef() != null && DaoPhap.tang() >= 5 },
-        Cond(5, "Cảnh giới từ Luyện Hư") { Store.realmCap >= 5 },
-        Cond(5, "Chân truyền trở lên") { TongMon.joined() && TongMon.rank() >= 2 },
-        Cond(5, "Công pháp đang vận tầng 9") { DaoPhap.activeDef() != null && DaoPhap.tang() >= 9 },
+        Cond(4, "Cảnh giới từ Nguyên Anh", { Store.realmCap >= 2 }) { Store.realmCap >= 3 },
+        Cond(4, "Đệ tử nội môn trở lên", { TongMon.joined() }) { TongMon.joined() && TongMon.rank() >= 1 },
+        Cond(4, "Đã bước lên tiên lộ", { Store.realmCap >= 1 }) { DaoLo.way >= 0 },
+        Cond(4, "Công pháp đang vận từ tầng 5", { DaoPhap.activeDef() != null }) { DaoPhap.activeDef() != null && DaoPhap.tang() >= 5 },
+        Cond(5, "Cảnh giới từ Luyện Hư", { Store.realmCap >= 4 }) { Store.realmCap >= 5 },
+        Cond(5, "Chân truyền trở lên", { TongMon.joined() && TongMon.rank() >= 1 }) { TongMon.joined() && TongMon.rank() >= 2 },
+        Cond(5, "Công pháp đang vận tầng 9", { DaoPhap.activeDef() != null && DaoPhap.tang() >= 5 }) { DaoPhap.activeDef() != null && DaoPhap.tang() >= 9 },
         Cond(5, "Tâm ma dưới 10") { TuLuyen.tamMa < 10 },
     )
+
+    /** The highest grade the forge takes in by itself: one whose furnace can be opened from here (4.3). */
+    val AUTO_REALM = intArrayOf(0, 0, 0, 1, 3, 4)
+    fun fits(tier: Int) = Store.realmCap >= AUTO_REALM[tier.coerceIn(0, 5)]
 
     var rng: kotlin.random.Random = kotlin.random.Random.Default
 
@@ -51,7 +59,11 @@ object KhaiLo {
 
     fun stageName(o: Ore) = STAGES[stage(o) - 1]
 
-    fun pickCond(tier: Int): Int = CONDS.indices.filter { CONDS[it].tier == tier.coerceIn(3, 5) }.let { it[rng.nextInt(it.size)] }
+    fun pickCond(tier: Int): Int {
+        val pool = CONDS.indices.filter { CONDS[it].tier == tier.coerceIn(3, 5) }
+        val fair = pool.filter { CONDS[it].fair() }.ifEmpty { pool.filter { "Tâm ma" in CONDS[it].text } }
+        return fair[rng.nextInt(fair.size)]
+    }
 
     fun condText(o: Ore) = CONDS.getOrNull(o.cond)?.text ?: ""
     fun condMet(o: Ore) = o.tuLinh == 2 || (CONDS.getOrNull(o.cond)?.met?.invoke() ?: true)

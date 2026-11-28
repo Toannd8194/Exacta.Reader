@@ -134,8 +134,10 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         topBar = buildTopBar()
         val sheetH = (resources.displayMetrics.heightPixels * 0.56f).toInt()
         sheet = ReaderSheet(this, this).apply { visibility = View.GONE; normalHeight = sheetH }
+        corner = MarkCorner()
         val page = FrameLayout(this).apply {
             addView(container, FrameLayout.LayoutParams(-1, -1))
+            addView(corner, FrameLayout.LayoutParams(Widgets.dp(context, 76), Widgets.dp(context, 76), Gravity.TOP or Gravity.END))
             addView(topBar, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
         }
         flash = View(this).apply {
@@ -353,8 +355,93 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
 
     private var probed = false
 
+    // --- 4.3: marks ------------------------------------------------------------------------------------
+
+    private lateinit var corner: MarkCorner
+    private var pageStart = -1.0
+    private var pageSpan = 0.002          // how much of the book a page holds, learnt from the turns
+
+    /** The page's top right corner: a tap turns the page as the right third does; a long press marks it. */
+    private inner class MarkCorner : View(this@ReaderActivity) {
+        private val ink = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK }
+
+        init {
+            setOnClickListener {
+                input()
+                if (sheet.visibility == View.VISIBLE) hideBars() else turn(forward = !Store.swapTaps)
+            }
+            setOnLongClickListener {
+                input()
+                toggleMark()
+                true
+            }
+        }
+
+        override fun onDraw(c: android.graphics.Canvas) {
+            if (!marked()) return
+            val d = resources.displayMetrics.density
+            val w = 20 * d
+            val h = 34 * d
+            val r = width - 16 * d
+            val path = android.graphics.Path().apply {
+                moveTo(r - w, 0f); lineTo(r, 0f); lineTo(r, h); lineTo(r - w / 2, h - 9 * d); lineTo(r - w, h); close()
+            }
+            c.drawPath(path, ink)
+        }
+    }
+
+    private fun marksHere(): List<com.exacta.reader.data.Mark> {
+        val p = pageStart
+        if (p < 0) return emptyList()
+        return book.marks.filter { it.total >= p - 1e-7 && it.total < p + pageSpan * 0.95 }
+    }
+
+    private fun marked() = marksHere().isNotEmpty()
+
+    private fun toggleMark() {
+        val here = marksHere()
+        val loc = lastLocator ?: return
+        if (here.isNotEmpty()) {
+            book.marks.removeAll(here.toSet())
+            showNotice("Bỏ dấu trang")
+        } else {
+            val total = loc.locations.totalProgression ?: return
+            book.marks.add(com.exacta.reader.data.Mark(loc.toJSON().toString(), total, chapterTitle, Store.today()))
+            book.marks.sortBy { it.total }
+            showNotice("Đã đánh dấu trang")
+        }
+        Store.touch()
+        corner.invalidate()
+        updateFooter()
+    }
+
+    override fun marks(): List<Pair<String, String>> = book.marks.map { m ->
+        m.title.ifBlank { book.title } to "${(m.total * 1000).toInt() / 10.0}%".replace('.', ',')
+    }
+
+    override fun openMark(index: Int) {
+        val m = book.marks.getOrNull(index) ?: return
+        val loc = runCatching { Locator.fromJSON(JSONObject(m.locator)) }.getOrNull() ?: return
+        navigator?.go(loc, animated = false)
+        hideBars()
+    }
+
+    override fun removeMark(index: Int) {
+        if (index !in book.marks.indices) return
+        book.marks.removeAt(index)
+        Store.touch()
+        corner.invalidate()
+        sheet.invalidate()
+    }
+
     private fun onMoved(locator: Locator) {
         input()
+        locator.locations.totalProgression?.let { t ->
+            val d = t - pageStart
+            if (pageTurn && pageStart >= 0 && d > 0 && d < 0.02) pageSpan = pageSpan * 0.7 + d * 0.3
+            pageStart = t
+            if (::corner.isInitialized) corner.invalidate()
+        }
         if (!probed) {
             probed = true
             probe("open")

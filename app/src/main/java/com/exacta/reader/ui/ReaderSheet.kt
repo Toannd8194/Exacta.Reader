@@ -34,10 +34,16 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         fun addFont()
         fun refreshScreen()
         fun close()
+        fun marks(): List<Pair<String, String>>   // 4.3: the pages marked: chapter, where (%)
+        fun openMark(index: Int)
+        fun removeMark(index: Int)
     }
 
     var tab = 1
     private var tocPage = -1
+    var showMarks = false           // 4.3: the contents tab shows the pages marked instead
+    private var markPage = 0
+    private var armedMark = -1
     var rangePick = false          // the contents' page numbers as a grid of chapter ranges
     private var rangePage = 0
     var normalHeight = 0           // the sheet's height for the other tabs; the contents take the screen
@@ -139,7 +145,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             val slot = RectF(m + i * sw, tabTop, m + (i + 1) * sw, tabTop + tabH)
             val icon = 34 * u
             if (i == tab) c.drawRoundRect(k.inset(slot, 8 * u), 14 * u, 14 * u, k.stroke(2.2f))
-            k.icon(c, name, slot.centerX() - icon / 2, slot.centerY() - icon / 2, icon, if (i == tab || i == 4) Color.BLACK else Ink.DARK)
+            k.icon(c, name, slot.centerX() - icon / 2, slot.centerY() - icon / 2, icon)
             if (i == 4) {
                 hits.add(slot) { host.go("home") }
                 continue
@@ -407,8 +413,23 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         hits.add(next) { if (page < pages - 1) { set(page + 1); invalidate() } }
     }
 
-    private fun contents(c: Canvas, k: Ink, panel: RectF) {
+    private fun contents(c: Canvas, k: Ink, whole: RectF) {
         val u = k.u
+        // 4.3: two buttons on top: the contents, or the pages marked.
+        val sw = RectF(whole.left, whole.top, whole.right, whole.top + 52 * u)
+        val half = (sw.width() - 12 * u) / 2
+        val a = RectF(sw.left, sw.top, sw.left + half, sw.bottom)
+        val b = RectF(a.right + 12 * u, sw.top, sw.right, sw.bottom)
+        val n = host.marks().size
+        k.button(c, a, "Mục lục", k.smallBold, selected = !showMarks)
+        k.button(c, b, "Dấu trang · $n", k.smallBold, selected = showMarks)
+        hits.add(a) { if (showMarks) { showMarks = false; armedMark = -1; invalidate() } }
+        hits.add(b) { if (!showMarks) { showMarks = true; rangePick = false; invalidate() } }
+        val panel = RectF(whole.left, sw.bottom + 14 * u, whole.right, whole.bottom)
+        if (showMarks) {
+            marks(c, k, panel)
+            return
+        }
         val toc = host.toc()
         if (toc.isEmpty()) {
             k.text(c, "Sách này không có mục lục.", panel.left, panel.top, k.ui10)
@@ -454,6 +475,45 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             rangePage = -1
             invalidate()
         }
+    }
+
+    /** 4.3: the pages marked, ten to a page: tap to go there; the cross takes a mark off (tap twice). */
+    private fun marks(c: Canvas, k: Ink, panel: RectF) {
+        val u = k.u
+        val list = host.marks()
+        if (list.isEmpty()) {
+            var y = panel.top
+            for (l in k.wrap("Chưa có dấu trang. Ấn giữ góc phải phía trên của trang sách để đánh dấu; ấn giữ lần nữa để bỏ.", panel.width(), k.ui10, 4)) {
+                k.text(c, l, panel.left, y, k.ui10)
+                y += k.lineH(k.ui10)
+            }
+            return
+        }
+        val pagerH = 56 * u
+        val per = TOC_PER_PAGE
+        val pages = (list.size + per - 1) / per
+        markPage = markPage.coerceIn(0, pages - 1)
+        val rowH = (panel.height() - pagerH - 12 * u) / per
+        var y = panel.top
+        for (i in markPage * per until minOf(list.size, (markPage + 1) * per)) {
+            val (title, where) = list[i]
+            val r = RectF(panel.left, y, panel.right, y + rowH - 6 * u)
+            c.drawRect(r.left, r.bottom + 2 * u, r.right, r.bottom + 3 * u, k.gray)
+            val x = RectF(r.right - r.height(), r.top, r.right, r.bottom)
+            val p = k.ui10
+            val wp = k.ui10Bold
+            val ww = wp.measureText(where)
+            k.text(c, k.fit(title, x.left - 24 * u - ww - r.left - 14 * u, p), r.left + 14 * u, r.top + (r.height() - k.lineH(p)) / 2, p)
+            k.right(c, where, x.left - 14 * u, r.top + (r.height() - k.lineH(wp)) / 2, wp)
+            k.button(c, k.inset(x, 4 * u), if (armedMark == i) "Bỏ?" else "✕", k.smallBold, selected = armedMark == i)
+            hits.add(RectF(r.left, r.top, x.left, r.bottom)) { armedMark = -1; host.openMark(i) }
+            hits.add(x) {
+                if (armedMark != i) armedMark = i else { armedMark = -1; host.removeMark(i) }
+                invalidate()
+            }
+            y += rowH
+        }
+        if (pages > 1) pager(c, k, panel, markPage, pages) { markPage = it }
     }
 
     /** The contents' pages as ranges of entries (1 – 10, 11 – 20 …), a grid at a time; the current one shaded. */

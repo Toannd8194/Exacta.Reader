@@ -41,6 +41,8 @@ class Book(val path: String) {
     var rereadMax = 0.0      // how far the reread of a book read through stands
     var rereads = 0          // rereads finished
     var rereadDay = -1L      // the day the last reread finished
+    /** 4.3: pages marked (a long press in the page's top right corner), in the order of the book. */
+    val marks = ArrayList<Mark>()
 
     fun genres() = genre.split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
     fun langs() = lang.split(',').map { it.trim().lowercase().substringBefore('-') }.filter { it.isNotEmpty() }
@@ -54,6 +56,7 @@ class Book(val path: String) {
         put("locator", locator); put("cover", cover); put("forged", forged); put("tang", tang)
         put("id", id); put("genre", genre); put("lang", lang); put("meta", meta); put("backDay", backDay)
         put("rereadMax", rereadMax); put("rereads", rereads); put("rereadDay", rereadDay)
+        if (marks.isNotEmpty()) put("marks", JSONArray().apply { marks.forEach { put(it.toJson()) } })
     }
 
     companion object {
@@ -67,7 +70,17 @@ class Book(val path: String) {
             id = o.optInt("id"); genre = o.optString("genre"); lang = o.optString("lang"); meta = o.optBoolean("meta")
             backDay = o.optLong("backDay", -1); rereadMax = o.optDouble("rereadMax", 0.0); rereads = o.optInt("rereads")
             rereadDay = o.optLong("rereadDay", -1)
+            o.optJSONArray("marks")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { marks.add(Mark.from(it)) } }
         }
+    }
+}
+
+/** 4.3: a page marked in a book: where it is (Readium's locator), its share of the book, its chapter, the day. */
+data class Mark(val locator: String, val total: Double, val title: String, val day: Long) {
+    fun toJson(): JSONObject = JSONObject().put("loc", locator).put("total", total).put("title", title).put("day", day)
+
+    companion object {
+        fun from(o: JSONObject) = Mark(o.optString("loc"), o.optDouble("total", 0.0), o.optString("title"), o.optLong("day", -1))
     }
 }
 
@@ -293,6 +306,12 @@ object Store {
         }
         totalWords = o.optLong("totalWords"); totalSeconds = o.optLong("totalSeconds"); giftsAwarded = o.optLong("gifts")
         o.optJSONArray("bag")?.let { for (i in 0 until minOf(it.length(), bag.size)) bag[i] = it.getInt(i) }
+        o.optJSONArray("sealedOres")?.let { a ->
+            for (i in 0 until a.length()) a.getJSONArray(i).let {
+                sealedOres.add(Ore(it.getInt(0), it.getLong(1), it.optString(2, ""), it.optInt(3, Ore.GOAL_ORE), -1, 0, 0,
+                    it.optInt(7, 0), it.optLong(8, -1), it.optInt(9, -1), it.optInt(10, 0)))
+            }
+        }
         o.optJSONArray("forge")?.let { a ->
             for (i in 0 until a.length()) a.getJSONArray(i).let {
                 val book = it.optString(2, "")
@@ -418,6 +437,8 @@ object Store {
             })
             put("totalWords", totalWords); put("totalSeconds", totalSeconds); put("gifts", giftsAwarded)
             put("bag", JSONArray().apply { bag.forEach { put(it) } })
+            put("sealedOres", JSONArray().apply { sealedOres.forEach { put(JSONArray().put(it.tier).put(it.words).put(it.book).put(it.goal).put(-1).put(0).put(0)
+                .put(it.khai).put(it.khaiStart).put(it.cond).put(it.tuLinh)) } })
             put("forge", JSONArray().apply { forge.forEach { put(JSONArray().put(it.tier).put(it.words).put(it.book).put(it.goal).put(it.kiep).put(it.spared).put(it.bonus)
                 .put(it.khai).put(it.khaiStart).put(it.cond).put(it.tuLinh)) } })
             put("beasts", JSONArray().apply {
@@ -498,7 +519,7 @@ object Store {
         } catch (e: Exception) {
             return false
         }
-        books.clear(); daySeconds.clear(); dayWords.clear(); forge.clear(); beasts.clear(); titleDays.clear()
+        books.clear(); daySeconds.clear(); dayWords.clear(); forge.clear(); sealedOres.clear(); beasts.clear(); titleDays.clear()
         bag.fill(0); hourSeconds.fill(0)
         realmCap = -1; trialStart = -1; tuViLoss = 0; failDay = -1; failCount = 0; trialPassed = 0; passedAfterFail = false
         biCanhWeek = -1; biCanhCount = 0; setsDone = 0; titleChosen = -1; titleLast = -1; titleUnseen = 0
@@ -964,7 +985,8 @@ object Store {
                 failed -> {
                     phaLoFailed++
                     note("Phá lô thất bại: lò ${Treasure.TIER_NAMES[slot.tier]} nứt, lửa lui về bảy phần")
-                    if (slot.isFinish) {
+                    if (slot.isFinish || slot.khai == KhaiLo.KIEP) {
+                        // 4.3: a furnace opening keeps the task and the condition done; only the kiếp begins again.
                         slot.kiep = today
                         slot.spared = 0
                     } else {
@@ -1452,6 +1474,31 @@ object Store {
     }
 
     /** Takes a slot out: a book leaves, an ore goes back to the bag. */
+    /** 4.3: treasures formed and sealed away, their furnace not yet opened: a slot of the forge freed. */
+    val sealedOres = ArrayList<Ore>()
+
+    fun canSeal(slot: Ore) = slot.khai > 0 && !slot.inKiep
+
+    fun seal(slot: Ore): Boolean {
+        if (!canSeal(slot) || !forge.remove(slot)) return false
+        sealedOres.add(slot)
+        fillForge()
+        note("Phong ấn ${Treasure.CLANS[slot.tier]} ${Treasure.TIER_NAMES[slot.tier]} đã thành hình")
+        touch()
+        return true
+    }
+
+    /** Back into the forge: the task of opening begins again from today; the condition stays. */
+    fun unseal(i: Int): Boolean {
+        val o = sealedOres.getOrNull(i) ?: return false
+        if (forge.size >= FORGE_SLOTS) return false
+        sealedOres.removeAt(i)
+        if (o.khai == KhaiLo.TASK) o.khaiStart = today()
+        forge.add(o)
+        touch()
+        return true
+    }
+
     fun takeOut(slot: Ore) {
         if (!forge.remove(slot)) return
         if (!slot.isBook) bag[slot.tier]++
@@ -1470,7 +1517,8 @@ object Store {
     /** Ores wait in the bag; up to three go into the forge by themselves, the best first. */
     fun fillForge() {
         while (forge.size < FORGE_SLOTS && forge.count { !it.isBook } < AUTO_ORES) {
-            val t = (Treasure.TIERS - 1 downTo 0).firstOrNull { bag[it] > 0 } ?: return
+            // 4.3: the best ore whose furnace can be opened from the realm reached; higher ones wait in the bag.
+            val t = (Treasure.TIERS - 1 downTo 0).firstOrNull { bag[it] > 0 && KhaiLo.fits(it) } ?: return
             bag[t]--
             forge.add(Ore(t))
         }

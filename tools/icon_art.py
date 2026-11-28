@@ -514,69 +514,173 @@ def sword_only():
 
 
 # --- The realm marks --------------------------------------------------------------------------------
+# 4.3: drawn on a 64 grid (twice as fine as the other icons), with more to them: the user found the
+# 32-grid marks too plain. The ideas stay.
+
+class grid:
+    """Draw on another grid for a while (the engine's globals), then go back."""
+    def __init__(self, n):
+        self.n = n
+
+    def __enter__(self):
+        self.old = (K.N, K.SP, K.SCALE, K.YY, K.XX)
+        K.N = self.n
+        K.SP = 128 / self.n
+        K.SCALE = 128 // self.n
+        K.YY, K.XX = (np.mgrid[0:K.N, 0:K.N] * K.SP + (K.SP - 1) / 2).astype(float)
+
+    def __exit__(self, *a):
+        K.N, K.SP, K.SCALE, K.YY, K.XX = self.old
+
+
+def motes(c, pts, mat=QI):
+    for (x, y) in pts:
+        c.dot(x, y, 0.85, mat)
+
+
+def petals(c, cx, base, ring_, n, length, width, mat=PINK, ghost=False):
+    """A row of lotus petals fanned from a base point."""
+    for j in range(n):
+        f = j / (n - 1) if n > 1 else 0.5
+        ang = math.pi * (1.05 + 0.9 * f)
+        tip = (cx + length * math.cos(ang) * ring_, base + length * math.sin(ang))
+        lay = K._gold(K._petal((cx + (f - 0.5) * 10, base), tip, width, 0.12 * (1 if tip[0] > cx else -1)))
+        if mat != GOLD:
+            lay.m[lay.a] = mat
+        c.paste(lay, ghost=ghost)
+
 
 def realm0():
-    """Luyện Khí: qi drawn in, a spiral to a bright heart."""
+    """Luyện Khí: qi drawn in from all round, two streams turning to a bright heart."""
     c = K.Canvas()
-    pts = [(64 + (8 + 46 * t) * math.cos(-t * 4.2 * math.pi), 64 + (8 + 46 * t) * math.sin(-t * 4.2 * math.pi)) for t in np.linspace(0, 1, 60)]
-    stroke(c, pts, QI, 0.85, w=8)
-    ball(c, 64, 64, 9, QI, alb=1.0, spec=1.0)
-    c.sparkle(108, 18, 5, mat=QI)
+    ring(c, 64, 64, 58, 3, QI, ghost=True, line=False)
+    for ph, mat, v in ((0.0, QI, 0.8), (math.pi, CLOUD, 0.95)):
+        lay = K.Layer(mat)
+        for t in np.linspace(0, 1, 160):
+            ang = ph - t * 3.2 * math.pi
+            r = 12 + 44 * t
+            w = 7 - 5 * t
+            lay.put(K.ellipse_mask(64 + r * math.cos(ang), 64 + r * math.sin(ang), w, w) & ~lay.a, np.full((K.N, K.N), v - 0.3 * t))
+        c.paste(lay)
+    ball(c, 64, 64, 12, QI, alb=1.0, spec=1.0)
+    c.sparkle(64, 64, 6, mat=CLOUD)
+    motes(c, [(16, 30), (112, 24), (104, 108), (22, 104), (60, 6), (122, 70)])
     return c
 
 
 def realm1():
-    """Trúc Cơ: the foundation laid, a stone altar of two steps and a block of jade on it."""
+    """Trúc Cơ: the foundation laid: a stone altar of three steps, a pillar of jade on it, light rising."""
     c = K.Canvas()
-    block(c, 16, 96, 104, 116, 8, STONE, alb=0.8)
-    block(c, 30, 78, 90, 96, 6, STONE, alb=0.85)
-    block(c, 46, 40, 78, 78, 8, JADE, alb=0.95)
-    c.sparkle(66, 20, 8, mat=GOLD)
+    for j in range(7):
+        a = math.pi * (1.1 + 0.8 * j / 6)
+        stroke(c, [(64 + 30 * math.cos(a), 44 + 30 * math.sin(a)), (64 + 46 * math.cos(a), 44 + 46 * math.sin(a))], GOLD, 0.9, w=3)
+    cloud(c, [(16, 118, 14, 6), (112, 118, 14, 6)])
+    block(c, 10, 104, 110, 118, 6, STONE, alb=0.75)
+    block(c, 22, 92, 98, 104, 5, STONE, alb=0.82)
+    block(c, 34, 80, 86, 92, 4, STONE, alb=0.9)
+    for x in (20, 44, 68, 92):
+        stroke(c, [(x, 106), (x, 116)], STONE, 0.4, w=2, line=False)
+    block(c, 48, 30, 72, 80, 6, JADE, alb=0.95)
+    face(c, [(52, 38), (68, 38), (68, 72), (52, 72)], JADE, n=(0.2, 0.2, 0.95), alb=0.65, line=False)
+    stroke(c, [(60, 42), (60, 68)], GOLD, 0.95, w=3, line=False)
+    stroke(c, [(55, 50), (65, 50)], GOLD, 0.95, w=3, line=False)
+    stroke(c, [(55, 60), (65, 60)], GOLD, 0.95, w=3, line=False)
+    c.sparkle(64, 16, 8, mat=GOLD)
     return c
 
 
 def realm2():
-    """Kim Đan: the golden pill, shining."""
+    """Kim Đan: the golden pill, a ring of qi round it, flames of light, sparks."""
     c = K.Canvas()
-    sun(c, 64, 64, 26, rays=12)
+    for j in range(16):
+        a = j * math.pi / 8
+        L = 50 if j % 2 == 0 else 42
+        stroke(c, [(64 + 32 * math.cos(a), 64 + 32 * math.sin(a)), (64 + L * math.cos(a), 64 + L * math.sin(a))], GOLD, 0.95 if j % 2 == 0 else 0.7, w=4 if j % 2 == 0 else 3)
+    ring(c, 64, 64, 46, 3, FIRE, ghost=True, line=False)
+    back = K.Layer(QI)
+    back.put(K.ellipse_mask(64, 66, 40, 11) & ~K.ellipse_mask(64, 66, 34, 7) & (K.YY + 0.5 < 66), 0.85)
+    c.paste(back)
+    ball(c, 64, 64, 26, GOLD, alb=1.0, spec=1.1)
+    band = K.Layer(GOLD)
+    band.put(K.ellipse_mask(64, 64, 26, 26) & (np.abs(K.YY + 0.5 - 70 - 0.25 * (K.XX - 64)) < 3), 0.55)
+    c.paste(band, line=False)
+    front = K.Layer(QI)
+    front.put(K.ellipse_mask(64, 66, 40, 11) & ~K.ellipse_mask(64, 66, 34, 7) & (K.YY + 0.5 >= 66), 0.95)
+    c.paste(front)
+    c.sparkle(52, 52, 5, mat=CLOUD)
+    c.sparkle(108, 20, 6, mat=GOLD)
+    c.sparkle(18, 108, 5, mat=GOLD)
     return c
 
 
 def realm3():
-    """Nguyên Anh: the infant spirit sitting in a lotus."""
+    """Nguyên Anh: the infant spirit sitting in a lotus, a halo behind."""
     c = K.Canvas()
-    for (bx, tx, ty) in ((52, 20, 84), (76, 108, 84), (58, 36, 66), (70, 92, 66)):
-        c.paste(K._gold(K._petal((bx, 112), (tx, ty), 12, 0.15 * (1 if tx > 64 else -1))))
-    figure(c, 64, 70, 0.75, robe=CLOUD, halo=QI)
-    c.paste(K._gold(K._petal((64, 116), (64, 92), 11, 0)))
+    ring(c, 64, 52, 34, 3, GOLD, ghost=True, line=False)
+    for j in range(8):
+        a = -math.pi / 2 + (j - 3.5) * 0.32
+        stroke(c, [(64 + 38 * math.cos(a), 52 + 38 * math.sin(a)), (64 + 46 * math.cos(a), 52 + 46 * math.sin(a))], GOLD, 0.85, w=3)
+    petals(c, 64, 108, 1.15, 5, 40, 11)
+    figure(c, 64, 70, 0.72, robe=CLOUD)
+    petals(c, 64, 112, 0.85, 4, 30, 10)
+    face(c, [(40, 112), (88, 112), (80, 122), (48, 122)], JADE, alb=0.8)
+    c.sparkle(104, 18, 6, mat=GOLD)
     return c
 
 
 def realm4():
-    """Hóa Thần: the spirit as a flame of qi on a lotus seat."""
+    """Hóa Thần: the spirit become a flame of qi, three tongues, on a golden lotus seat."""
     c = K.Canvas()
-    flame(c, 64, 104, 92, 34, mat=QI)
-    for (bx, tx, ty) in ((50, 18, 100), (78, 110, 100)):
-        c.paste(K._gold(K._petal((bx, 118), (tx, ty), 10, 0.15 * (1 if tx > 64 else -1))))
-    face(c, [(36, 104), (92, 104), (84, 118), (44, 118)], GOLD, alb=0.85)
+    ring(c, 64, 58, 50, 3, QI, ghost=True, line=False)
+    flame(c, 44, 100, 56, 18, mat=QI, lean=-0.4)
+    flame(c, 84, 100, 56, 18, mat=QI, lean=0.4)
+    flame(c, 64, 104, 92, 26, mat=QI)
+    ball(c, 64, 70, 7, CLOUD, alb=1.0, line=False)
+    petals(c, 64, 106, 1.2, 5, 30, 9, mat=GOLD)
+    face(c, [(34, 104), (94, 104), (86, 120), (42, 120)], GOLD, alb=0.85, spec=0.9)
+    stroke(c, [(42, 112), (86, 112)], GOLD, 0.5, w=2, line=False)
+    motes(c, [(20, 36), (108, 28), (114, 80), (14, 84)])
     return c
 
 
 def realm5():
-    """Luyện Hư: the void, a dark ring holding nothing, a moon going round it."""
+    """Luyện Hư: the void: a dark sphere holding stars, a moon going round it, a ring there and not."""
     c = K.Canvas()
-    ring(c, 64, 64, 48, 8, QI, ghost=True, line=False)
-    ring(c, 64, 64, 36, 10, NIGHT, v=0.55)
-    ball(c, 64, 64, 6, QI, alb=1.0, line=False)
-    ball(c, 104, 34, 9, CLOUD, alb=1.0)
-    c.sparkle(22, 100, 5, mat=QI)
+    ring(c, 64, 64, 58, 3, QI, ghost=True, line=False)
+    m, nx, ny, nz, n = K._sphere(64, 64, 38)
+    lay = K.Layer(NIGHT)
+    v = K.shade(n, 0.55, spec=0.6, shin=30, amb=0.25) + 0.25 * (1 - nz) ** 4
+    lay.put(m, np.clip(v, 0, 1))
+    c.paste(lay)
+    for (x, y) in ((50, 50), (72, 44), (80, 70), (56, 78), (64, 60), (44, 66), (76, 56)):
+        c.dot(x, y, 0.95, QI)
+    orbit = K.Layer(QI)
+    orbit.put(K.ellipse_mask(64, 64, 56, 15) & ~K.ellipse_mask(64, 64, 52, 12) & ~(m & (K.YY + 0.5 < 64)), 0.8)
+    c.paste(orbit, line=False, ghost=True)
+    moon = K.Layer(CLOUD)
+    moon.put(K.ellipse_mask(108, 26, 10, 10) & ~K.ellipse_mask(113, 21, 9, 9), 0.95)
+    c.paste(moon)
+    c.sparkle(22, 20, 5, mat=QI)
     return c
 
 
 def realm6():
-    """Hợp Thể: body and spirit as one, the Thái Cực."""
+    """Hợp Thể: body and spirit as one: the Thái Cực, the eight trigrams round it."""
     c = K.Canvas()
-    m, nx, ny, nz, n = K._sphere(64, 64, 42)
+    for j in range(8):
+        a = j * math.pi / 4 - math.pi / 2
+        cx, cy = 64 + 54 * math.cos(a), 64 + 54 * math.sin(a)
+        tx, ty = -math.sin(a), math.cos(a)
+        for k0 in range(3):
+            r = 54 - 6 + k0 * 5
+            px, py = 64 + r * math.cos(a), 64 + r * math.sin(a)
+            broken = (j >> k0) & 1
+            if broken:
+                stroke(c, [(px - 7 * tx, py - 7 * ty), (px - 2 * tx, py - 2 * ty)], NIGHT, 0.3, w=3, line=False)
+                stroke(c, [(px + 2 * tx, py + 2 * ty), (px + 7 * tx, py + 7 * ty)], NIGHT, 0.3, w=3, line=False)
+            else:
+                stroke(c, [(px - 7 * tx, py - 7 * ty), (px + 7 * tx, py + 7 * ty)], NIGHT, 0.3, w=3, line=False)
+    m, nx, ny, nz, n = K._sphere(64, 64, 34)
     a = math.radians(24)
     X = nx * math.cos(a) + ny * math.sin(a)
     Y = -nx * math.sin(a) + ny * math.cos(a)
@@ -590,41 +694,55 @@ def realm6():
     lay.put(m & dark, np.clip(v * 0.5 + 0.1, 0, 1), mat=NIGHT)
     lay.put(m & ~dark, np.clip(np.maximum(v, 0.55), 0, 1), mat=CLOUD)
     c.paste(lay)
-    c.sparkle(112, 16, 5, mat=QI)
     return c
 
 
 def realm7():
-    """Đại Thừa: the wheel of the great vehicle, in gold."""
+    """Đại Thừa: the wheel of the great vehicle in gold: rim, eight spokes ending in knobs, a lotus hub."""
     c = K.Canvas()
-    ring(c, 64, 64, 44, 9, GOLD, v=0.85)
+    for j in range(8):
+        a = j * math.pi / 4 + math.pi / 8
+        stroke(c, [(64 + 46 * math.cos(a), 64 + 46 * math.sin(a)), (64 + 56 * math.cos(a), 64 + 56 * math.sin(a))], FIRE, 0.85, w=3, ghost=True, line=False)
+    ring(c, 64, 64, 44, 8, GOLD, v=0.9)
+    ring(c, 64, 64, 34, 3, GOLD, v=0.6, line=False)
     for j in range(8):
         a = j * math.pi / 4
-        stroke(c, [(64 + 10 * math.cos(a), 64 + 10 * math.sin(a)), (64 + 38 * math.cos(a), 64 + 38 * math.sin(a))], GOLD, 0.8)
-        ball(c, 64 + 50 * math.cos(a), 64 + 50 * math.sin(a), 5, GOLD, alb=0.95)
-    ball(c, 64, 64, 12, RUBY, alb=0.95, spec=1.0)
+        stroke(c, [(64 + 12 * math.cos(a), 64 + 12 * math.sin(a)), (64 + 36 * math.cos(a), 64 + 36 * math.sin(a))], GOLD, 0.8, w=4)
+        ball(c, 64 + 50 * math.cos(a), 64 + 50 * math.sin(a), 6, GOLD, alb=1.0, spec=1.0)
+    for j in range(8):
+        a = j * math.pi / 4 + math.pi / 8
+        lay = K._gold(K._petal((64, 64), (64 + 15 * math.cos(a), 64 + 15 * math.sin(a)), 5, 0))
+        c.paste(lay)
+    ball(c, 64, 64, 7, RUBY, alb=1.0, spec=1.0)
     return c
 
 
 def realm8():
-    """Phi Thăng: through the thunder cloud, a beam rising."""
+    """Phi Thăng: through the thunder cloud, a beam of light rising, a bolt striking down."""
     c = K.Canvas()
-    stroke(c, [(64, 124), (64, 4)], QI, 0.95, w=14, ghost=True, line=False)
-    cloud(c, [(30, 70, 24, 16), (64, 60, 28, 22), (98, 70, 24, 16)], mat=NIGHT)
-    face(c, [(70, 74), (54, 98), (66, 98), (56, 124), (86, 90), (72, 90), (82, 74)], GOLD, alb=1.0, spec=1.0)
-    c.sparkle(64, 14, 8, mat=GOLD)
+    stroke(c, [(64, 126), (64, 2)], QI, 0.95, w=20, ghost=True, line=False)
+    stroke(c, [(64, 126), (64, 2)], CLOUD, 1.0, w=6, line=False)
+    cloud(c, [(22, 74, 20, 13), (46, 64, 22, 18), (82, 64, 22, 18), (106, 74, 20, 13), (64, 80, 46, 10)], mat=NIGHT)
+    face(c, [(76, 80), (58, 104), (70, 104), (58, 126), (92, 96), (78, 96), (90, 80)], GOLD, alb=1.0, spec=1.0)
+    face(c, [(34, 82), (26, 98), (32, 98), (26, 112), (40, 94), (34, 94), (40, 82)], GOLD, alb=0.9, spec=0.8)
+    c.sparkle(64, 16, 9, mat=GOLD)
+    motes(c, [(52, 34), (78, 26), (58, 46), (72, 48)], mat=CLOUD)
     return c
 
 
 def realm9():
-    """Tiên nhân: a star of light above the clouds."""
+    """Tiên nhân: a star of light over the clouds, its halo and rays, a palace of the immortals far off."""
     c = K.Canvas()
-    cloud(c, [(28, 96, 22, 12), (64, 90, 28, 18), (100, 96, 22, 12)])
-    star = [(64, 14), (72, 42), (100, 50), (72, 58), (64, 86), (56, 58), (28, 50), (56, 42)]
+    for j in range(12):
+        a = j * math.pi / 6
+        L = 58 if j % 2 == 0 else 50
+        stroke(c, [(64 + 40 * math.cos(a), 46 + 40 * math.sin(a)), (64 + L * math.cos(a), 46 + L * math.sin(a))], GOLD, 0.9, w=3)
+    ring(c, 64, 46, 34, 3, GOLD, ghost=True, line=False)
+    star = [(64, 6), (72, 36), (102, 46), (72, 56), (64, 86), (56, 56), (26, 46), (56, 36)]
     face(c, star, GOLD, alb=1.0, spec=1.0)
-    for j in range(6):
-        a = -math.pi / 2 + (j - 2.5) * 0.45
-        stroke(c, [(64 + 44 * math.cos(a), 50 + 44 * math.sin(a)), (64 + 56 * math.cos(a), 50 + 56 * math.sin(a))], GOLD, 0.9)
+    small = [(64, 26), (68, 42), (84, 46), (68, 50), (64, 66), (60, 50), (44, 46), (60, 42)]
+    face(c, small, CLOUD, alb=1.0, spec=0.6, line=False)
+    cloud(c, [(22, 104, 22, 11), (60, 100, 28, 14), (100, 106, 24, 11), (64, 116, 48, 8)])
     return c
 
 
@@ -650,8 +768,9 @@ def build():
     for name, im in (("dao_kiem", sword_only().image()), ("phapbao", PB.art())):
         out["icart_" + name] = grey(im)
         out["ic_" + name] = silhouette(im)
-    for i, f in enumerate(REALMS):
-        out["realm_%d" % i] = grey(f().image())
+    with grid(64):
+        for i, f in enumerate(REALMS):
+            out["realm_%d" % i] = grey(f().image())
     return out
 
 

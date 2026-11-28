@@ -806,11 +806,14 @@ class ScreensTest {
             override fun addFont() {}
             override fun refreshScreen() {}
             override fun close() {}
+            override fun marks() = listOf("Chương 12. Gặp lại cố nhân" to "12,4%", "Chương 88. Một cái tên chương rất dài để thử chỗ cắt chữ" to "41,0%", "Chương 301" to "97,5%")
+            override fun openMark(index: Int) {}
+            override fun removeMark(index: Int) {}
         }
-        for (t in 0..4) {
-            // 4: the contents' range grid.
-            val sheet = ReaderSheet(a, host).apply { tab = minOf(t, 3); if (t == 4) { tab = 0; rangePick = true } }
-            val sh = if (t == 0 || t == 4) h else (h * 0.56f).toInt()
+        for (t in 0..5) {
+            // 4: the contents' range grid; 5: the pages marked.
+            val sheet = ReaderSheet(a, host).apply { tab = minOf(t, 3); if (t == 4) { tab = 0; rangePick = true }; if (t == 5) { tab = 0; showMarks = true } }
+            val sh = if (t == 0 || t >= 4) h else (h * 0.56f).toInt()
             sheet.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(sh, View.MeasureSpec.EXACTLY))
             sheet.layout(0, 0, w, sh)
             val bmp = Bitmap.createBitmap(w, sh, Bitmap.Config.ARGB_8888)

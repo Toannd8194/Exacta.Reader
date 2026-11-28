@@ -4,7 +4,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Van-Quyen-Tien-Do-4.2.1.apk`](dist/Van-Quyen-Tien-Do-4.2.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được). Từ bản 0.3, mỗi bản APK được giữ lại trong `dist/` với tên phiên bản.
+Tải bản cài: [`dist/Van-Quyen-Tien-Do-4.3.apk`](dist/Van-Quyen-Tien-Do-4.3.apk) (chép vào máy rồi cài; cài đè lên bản cũ được). Từ bản 0.3, mỗi bản APK được giữ lại trong `dist/` với tên phiên bản.
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`dist/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](dist/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -23,6 +23,28 @@ Bản thiết kế phần hai (sáu giới sau Lục Giới Môn, lộ trình 2.
 
 Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các (3.1 – 3.4):
 [`docs/Ke-hoach-nang-cap-cong-phap.md`](docs/Ke-hoach-nang-cap-cong-phap.md).
+
+## Bản 4.3 · Ngọc Thiêm Ký Lộ
+
+- **Đánh dấu trang**: ấn giữ góc phải phía trên của trang sách để đánh dấu, một dải dấu đen hiện ở góc; ấn giữ lần nữa để
+  bỏ. Chạm thường ở góc ấy vẫn lật trang như cũ. Menu đọc › Mục lục có nút **Dấu trang**: danh sách các trang đã đánh dấu
+  (chương, phần trăm), chạm để tới, chạm ✕ hai lần để bỏ.
+- **Lò luyện không còn kẹt**:
+  - Lò chỉ tự nạp khoáng thạch khai lô được ở cảnh giới hiện tại (Thiên phẩm từ Trúc Cơ, Âm Dương từ Nguyên Anh, Hỗn Độn từ
+    Hóa Thần); phẩm cao hơn chờ trong túi, đặt tay vẫn được và có ghi «khó khai lô lúc này».
+  - Điều kiện khai lô chỉ gieo những điều đã gần tầm (ví dụ «Luyện Hư» chỉ khi đã Hóa Thần); không có thì là tâm ma.
+  - **Phong ấn**: pháp bảo đã thành hình đang chờ khai lô có thể phong ấn cất đi, ô lò trống để luyện món khác; đưa lại vào
+    lò từ nút ở trang Lò luyện (điều kiện và tụ linh giữ nguyên, nhiệm vụ khai lô làm lại).
+  - Kiếp phá lô hỏng chỉ độ lại kiếp; nhiệm vụ và điều kiện khai lô đã xong được giữ.
+- **Menu đọc**: các nút dưới cùng hiện đúng icon; nút đang chọn có khung bao (trước đây nút không chọn bị tô xám thành bóng
+  mờ).
+- **Popup**: nút và các dòng chọn to hơn (cao 64 – 68 dp, chữ 20 sp) cho dễ bấm.
+- **Dấu cảnh giới** vẽ lại trên lưới 64 (nét gấp đôi), chi tiết hơn: hai luồng khí xoáy, đài trúc cơ ba bậc và trụ ngọc,
+  kim đan có vành khí, nguyên anh trên sen hai lớp, ba ngọn lửa thần, hư không chứa sao, Thái Cực với bát quái, pháp luân
+  có nụ sen, phi thăng qua mây sấm, sao tiên trên mây.
+- Kiểm tra: một test lưu rồi đọc lại toàn bộ trạng thái (sách, dấu trang, lò, phong ấn, sáu giới, Quy Nhất) phải ra y như
+  cũ; Thư Hải không gom lại tác giả mỗi lần lật trang.
+- versionCode 430.
 
 ## Bản 4.2.1 · Linh Quang Nội Uẩn
 
@@ -635,6 +657,7 @@ Bước đầu của bản thiết kế nâng cấp: người tu có thân, có 
   | 4.1 | Lô Hỏa Thuần Thanh | Sáu giai đoạn luyện bảo, khai lô theo phẩm (nhiệm vụ, điều kiện hoặc tụ linh, kiếp), Home cân lại ô pháp bảo |
   | 4.2 | Bách Luyện Thành Cương | Thanh kiếm riêng cho mỗi phẩm qua sáu giai đoạn; mọi icon pixel đen trắng lưới 64 |
   | 4.2.1 | Linh Quang Nội Uẩn | Bảo phôi chung từ giai đoạn 4 (Uẩn linh thay Khai phong); icon vẽ lại theo chuẩn icon Pháp bảo |
+  | 4.3 | Ngọc Thiêm Ký Lộ | Đánh dấu trang; lò không kẹt, phong ấn pháp bảo; nút popup to; dấu cảnh giới lưới 64 |
 
 - **Tối ưu**: các nét chữ và nét viền của giao diện được tạo một lần thay vì mỗi lần vẽ; mã hình vẽ được tra một lần
   rồi nhớ; bỏ hình lò cũ không còn dùng. Luật tu tiên (Cài đặt › Tu tiên) viết lại theo luật hiện tại.

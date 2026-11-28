@@ -228,6 +228,14 @@ class PhapBaoActivity : TabActivity() {
         }
         y += 2 * slotH + gap + 20 * u
 
+        // 4.3: the treasures sealed away, if any: one button lists them to put one back.
+        if (Store.sealedOres.isNotEmpty()) {
+            val b = RectF(a.left, y - 8 * u, a.right, y - 8 * u + 54 * u)
+            k.button(c, b, "Phong ấn ${Store.sealedOres.size} pháp bảo đã thành hình · chạm để đưa lại vào lò", sb)
+            hits.add(b) { sealedDialog() }
+            y = b.bottom + 18 * u
+        }
+
         // How it works.
         y = k.section(c, a.left, y, a.width(), "CÁCH LUYỆN")
         val nextGift = (Store.giftsAwarded + 1) * Treasure.GIFT_WORDS - Store.totalWords
@@ -648,7 +656,7 @@ class PhapBaoActivity : TabActivity() {
         }
         val reading = Store.books.values.filter { it.lastOpened > 0 && Store.bookGoals(it).isNotEmpty() }.sortedByDescending { it.lastOpened }
         val ores = (Treasure.TIERS - 1 downTo 0).filter { Store.bag[it] > 0 }
-        val labels = reading.map { "Sách: ${it.title} · ${it.percent}%" } + ores.map { "Khoáng thạch ${Treasure.TIER_NAMES[it]} (còn ${Store.bag[it]})" }
+        val labels = reading.map { "Sách: ${it.title} · ${it.percent}%" } + ores.map { "Khoáng thạch ${Treasure.TIER_NAMES[it]} (còn ${Store.bag[it]})" + if (KhaiLo.fits(it)) "" else " · khó khai lô lúc này" }
         if (labels.isEmpty()) {
             android.widget.Toast.makeText(this, "Chưa có sách đang đọc hay khoáng thạch trong túi", android.widget.Toast.LENGTH_SHORT).show()
             return
@@ -657,6 +665,23 @@ class PhapBaoActivity : TabActivity() {
             .setTitle("Đặt vào lò luyện")
             .setItems(labels.toTypedArray()) { _, i ->
                 if (i < reading.size) chooseGoal(reading[i]) else { Store.placeOre(ores[i - reading.size]); refresh() }
+            }
+            .setNegativeButton("Thôi", null)
+            .show()
+    }
+
+    /** 4.3: the treasures sealed away; one chosen goes back into a free slot. */
+    private fun sealedDialog() {
+        val list = Store.sealedOres
+        val labels = list.map { o ->
+            val what = if (o.isBook) "«${Store.books[o.book]?.title ?: "sách"}»" else "Khoáng thạch"
+            "$what ${Treasure.TIER_NAMES[o.tier]} · ${KhaiLo.phaseLine(o).lowercase()}"
+        }
+        AlertDialog.Builder(this)
+            .setTitle(if (Store.forge.size >= Store.FORGE_SLOTS) "Lò đầy: lấy bớt một ô trước" else "Đưa lại vào lò")
+            .setItems(labels.toTypedArray()) { _, i ->
+                if (!Store.unseal(i)) android.widget.Toast.makeText(this, "Lò đã đầy", android.widget.Toast.LENGTH_SHORT).show()
+                refresh()
             }
             .setNegativeButton("Thôi", null)
             .show()
@@ -686,11 +711,11 @@ class PhapBaoActivity : TabActivity() {
             .setTitle("Khai lô · ${Treasure.TIER_NAMES[t]}")
             .setMessage(sb.toString().trimEnd())
             .setNegativeButton("Đóng", null)
-            .setNeutralButton("Lấy ra") { _, _ ->
+            .setNeutralButton("Phong ấn") { _, _ ->
                 AlertDialog.Builder(this)
-                    .setTitle("Lấy khỏi lò?")
-                    .setMessage(if (o.isBook) "Pháp bảo đã thành hình sẽ mất." else "Khoáng thạch về lại túi, pháp bảo đã thành hình thì mất.")
-                    .setPositiveButton("Lấy ra") { _, _ -> Store.takeOut(o); refresh() }
+                    .setTitle("Phong ấn pháp bảo?")
+                    .setMessage("Pháp bảo đã thành hình được cất đi, ô lò trống để luyện món khác. Khi đưa lại vào lò, điều kiện và tụ linh giữ nguyên; nhiệm vụ khai lô làm lại từ đầu.")
+                    .setPositiveButton("Phong ấn") { _, _ -> Store.seal(o); refresh() }
                     .setNegativeButton("Thôi", null)
                     .show()
             }

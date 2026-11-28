@@ -170,6 +170,8 @@ class BienNienActivity : TabActivity() {
                 "Mỗi phẩm luyện ra thanh kiếm riêng qua sáu giai đoạn; mọi icon trong app vẽ lại thành pixel đen trắng trên lưới 64."),
             Era("4.2.1", "Linh Quang Nội Uẩn",
                 "Từ giai đoạn 4 bảo vật không còn là kiếm mà là bảo phôi chung, càng về sau càng hoàn mỹ; mọi icon vẽ lại theo chuẩn icon pháp bảo: pixel có khối, sáu sắc xám."),
+            Era("4.3", "Ngọc Thiêm Ký Lộ",
+                "Đánh dấu trang bằng ấn giữ góc phải; lò không còn kẹt (tự nạp vừa sức, điều kiện vừa tầm, phong ấn pháp bảo); kiếp phá lô hỏng chỉ độ lại kiếp; nút popup to hơn; dấu cảnh giới vẽ lại nét hơn."),
         )
     }
 }
