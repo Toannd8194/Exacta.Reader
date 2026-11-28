@@ -4,7 +4,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Van-Quyen-Tien-Do-4.1.apk`](dist/Van-Quyen-Tien-Do-4.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được). Từ bản 0.3, mỗi bản APK được giữ lại trong `dist/` với tên phiên bản.
+Tải bản cài: [`dist/Van-Quyen-Tien-Do-4.2.apk`](dist/Van-Quyen-Tien-Do-4.2.apk) (chép vào máy rồi cài; cài đè lên bản cũ được). Từ bản 0.3, mỗi bản APK được giữ lại trong `dist/` với tên phiên bản.
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`dist/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](dist/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -23,6 +23,22 @@ Bản thiết kế phần hai (sáu giới sau Lục Giới Môn, lộ trình 2.
 
 Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các (3.1 – 3.4):
 [`docs/Ke-hoach-nang-cap-cong-phap.md`](docs/Ke-hoach-nang-cap-cong-phap.md).
+
+## Bản 4.2 · Bách Luyện Thành Cương
+
+- **Pháp bảo theo phẩm**: sáu giai đoạn luyện bảo giờ khác nhau theo phẩm (36 hình, `tools/luyen_bao.py`). Giai đoạn 1 là
+  chính khoáng thạch của phẩm ấy trên lửa; từ giai đoạn 2 mỗi phẩm luyện ra thanh kiếm của mình:
+  - Hoàng phẩm: sắt xám thô, hộ thủ thanh sắt, chuôi gỗ, khắc trận văn chỉ là vết búa.
+  - Huyền phẩm: tinh thiết xanh, hộ thủ thép, chuôi quấn, một trận văn.
+  - Địa phẩm: hộ thủ vàng đính hồng ngọc, tua đỏ.
+  - Thiên phẩm: thiên thiết viền lửa, hộ thủ vàng cuộn mây, tua lửa.
+  - Âm Dương phẩm: lưỡi nửa ngày nửa đêm, hộ thủ là Thái Cực, hai luồng khí tức.
+  - Hỗn Độn phẩm: lưỡi ngọc hỗn độn, mũi kiếm nửa thực nửa hư, hộ thủ đài sen vàng ôm viên ngọc.
+- **Icon pixel đen trắng**: mọi icon trong app (28 icon nút và tab, 10 dấu cảnh giới, icon Pháp bảo) vẽ lại trên lưới 64 ô,
+  chỉ đen và trắng: viền đen một ô, thân đen điểm trắng một ô trong bốn, vệt sáng trắng ở mép trên trái, nét mảnh giữ
+  nguyên (`tools/icon_pixel.py`; bản vẽ gốc giữ ở `tools/icon_src`). Icon trên nút đen dùng bóng đen của chính hình ấy, tô
+  trắng.
+- versionCode 420.
 
 ## Bản 4.1 · Lô Hỏa Thuần Thanh
 
@@ -600,6 +616,7 @@ Bước đầu của bản thiết kế nâng cấp: người tu có thân, có 
   | 3.7 | Liên Đài Hóa Độ | Bát Nhã Liên Đài: công đức, xá lợi, độ hóa đồng đạo, Thiền Viện, Vô niệm kiếp, Đại kiếp Liên Hoa |
   | 4.0 | Hỗn Nguyên Nhất Khí | Hồng Hoang, Vong Xuyên, Thư Hải mở cửa; sứ giả, hỗn nguyên khí, Quy Nhất: phần hai viên mãn |
   | 4.1 | Lô Hỏa Thuần Thanh | Sáu giai đoạn luyện bảo, khai lô theo phẩm (nhiệm vụ, điều kiện hoặc tụ linh, kiếp), Home cân lại ô pháp bảo |
+  | 4.2 | Bách Luyện Thành Cương | Thanh kiếm riêng cho mỗi phẩm qua sáu giai đoạn; mọi icon pixel đen trắng lưới 64 |
 
 - **Tối ưu**: các nét chữ và nét viền của giao diện được tạo một lần thay vì mỗi lần vẽ; mã hình vẽ được tra một lần
   rồi nhớ; bỏ hình lò cũ không còn dùng. Luật tu tiên (Cài đặt › Tu tiên) viết lại theo luật hiện tại.

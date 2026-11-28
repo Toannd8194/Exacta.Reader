@@ -166,6 +166,8 @@ class BienNienActivity : TabActivity() {
                 "Hồng Hoang, Vong Xuyên, Thư Hải mở cửa: khí huyết và huyết mạch, hồn lực và sổ sinh tử, văn khí và thần quốc; sứ giả năm giới, hỗn nguyên khí, Quy Nhất."),
             Era("4.1", "Lô Hỏa Thuần Thanh",
                 "Pháp bảo luyện qua sáu giai đoạn, từ phôi liệu tới thành hình; khai lô theo phẩm: nhiệm vụ đọc, điều kiện hoặc tụ linh, kiếp phá lô; Home cân lại ô pháp bảo."),
+            Era("4.2", "Bách Luyện Thành Cương",
+                "Mỗi phẩm luyện ra thanh kiếm riêng qua sáu giai đoạn; mọi icon trong app vẽ lại thành pixel đen trắng trên lưới 64."),
         )
     }
 }

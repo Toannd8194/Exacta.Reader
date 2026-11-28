@@ -195,7 +195,7 @@ class PhapBaoActivity : TabActivity() {
                 k.centeredFit(c, "chạm để nhóm lò", lx, lw, ty, small)
             } else {
                 // 4.1: the treasure itself at its stage, whatever was put in (a book, an ore).
-                k.stage(c, KhaiLo.stage(ore), r.centerX() - pic / 2, py, pic)
+                k.stage(c, ore.tier, KhaiLo.stage(ore), r.centerX() - pic / 2, py, pic)
                 val today = Store.today()
                 val lines = when {
                     ore.inKiep -> listOf("Phá lô · ${Treasure.TIER_NAMES[ore.tier].removeSuffix(" phẩm")}",

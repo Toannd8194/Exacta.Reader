@@ -307,9 +307,9 @@ class Ink(private val context: Context, width: Int) {
         if (id != 0) c.drawBitmap(bitmap(id), null, RectF(x, y, x + size, y + size), pixels)
     }
 
-    /** A grayscale drawing (res/drawable-nodpi/<name>.png) as it is, optionally faded. */
-    /** 4.1: a treasure in the furnace at its stage 1 – 6 (Phôi liệu … Thành hình). */
-    fun stage(c: Canvas, stage: Int, x: Float, y: Float, size: Float, alpha: Int = 255) = art(c, "art_stage_" + stage.coerceIn(1, 6), x, y, size, alpha)
+    /** 4.1: a treasure in the furnace at its stage 1 – 6 (Phôi liệu … Thành hình); 4.2: each grade its own. */
+    fun stage(c: Canvas, tier: Int, stage: Int, x: Float, y: Float, size: Float, alpha: Int = 255) =
+        art(c, "art_stage_" + tier.coerceIn(0, 5) + "_" + stage.coerceIn(1, 6), x, y, size, alpha)
 
     /** Six cells, the first `stage` filled: the way from Phôi liệu to Thành hình. */
     fun stageStrip(c: Canvas, x: Float, y: Float, w: Float, h: Float, stage: Int) {
@@ -327,6 +327,7 @@ class Ink(private val context: Context, width: Int) {
         centered(c, fit(s, w, q), x, w, y, q)
     }
 
+    /** A grayscale drawing (res/drawable-nodpi/<name>.png) as it is, optionally faded. */
     fun art(c: Canvas, name: String, x: Float, y: Float, size: Float, alpha: Int = 255) {
         val id = drawable(name)
         if (id == 0) return
@@ -447,7 +448,7 @@ class Ink(private val context: Context, width: Int) {
 
     /** A drawable icon (res/drawable-nodpi/ic_<name>.png), drawn black. */
     fun icon(c: Canvas, name: String, x: Float, y: Float, size: Float, color: Int = Color.BLACK) {
-        // 3.6: an icon drawn as art in grays (icart_<name>) keeps its drawing; only a white one is tinted.
+        // 3.6, 4.2: an icon in black-and-white pixel art (icart_<name>) keeps its drawing; only a white one is tinted (ic_<name>).
         if (color == Color.BLACK) {
             val art = drawable("icart_$name")
             if (art != 0) {

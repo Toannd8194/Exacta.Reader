@@ -647,7 +647,7 @@ class HomeView(context: Context, private val onAction: (Action, String?) -> Unit
                 val sx = x + (i % 3) * slotW
                 val cy = fy + (i / 3) * (cellH + 6 * u)
                 if (ore == null) k.art(c, "art_crystal", sx + (slotW - oreS) / 2, cy, oreS, 50)
-                else k.stage(c, com.exacta.reader.data.KhaiLo.stage(ore), sx + (slotW - oreS) / 2, cy, oreS)
+                else k.stage(c, ore.tier, com.exacta.reader.data.KhaiLo.stage(ore), sx + (slotW - oreS) / 2, cy, oreS)
                 val label = when {
                     ore == null -> "·"
                     ore.inKiep -> "kiếp"
@@ -662,7 +662,7 @@ class HomeView(context: Context, private val onAction: (Action, String?) -> Unit
         val art = minOf(w * 0.86f, bottom - top - textH).coerceAtLeast(48 * u)
         val ay = top + maxOf(0f, (bottom - top - art - textH) / 2)
         if (o == null) k.art(c, "art_crystal", x + (w - art) / 2, ay, art, 90)
-        else k.stage(c, st, x + (w - art) / 2, ay, art)
+        else k.stage(c, o.tier, st, x + (w - art) / 2, ay, art)
         var ty = ay + art + 6 * u
         k.centeredFit(c, head, x, w, ty, nb)
         ty += k.lineH(nb)
