@@ -5,7 +5,7 @@ screen (1072 x 1448 at 300 ppi = 91 x 123 mm), black and white for e-ink.
 The numbers and names are read from the Kotlin sources, so the guide follows the game. The page is
 written as HTML, printed by Edge (headless), then numbered and given an outline with PyMuPDF.
 
-    python tools/cam_nang.py            -> dist/Van-Quyen-Tien-Do-<version>-Cam-nang.pdf
+    python tools/cam_nang.py            -> dist/Tien-Thu-Cac-<version>-Cam-nang.pdf (older ones in luu-tru/cam-nang)
 """
 import html
 import os
@@ -1312,7 +1312,7 @@ def main():
         page.draw_line((15.6, h - 15), (w - 15.6, h - 15), color=(0.6, 0.6, 0.6), width=0.3)
     doc.set_toc([[lvl, title, pages[i] + 1] for i, (lvl, title, _) in enumerate(TOC)])
     doc.set_metadata({'title': 'Vạn Quyển Tiên Đồ · Cẩm nang tu tiên', 'author': 'Vạn Quyển Tiên Đồ', 'subject': f'Bản {VERSION}'})
-    out = os.path.join(ROOT, 'dist', f'Van-Quyen-Tien-Do-{VERSION}-Cam-nang.pdf')
+    out = os.path.join(ROOT, 'dist', f'Tien-Thu-Cac-{VERSION}-Cam-nang.pdf')
     doc.save(out, garbage=4, deflate=True)
     print(out, doc.page_count, 'pages')
 
