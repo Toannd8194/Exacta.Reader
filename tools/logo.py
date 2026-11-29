@@ -2,8 +2,10 @@
 icons: a pavilion of books, three roofs high, standing on clouds; its door open on a book shining;
 the full moon behind it, sparks of qi round it; on a tile of night blue.
 
-    python tools/logo.py            writes res/drawable-nodpi/logo.png and every launcher icon
     python tools/logo.py out.png    a preview sheet only
+
+4.4.1: the app icon is the user's own drawing (tools/logo_user.py, art/logo); this pavilion is kept
+only as a sketch and writes nothing without a preview path.
 """
 import math
 import os
@@ -116,6 +118,8 @@ def main():
             x += t.width + 24
         sheet.save(sys.argv[1])
         return
+    print("the app icon is the user's drawing now: run tools/logo_user.py")
+    return
     tile(512).save(os.path.join(RES, "drawable-nodpi", "logo.png"))
     for name, f in DENSITIES.items():
         folder = os.path.join(RES, "mipmap-" + name)

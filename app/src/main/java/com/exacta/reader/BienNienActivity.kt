@@ -174,6 +174,8 @@ class BienNienActivity : TabActivity() {
                 "Đánh dấu trang bằng ấn giữ góc phải; lò không còn kẹt (tự nạp vừa sức, điều kiện vừa tầm, phong ấn pháp bảo); kiếp phá lô hỏng chỉ độ lại kiếp; nút popup to hơn; dấu cảnh giới vẽ lại nét hơn."),
             Era("4.4", "Tiên Thư Khai Các",
                 "Đổi tên thành Tiên Thư Các; logo pixel gác sách ba tầng trên mây dưới trăng; mười dấu cảnh giới là tranh của chính đạo hữu."),
+            Era("4.4.1", "Tiên Thư Ấn Ký",
+                "Icon phần mềm là tranh của chính đạo hữu: cuốn sách pixel mang ấn Tiên Nhân trong sương mù."),
         )
     }
 }

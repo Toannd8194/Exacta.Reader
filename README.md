@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-4.4.apk`](dist/Tien-Thu-Cac-4.4.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). Từ bản 0.3, mỗi bản APK được giữ lại trong `dist/` với tên phiên bản (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-4.4.1.apk`](dist/Tien-Thu-Cac-4.4.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). Từ bản 0.3, mỗi bản APK được giữ lại trong `dist/` với tên phiên bản (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`dist/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](dist/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -25,6 +25,14 @@ Bản thiết kế phần hai (sáu giới sau Lục Giới Môn, lộ trình 2.
 
 Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các (3.1 – 3.4):
 [`docs/Ke-hoach-nang-cap-cong-phap.md`](docs/Ke-hoach-nang-cap-cong-phap.md).
+
+## Bản 4.4.1 · Tiên Thư Ấn Ký
+
+- **Icon phần mềm** là tranh của chính đạo hữu «Tiên Thư Các · Tiên Nhân»: cuốn sách pixel bìa xanh, ấn Tiên Nhân giữa
+  bìa, sương mù và sao quanh. Dùng nguyên tranh (giữ ở `art/logo`), chỉ thu nhỏ cho từng cỡ bằng `tools/logo_user.py`;
+  icon thích ứng đặt tranh nền trong suốt vào vùng an toàn, nền cùng màu xanh đêm của tranh. Logo trong app cũng là tranh
+  này. Gác sách vẽ ở bản 4.4 chỉ còn là bản phác (`tools/logo.py`).
+- versionCode 441.
 
 ## Bản 4.4 · Tiên Thư Khai Các
 
@@ -672,6 +680,7 @@ Bước đầu của bản thiết kế nâng cấp: người tu có thân, có 
   | 4.2.1 | Linh Quang Nội Uẩn | Bảo phôi chung từ giai đoạn 4 (Uẩn linh thay Khai phong); icon vẽ lại theo chuẩn icon Pháp bảo |
   | 4.3 | Ngọc Thiêm Ký Lộ | Đánh dấu trang; lò không kẹt, phong ấn pháp bảo; nút popup to; dấu cảnh giới lưới 64 |
   | 4.4 | Tiên Thư Khai Các | Đổi tên Tiên Thư Các, logo gác sách pixel, dấu cảnh giới là tranh của đạo hữu |
+  | 4.4.1 | Tiên Thư Ấn Ký | Icon phần mềm là tranh sách Tiên Nhân của đạo hữu |
 
 - **Tối ưu**: các nét chữ và nét viền của giao diện được tạo một lần thay vì mỗi lần vẽ; mã hình vẽ được tra một lần
   rồi nhớ; bỏ hình lò cũ không còn dùng. Luật tu tiên (Cài đặt › Tu tiên) viết lại theo luật hiện tại.
