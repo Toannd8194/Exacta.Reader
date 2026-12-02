@@ -180,6 +180,8 @@ class BienNienActivity : TabActivity() {
                 "Bản vĩnh cửu: 24 nhân vật và 72 linh thú chia sáu phẩm, khung theo phẩm; mọi hình vẽ lại một phong cách chibi pixel; gặp, thuần phục, nuôi linh thú bằng chữ đọc; chế độ Tĩnh tâm khi đọc."),
             Era("8.8.1", "Hiệp Khách Hành",
                 "Bỏ hẳn linh thú, trả lại pháp bảo, đan phù như trước; bốn hiệp khách võ hiệp pixel toàn thân, y phục năm bậc theo cảnh giới và hai mùa theo tiết khí, tay cầm đạo cụ của đạo lộ ba cấp."),
+            Era("8.8.2", "Hiệp Khách Hành · Họa lại",
+                "Vẽ lại bốn hiệp khách thành chân dung nửa người, mặt nghiêng nhẹ, dáng thon, nét gấp đôi; kiếm, búa đeo sau lưng, vật pháp bay bên vai; ô hình trên Home gọn hơn."),
         )
     }
 }

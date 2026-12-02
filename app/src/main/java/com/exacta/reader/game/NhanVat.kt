@@ -3,11 +3,12 @@ package com.exacta.reader.game
 import com.exacta.reader.data.DaoLo
 
 /**
- * 8.8.1 Hình tướng: four wuxia heroes drawn whole in pixel art (tools/vo_hiep.py). Their clothes follow
+ * 8.8.1 Hình tướng (8.8.2: half-length portraits, the face turned a little): four wuxia heroes in pixel art (tools/vo_hiep.py). Their clothes follow
  * the realm in five stages and the season of the solar year in two (Xuân Hạ from Lập xuân, Thu Đông from
  * Lập thu); the road of cultivation (DaoLo) adds its piece in three levels by realm.
  *
- * Drawings: hinh_<model>_<season>_<stage> and, laid over them, dao_<way>_<level>; both 160 × 176.
+ * Drawings: hinh_<model>_<season>_<stage> and, laid over them, dao_<way>_<level> (in front) and
+ * dao_<way>_<level>_sau (behind: a sword on the back, things floating by the shoulder); all 240 × 240 (80 × 80 cells ×3).
  */
 object NhanVat {
     val NAMES = arrayOf("Thiếu Hiệp", "Thư Sinh", "Lãng Khách", "Võ Tăng")
@@ -15,7 +16,7 @@ object NhanVat {
         "Kiếm khách trẻ búi tóc, dải lụa đỏ bay theo gió.",
         "Nho sinh khăn đen, tay áo rộng, bụng chứa vạn quyển.",
         "Kẻ lang bạt nón tre, râu lún phún, khăn quàng bạc màu.",
-        "Võ tăng đầu trọc sáu chấm hương, tràng hạt trước ngực.",
+        "Võ tăng đầu trọc sáu chấm hương, tràng hạt quanh cổ.",
     )
     val COUNT = NAMES.size
 

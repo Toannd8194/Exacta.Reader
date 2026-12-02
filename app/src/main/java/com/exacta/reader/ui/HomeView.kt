@@ -176,8 +176,8 @@ class HomeView(context: Context, private val onAction: (Action, String?) -> Unit
         val biH = 2 * sl + 6 * u
         val saying = k.wrap(Texts.PROVERBS[proverb], w, small, 3)
         val sayingH = 12 * u + saying.size * sl
-        // 8.8.1: the cultivator's whole figure on the left of the greeting.
-        val people = 112 * u
+        // 8.8.2: the cultivator's portrait on the left of the greeting.
+        val people = 84 * u
         val blocks = mutableListOf(maxOf(sl, people), realmH, barH, statsH, termH, trialH, biH)
         val inner = r.height() - 2 * pad
         if (Store.showProverb && blocks.sum() + sayingH + 7 * 10 * u <= inner) blocks.add(sayingH)

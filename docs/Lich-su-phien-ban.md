@@ -2,6 +2,28 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 8.8.1 · Hiệp Khách Hành
+
+Sửa lại bản 8.8 theo ý đạo hữu: bỏ những hình vẽ lại chưa đẹp, giữ một bộ hình tướng võ hiệp vẽ kỹ.
+
+- **Bỏ hẳn linh thú**: không còn gặp, thuần phục, nuôi; mọi phần thưởng của linh thú cũng bỏ. Luyện bảo, khai lô giữ
+  nguyên. Dữ liệu linh thú cũ trong bản lưu được bỏ qua.
+- **Pháp bảo, đan phù** trở lại hình của 4.4.1; khoáng thạch, luyện bảo, icon giữ như 8.8.
+- **Bốn hiệp khách** pixel toàn thân, kiểu chibi võ hiệp, vẽ tay từng ô (`tools/vo_hiep.py`): Thiếu Hiệp (kiếm khách
+  búi tóc, dải lụa đỏ), Thư Sinh (khăn nho, tay áo rộng), Lãng Khách (nón tre, râu lún phún), Võ Tăng (đầu trọc, tràng
+  hạt, cà sa). Đứng bên trái câu chào trên Home; chạm vào để đổi.
+- **Y phục năm bậc theo cảnh giới**: áo vải thô (Luyện Khí), áo nhuộm viền (Kim Đan), viền vàng và ngọc bội (Hóa
+  Thần), giáp vai và áo choàng (Hợp Thể), tiên y và hào quang (Tiên nhân).
+- **Hai mùa theo tiết khí**, tự đổi: Xuân Hạ (từ Lập xuân) áo mỏng sáng màu; Thu Đông (từ Lập thu) áo choàng, cổ lông.
+- **Đạo cụ theo đạo lộ × ba cấp** (Nhập môn; Tiểu thành từ Hóa Thần; Đại thành từ Đại Thừa): Pháp tu lá bùa → quyển
+  sách → linh châu bay; Thể tu vải quấn tay → hộ uyển sắt → hộ uyển vàng; Thần tu đèn lồng → thiên nhãn → thiên nhãn
+  sáng; Kiếm tu kiếm vỏ gỗ → ngọc kiếm → phi kiếm vàng; Bách nghệ búa rèn → búa và hồ lô → đỉnh vàng.
+- Màn **Hình tướng** ba thẻ: Hiệp khách (chọn một trong bốn), Y phục (năm bậc × hai mùa), Đạo cụ (năm đạo × ba cấp).
+- Tông môn, Quy Nhất không còn chân dung đối thủ, sứ giả. Tĩnh tâm khi đọc giữ nguyên.
+- versionCode 881.
+
+Ở 8.8.2 bốn hiệp khách được vẽ lại thành chân dung; xem bản 8.8.2.
+
 ## Bản 8.8 · Vạn Cổ Thư Đăng
 
 Bản cuối, để đọc mãi không cần nâng cấp: ngọn đèn sách muôn đời. Mọi hình trong app một phong cách chibi pixel theo ảnh mẫu

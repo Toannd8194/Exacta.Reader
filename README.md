@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-8.8.1.apk`](dist/Tien-Thu-Cac-8.8.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-8.8.2.apk`](dist/Tien-Thu-Cac-8.8.2.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -26,25 +26,22 @@ Bản thiết kế phần hai (sáu giới sau Lục Giới Môn, lộ trình 2.
 Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các (3.1 – 3.4):
 [`docs/Ke-hoach-nang-cap-cong-phap.md`](docs/Ke-hoach-nang-cap-cong-phap.md).
 
-## Bản hiện tại · 8.8.1 · Hiệp Khách Hành
+## Bản hiện tại · 8.8.2 · Hiệp Khách Hành · Họa lại
 
-Sửa lại bản 8.8 theo ý đạo hữu: bỏ những hình vẽ lại chưa đẹp, giữ một bộ hình tướng võ hiệp vẽ kỹ.
+Vẽ lại bốn hiệp khách thành chân dung, thon gọn và nét cao hơn.
 
-- **Bỏ hẳn linh thú**: không còn gặp, thuần phục, nuôi; mọi phần thưởng của linh thú cũng bỏ. Luyện bảo, khai lô giữ
-  nguyên. Dữ liệu linh thú cũ trong bản lưu được bỏ qua.
-- **Pháp bảo, đan phù** trở lại hình của 4.4.1; khoáng thạch, luyện bảo, icon giữ như 8.8.
-- **Bốn hiệp khách** pixel toàn thân, kiểu chibi võ hiệp, vẽ tay từng ô (`tools/vo_hiep.py`): Thiếu Hiệp (kiếm khách
-  búi tóc, dải lụa đỏ), Thư Sinh (khăn nho, tay áo rộng), Lãng Khách (nón tre, râu lún phún), Võ Tăng (đầu trọc, tràng
-  hạt, cà sa). Đứng bên trái câu chào trên Home; chạm vào để đổi.
-- **Y phục năm bậc theo cảnh giới**: áo vải thô (Luyện Khí), áo nhuộm viền (Kim Đan), viền vàng và ngọc bội (Hóa
-  Thần), giáp vai và áo choàng (Hợp Thể), tiên y và hào quang (Tiên nhân).
-- **Hai mùa theo tiết khí**, tự đổi: Xuân Hạ (từ Lập xuân) áo mỏng sáng màu; Thu Đông (từ Lập thu) áo choàng, cổ lông.
-- **Đạo cụ theo đạo lộ × ba cấp** (Nhập môn; Tiểu thành từ Hóa Thần; Đại thành từ Đại Thừa): Pháp tu lá bùa → quyển
-  sách → linh châu bay; Thể tu vải quấn tay → hộ uyển sắt → hộ uyển vàng; Thần tu đèn lồng → thiên nhãn → thiên nhãn
-  sáng; Kiếm tu kiếm vỏ gỗ → ngọc kiếm → phi kiếm vàng; Bách nghệ búa rèn → búa và hồ lô → đỉnh vàng.
-- Màn **Hình tướng** ba thẻ: Hiệp khách (chọn một trong bốn), Y phục (năm bậc × hai mùa), Đạo cụ (năm đạo × ba cấp).
-- Tông môn, Quy Nhất không còn chân dung đối thủ, sứ giả. Tĩnh tâm khi đọc giữ nguyên.
-- versionCode 881.
+- **Chân dung nửa người**, mặt nghiêng nhẹ (ba phần tư): mắt gần to hơn mắt xa, tai và má bên phải, sống mũi đổ bóng.
+- **Nét gấp đôi**: mỗi hình 80 × 80 ô (8.8.1 là 40 × 44 ô cả người), xuất 240 × 240 điểm ảnh, không nhòe.
+- **Dựng khối, đổ bóng** (`tools/vo_hiep.py`): tóc, giáp vai tròn sáng trên trái; da mịn; áo dải sáng bên trái, tối
+  bên phải; bộ phận nằm trên kẻ nét tối lên bộ phận nằm dưới; cả hình có viền ngoài.
+- **Bốn hiệp khách**: Thiếu Hiệp búi tóc, đuôi tóc, dải lụa đỏ; Thư Sinh mũ nho, tóc rẽ ngôi; Lãng Khách nón tre, tóc
+  dài, râu lún phún, mặt khuất bóng nón; Võ Tăng sáu chấm hương, tràng hạt quanh cổ, cà sa chéo vai.
+- **Y phục năm bậc**: vải thô có miếng vá; nhuộm viền; viền vàng, mây thêu trước ngực; giáp vai và cổ áo choàng; tiên
+  y trắng, giáp vàng, vầng sáng sau đầu. Thu Đông: áo khoác vai, cổ lông.
+- **Đạo cụ hai lớp**: kiếm, búa đeo sau lưng (chuôi nhô qua vai), lá bùa, sách, linh châu, đèn lồng, đỉnh vàng bay
+  bên vai; thiên nhãn trên trán; Thể tu giơ nắm tay quấn vải, đeo hộ uyển.
+- Ô hình trên Home gọn hơn (chân dung vuông, nhỏ hơn hình cả người của 8.8.1). Mọi luật của 8.8.1 giữ nguyên.
+  versionCode 882.
 
 ## Các phiên bản
 
@@ -96,6 +93,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 4.4.1 | Tiên Thư Ấn Ký | Icon phần mềm là tranh sách Tiên Nhân của đạo hữu |
 | 8.8 | Vạn Cổ Thư Đăng | Bản vĩnh cửu: 24 nhân vật, 72 linh thú, sáu phẩm sáu khung, mọi hình chibi pixel, Tĩnh tâm |
 | 8.8.1 | Hiệp Khách Hành | Bỏ linh thú, trả lại pháp bảo cũ; bốn hiệp khách võ hiệp, y phục theo cảnh giới và mùa, đạo cụ theo đạo lộ |
+| 8.8.2 | Hiệp Khách Hành · Họa lại | Bốn hiệp khách vẽ lại thành chân dung nghiêng nhẹ, nét gấp đôi; đạo cụ sau lưng, bên vai |
 
 ## Build (Windows, dòng lệnh)
 
@@ -122,7 +120,7 @@ khóa debug.
 - `dist/`: bản cài hiện tại.
 - `docs/`: thiết kế, kế hoạch nâng cấp, [lịch sử phiên bản](docs/Lich-su-phien-ban.md).
 - `art/logo/`: tranh gốc của icon phần mềm (của đạo hữu), `tools/logo_user.py` thu nhỏ cho từng cỡ.
-- `tools/`: script vẽ (`vo_hiep.py` bốn hiệp khách; khoáng thạch, pháp bảo, luyện bảo, icon) và dựng tài liệu (cẩm nang,
+- `tools/`: script vẽ (`vo_hiep.py` chân dung bốn hiệp khách; khoáng thạch, pháp bảo, luyện bảo, icon) và dựng tài liệu (cẩm nang,
   PDF từ Markdown). `art/vo_hiep_sheet.png`: tấm xem chung các hình tướng.
 - `luu-tru/`: những gì của bản cũ: `apk/0.x` … `apk/8.x` (bản cài cũ), `cam-nang/` (cẩm nang PDF theo bản), `anh/`
   (ảnh màn hình 0.5 – 1.0.1), `cong-cu/` (script đã thôi dùng; `cong-cu/8.8/` bộ vẽ chibi, linh thú, nhân vật của 8.8).
