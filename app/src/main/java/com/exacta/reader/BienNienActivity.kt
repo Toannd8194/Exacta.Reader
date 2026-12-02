@@ -178,6 +178,8 @@ class BienNienActivity : TabActivity() {
                 "Icon phần mềm là tranh của chính đạo hữu: cuốn sách pixel mang ấn Tiên Nhân trong sương mù."),
             Era("8.8", "Vạn Cổ Thư Đăng",
                 "Bản vĩnh cửu: 24 nhân vật và 72 linh thú chia sáu phẩm, khung theo phẩm; mọi hình vẽ lại một phong cách chibi pixel; gặp, thuần phục, nuôi linh thú bằng chữ đọc; chế độ Tĩnh tâm khi đọc."),
+            Era("8.8.1", "Hiệp Khách Hành",
+                "Bỏ hẳn linh thú, trả lại pháp bảo, đan phù như trước; bốn hiệp khách võ hiệp pixel toàn thân, y phục năm bậc theo cảnh giới và hai mùa theo tiết khí, tay cầm đạo cụ của đạo lộ ba cấp."),
         )
     }
 }

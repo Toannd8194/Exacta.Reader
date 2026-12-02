@@ -30,7 +30,7 @@ import kotlin.random.Random
  */
 @SuppressLint("ViewConstructor")
 class HomeView(context: Context, private val onAction: (Action, String?) -> Unit) : View(context) {
-    enum class Action { READ, LIBRARY, PHAP_BAO, TU_VI, SETTINGS, PERMISSION, DAO_HIEU, NIEN_KY, CONG_PHAP, DONG_PHU, TONG_MON, BI_CANH, DAO_LO, LINH_GIOI, KET, GIOI, AVATAR, LINH_THU }
+    enum class Action { READ, LIBRARY, PHAP_BAO, TU_VI, SETTINGS, PERMISSION, DAO_HIEU, NIEN_KY, CONG_PHAP, DONG_PHU, TONG_MON, BI_CANH, DAO_LO, LINH_GIOI, KET, GIOI, AVATAR }
 
     var book: Book? = null
     var needsPermission = false
@@ -176,25 +176,21 @@ class HomeView(context: Context, private val onAction: (Action, String?) -> Unit
         val biH = 2 * sl + 6 * u
         val saying = k.wrap(Texts.PROVERBS[proverb], w, small, 3)
         val sayingH = 12 * u + saying.size * sl
-        // 8.8: the cultivator's look on the left of the greeting, the companion beast on the right.
-        val people = 78 * u
+        // 8.8.1: the cultivator's whole figure on the left of the greeting.
+        val people = 112 * u
         val blocks = mutableListOf(maxOf(sl, people), realmH, barH, statsH, termH, trialH, biH)
         val inner = r.height() - 2 * pad
         if (Store.showProverb && blocks.sum() + sayingH + 7 * 10 * u <= inner) blocks.add(sayingH)
         val gap = ((inner - blocks.sum()) / (blocks.size - 1)).coerceIn(4 * u, 26 * u)
         var y = r.top + pad + maxOf(0f, (inner - blocks.sum() - gap * (blocks.size - 1)) / 2)
 
-        val av = RectF(x - 6 * u, y, x - 6 * u + people, y + people)
-        k.art(c, "char_%02d".format(Store.avatar.coerceIn(0, com.exacta.reader.game.NhanVat.COUNT - 1)), av.left, av.top, people)
+        val fw = people * Ink.FIGURE_W
+        val av = RectF(x - 6 * u, y, x - 6 * u + fw, y + people)
+        k.figure(c, com.exacta.reader.game.NhanVat.now(Store.avatar, Store.realmCap), av.left, av.top, people)
         on(av, Action.AVATAR)
-        val lt = com.exacta.reader.data.LinhThu
-        val pet = RectF(x + w + 6 * u - people, y, x + w + 6 * u, y + people)
-        if (lt.companion >= 0) k.art(c, "beast_%02d".format(lt.companion), pet.left, pet.top, people)
-        else if (lt.pending >= 0) k.art(c, "beast_%02d".format(lt.pending), pet.left, pet.top, people, 90)
-        on(pet, Action.LINH_THU)
-        val gl = k.wrap(greet, w - 2 * people, dark, 2)
+        val gl = k.wrap(greet, w - 2 * fw, dark, 2)
         var gy = y + (people - gl.size * sl) / 2
-        for (l in gl) { k.centered(c, l, x + people, w - 2 * people, gy, dark); gy += sl }
+        for (l in gl) { k.centered(c, l, x + fw, w - 2 * fw, gy, dark); gy += sl }
         y += maxOf(sl, people) + gap
 
         // The realm: its mark, its name large, the tu vi under it.

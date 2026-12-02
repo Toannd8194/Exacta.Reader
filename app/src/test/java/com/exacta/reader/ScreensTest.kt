@@ -373,18 +373,13 @@ class ScreensTest {
 
     @Test fun tongMon() = tabs(TongMonActivity::class.java, "tongmon")
 
-    /** 8.8: the looks, a companion, the book of 72, tracks being followed. */
+    /** 8.8.1: the four heroes, the clothes by realm and season, the road's pieces; the figure on Home. */
     @Test fun dongHanh() {
-        val lt = com.exacta.reader.data.LinhThu
         val cap = Store.realmCap
+        val way = com.exacta.reader.data.DaoLo.way
         Store.realmCap = 4
-        lt.reset(); lt.started = true
-        for (i in listOf(0, 1, 3, 6, 7, 9, 14, 21, 33, 40)) { lt.level[i] = 1 + i % 9; lt.seen[i] = true }
-        for (i in listOf(2, 5, 12, 44)) lt.seen[i] = true
-        lt.companion = 21; lt.exp = 23_000
-        lt.pending = 44; lt.pendingDay = Store.today() - 2
-        lt.tamed = 10; lt.fled = 2; lt.last = "Thuần phục Kim Văn Hổ: theo bên cạnh đạo hữu"
-        Store.avatar = 13
+        com.exacta.reader.data.DaoLo.way = 3
+        Store.avatar = 2
         tabs(DongHanhActivity::class.java, "donghanh")
         com.exacta.reader.ui.Ink.recordCuts = true
         com.exacta.reader.ui.Ink.cuts.clear()
@@ -393,8 +388,8 @@ class ScreensTest {
         shoot(root(h), "donghanh_home")
         com.exacta.reader.ui.Ink.recordCuts = false
         File(out, "donghanh_home_cuts.txt").writeText(com.exacta.reader.ui.Ink.cuts.joinToString(System.lineSeparator()))
-        lt.reset(); lt.started = true
         Store.avatar = 0
+        com.exacta.reader.data.DaoLo.way = way
         Store.realmCap = cap
     }
 

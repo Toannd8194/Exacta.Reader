@@ -2,6 +2,37 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 8.8 · Vạn Cổ Thư Đăng
+
+Bản cuối, để đọc mãi không cần nâng cấp: ngọn đèn sách muôn đời. Mọi hình trong app một phong cách chibi pixel theo ảnh mẫu
+của đạo hữu (đầu to, mảng màu phẳng ba bốn sắc, viền tối riêng từng phần); trên e-ink hiện bằng các sắc xám của máy.
+
+- **Sáu phẩm, sáu khung** (Hoàng, Huyền, Địa, Thiên, Âm Dương, Hỗn Độn) cho nhân vật, linh thú và pháp bảo: phẩm càng cao
+  khung càng nhiều trang trí (viền đôi, góc kim cương, vương miện, cánh, tia sáng, lửa và sao) và càng khó gặp.
+- **24 nhân vật**, mỗi phẩm bốn (tiều phu, thư sinh … tông chủ, ma tôn … tiên quân, lão tổ; `tools/nhan_vat.py`):
+  - **Hình tướng**: chọn một làm hình của đạo hữu, đứng bên trái câu chào trên Home; phẩm cao mở theo cảnh giới (Huyền từ
+    Trúc Cơ, Địa từ Kim Đan, Thiên từ Hóa Thần, Âm Dương từ Hợp Thể, Hỗn Độn khi thành tiên).
+  - Cũng là người trong truyện: đối thủ đồng môn ở Tông môn, sứ giả các giới ở Quy Nhất.
+- **72 linh thú**, mười hai họ (Hồ, Thố, Lộc, Hạc, Quy, Hổ, Long, Phượng, Lân, Hùng, Ngư, Viên) × sáu phẩm, từ con vật
+  thường tới thần thú (Sơn Hồ … Cửu Vĩ Thiên Hồ, Thanh Xà … Tổ Long, Hoàng Kê … Phượng Hoàng; `tools/linh_thu.py`):
+  - **Gặp**: mỗi 2 vạn chữ đọc có thể gặp dấu vết một linh thú; phẩm cao hiếm hơn nhiều, Địa trở lên chỉ hiện khi cảnh
+    giới đủ cao.
+  - **Thuần phục**: đọc đủ ngày theo dấu vết (Hoàng 1 ngày × 10 phút … Hỗn Độn 7 ngày × 30 phút, trong 3 – 14 ngày); lỡ thì
+    linh thú bỏ đi. Gặp lại con đã có thì nó lên một cấp.
+  - **Nuôi**: linh thú đồng hành lớn lên tới cấp 9 theo chữ đọc; đứng bên phải câu chào trên Home.
+  - **Giúp**: mỗi họ một việc: kỳ ngộ, tâm ma lắng thêm, linh thạch, bí cảnh, lò luyện, luyện đan; tăng theo phẩm và cấp.
+  - Màn **Đồng hành** (chạm hình tướng hoặc linh thú trên Home): Hình tướng, Linh thú, Sổ linh thú (72 ô, con chưa gặp chỉ
+    là khung mờ và dấu hỏi), Dấu vết.
+- **Vẽ lại tất cả** theo một phong cách: 72 pháp bảo mỗi món một hình đúng tên (`tools/phap_bao72.py`), 18 đan dược và phù
+  chú (`tools/dan_phu.py`), khoáng thạch, linh thạch, 36 hình luyện bảo, mọi icon. Dấu thập đại cảnh giới và icon phần mềm
+  vẫn là tranh của đạo hữu. Hình pixel phóng to giữ nguyên ô vuông, không nhòe.
+- **Tĩnh tâm khi đọc** (Cài đặt): bật thì lúc đọc không hiện gì của trò tu tiên (chân trang, kỳ ngộ); mọi thứ vẫn tính,
+  kỳ ngộ chờ ở Home.
+- Bảo khố: tên dài hai dòng không còn đè lên viền ô.
+- versionCode 880.
+
+Ở 8.8.1 linh thú, 24 nhân vật, sáu khung phẩm và các hình vẽ lại của 8.8 đã bỏ; xem bản 8.8.1.
+
 ## Bản 4.4.1 · Tiên Thư Ấn Ký
 
 - **Icon phần mềm** là tranh của chính đạo hữu «Tiên Thư Các · Tiên Nhân»: cuốn sách pixel bìa xanh, ấn Tiên Nhân giữa
