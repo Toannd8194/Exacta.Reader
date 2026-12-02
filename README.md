@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-4.4.1.apk`](dist/Tien-Thu-Cac-4.4.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-8.8.apk`](dist/Tien-Thu-Cac-8.8.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -26,13 +26,34 @@ Bản thiết kế phần hai (sáu giới sau Lục Giới Môn, lộ trình 2.
 Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các (3.1 – 3.4):
 [`docs/Ke-hoach-nang-cap-cong-phap.md`](docs/Ke-hoach-nang-cap-cong-phap.md).
 
-## Bản hiện tại · 4.4.1 · Tiên Thư Ấn Ký
+## Bản hiện tại · 8.8 · Vạn Cổ Thư Đăng (bản vĩnh cửu)
 
-- **Icon phần mềm** là tranh của chính đạo hữu «Tiên Thư Các · Tiên Nhân»: cuốn sách pixel bìa xanh, ấn Tiên Nhân giữa
-  bìa, sương mù và sao quanh. Dùng nguyên tranh (giữ ở `art/logo`), chỉ thu nhỏ cho từng cỡ bằng `tools/logo_user.py`;
-  icon thích ứng đặt tranh nền trong suốt vào vùng an toàn, nền cùng màu xanh đêm của tranh. Logo trong app cũng là tranh
-  này. Gác sách vẽ ở bản 4.4 cất ở `luu-tru/cong-cu/logo_gac_sach.py`.
-- versionCode 441.
+Bản cuối, để đọc mãi không cần nâng cấp: ngọn đèn sách muôn đời. Mọi hình trong app một phong cách chibi pixel theo ảnh mẫu
+của đạo hữu (đầu to, mảng màu phẳng ba bốn sắc, viền tối riêng từng phần); trên e-ink hiện bằng các sắc xám của máy.
+
+- **Sáu phẩm, sáu khung** (Hoàng, Huyền, Địa, Thiên, Âm Dương, Hỗn Độn) cho nhân vật, linh thú và pháp bảo: phẩm càng cao
+  khung càng nhiều trang trí (viền đôi, góc kim cương, vương miện, cánh, tia sáng, lửa và sao) và càng khó gặp.
+- **24 nhân vật**, mỗi phẩm bốn (tiều phu, thư sinh … tông chủ, ma tôn … tiên quân, lão tổ; `tools/nhan_vat.py`):
+  - **Hình tướng**: chọn một làm hình của đạo hữu, đứng bên trái câu chào trên Home; phẩm cao mở theo cảnh giới (Huyền từ
+    Trúc Cơ, Địa từ Kim Đan, Thiên từ Hóa Thần, Âm Dương từ Hợp Thể, Hỗn Độn khi thành tiên).
+  - Cũng là người trong truyện: đối thủ đồng môn ở Tông môn, sứ giả các giới ở Quy Nhất.
+- **72 linh thú**, mười hai họ (Hồ, Thố, Lộc, Hạc, Quy, Hổ, Long, Phượng, Lân, Hùng, Ngư, Viên) × sáu phẩm, từ con vật
+  thường tới thần thú (Sơn Hồ … Cửu Vĩ Thiên Hồ, Thanh Xà … Tổ Long, Hoàng Kê … Phượng Hoàng; `tools/linh_thu.py`):
+  - **Gặp**: mỗi 2 vạn chữ đọc có thể gặp dấu vết một linh thú; phẩm cao hiếm hơn nhiều, Địa trở lên chỉ hiện khi cảnh
+    giới đủ cao.
+  - **Thuần phục**: đọc đủ ngày theo dấu vết (Hoàng 1 ngày × 10 phút … Hỗn Độn 7 ngày × 30 phút, trong 3 – 14 ngày); lỡ thì
+    linh thú bỏ đi. Gặp lại con đã có thì nó lên một cấp.
+  - **Nuôi**: linh thú đồng hành lớn lên tới cấp 9 theo chữ đọc; đứng bên phải câu chào trên Home.
+  - **Giúp**: mỗi họ một việc: kỳ ngộ, tâm ma lắng thêm, linh thạch, bí cảnh, lò luyện, luyện đan; tăng theo phẩm và cấp.
+  - Màn **Đồng hành** (chạm hình tướng hoặc linh thú trên Home): Hình tướng, Linh thú, Sổ linh thú (72 ô, con chưa gặp chỉ
+    là khung mờ và dấu hỏi), Dấu vết.
+- **Vẽ lại tất cả** theo một phong cách: 72 pháp bảo mỗi món một hình đúng tên (`tools/phap_bao72.py`), 18 đan dược và phù
+  chú (`tools/dan_phu.py`), khoáng thạch, linh thạch, 36 hình luyện bảo, mọi icon. Dấu thập đại cảnh giới và icon phần mềm
+  vẫn là tranh của đạo hữu. Hình pixel phóng to giữ nguyên ô vuông, không nhòe.
+- **Tĩnh tâm khi đọc** (Cài đặt): bật thì lúc đọc không hiện gì của trò tu tiên (chân trang, kỳ ngộ); mọi thứ vẫn tính,
+  kỳ ngộ chờ ở Home.
+- Bảo khố: tên dài hai dòng không còn đè lên viền ô.
+- versionCode 880.
 
 ## Các phiên bản
 
@@ -82,6 +103,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 4.3 | Ngọc Thiêm Ký Lộ | Đánh dấu trang; lò không kẹt, phong ấn pháp bảo; nút popup to; dấu cảnh giới lưới 64 |
 | 4.4 | Tiên Thư Khai Các | Đổi tên Tiên Thư Các, logo gác sách pixel, dấu cảnh giới là tranh của đạo hữu |
 | 4.4.1 | Tiên Thư Ấn Ký | Icon phần mềm là tranh sách Tiên Nhân của đạo hữu |
+| 8.8 | Vạn Cổ Thư Đăng | Bản vĩnh cửu: 24 nhân vật, 72 linh thú, sáu phẩm sáu khung, mọi hình chibi pixel, Tĩnh tâm |
 
 ## Build (Windows, dòng lệnh)
 
@@ -108,7 +130,8 @@ khóa debug.
 - `dist/`: bản cài hiện tại.
 - `docs/`: thiết kế, kế hoạch nâng cấp, [lịch sử phiên bản](docs/Lich-su-phien-ban.md).
 - `art/logo/`: tranh gốc của icon phần mềm (của đạo hữu), `tools/logo_user.py` thu nhỏ cho từng cỡ.
-- `tools/`: script vẽ (khoáng thạch, pháp bảo, luyện bảo, icon) và dựng tài liệu (cẩm nang, PDF từ Markdown).
+- `tools/`: script vẽ (`chibi.py` bộ máy phong cách chung; nhân vật, linh thú, 72 pháp bảo, đan phù, khoáng thạch, luyện bảo,
+  icon) và dựng tài liệu (cẩm nang, PDF từ Markdown).
 - `luu-tru/`: những gì của bản cũ: `apk/0.x` … `apk/4.x` (bản cài cũ), `cam-nang/` (cẩm nang PDF theo bản), `anh/`
   (ảnh màn hình 0.5 – 1.0.1), `cong-cu/` (script đã thôi dùng).
 - `keystore/`, `keystore.properties`: khóa ký, chỉ ở máy này, không đưa lên GitHub.

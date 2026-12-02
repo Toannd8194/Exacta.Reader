@@ -750,7 +750,8 @@ REALMS = [realm0, realm1, realm2, realm3, realm4, realm5, realm6, realm7, realm8
 
 
 def grey(im):
-    return PB.mono(im)
+    """8.8: icons keep their colours (the app's chibi style); e-ink shows them in its own greys."""
+    return im
 
 
 def silhouette(im):

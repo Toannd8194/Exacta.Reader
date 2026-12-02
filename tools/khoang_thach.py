@@ -53,6 +53,9 @@ RAMPS = {
 }
 RAMPS = {k: [_hex(c) for c in v] for k, v in RAMPS.items()}
 LINE_RGB = (27, 19, 36)
+# 8.8: everything drawn here takes the chibi style of tools/chibi.py (flat tones, a warm dark line).
+CHIBI = True
+LINE_CHIBI = (43, 27, 30)
 
 
 def norm(v):
@@ -210,15 +213,21 @@ class Canvas:
         a = self.a | r
         coloured = (self.m[self.a] > 0).any()
         rgb = np.zeros((N, N, 3))
-        q = np.floor(np.clip(v, 0, 1) * 15 + 0.5) / 15
+        if CHIBI:
+            # 8.8: the app's one style (tools/chibi.py): four flat tones a material, a dark warm line.
+            vv = np.clip(v, 0, 1)
+            q = np.select([vv < 0.28, vv < 0.52, vv < 0.78], [0.2, 0.45, 0.7], 0.95)
+            idx = np.select([vv < 0.28, vv < 0.52, vv < 0.78], [1, 2, 3], 5)
+        else:
+            q = np.floor(np.clip(v, 0, 1) * 15 + 0.5) / 15
+            idx = np.clip((np.clip(v, 0, 1) * 6).astype(int), 0, 5)
         rgb[...] = (q * 255)[..., None]
         for k, ramp in RAMPS.items():
             mk = (self.m == k) & ~line
             if mk.any():
-                idx = np.clip((np.clip(v, 0, 1) * 6).astype(int), 0, 5)
                 pal = np.array(ramp, dtype=float)
                 rgb[mk] = pal[idx[mk]]
-        rgb[line] = LINE_RGB if coloured else (OUT * 255,) * 3
+        rgb[line] = (LINE_CHIBI if CHIBI else LINE_RGB) if coloured or CHIBI else (OUT * 255,) * 3
         # A ghost is there on every other pixel.
         a = a & ~(ghost & (((XX + YY).astype(int) % 2) == 0))
         out = np.dstack([np.clip(rgb, 0, 255), a[..., None] * 255.0]).astype(np.uint8)

@@ -2,6 +2,14 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 4.4.1 · Tiên Thư Ấn Ký
+
+- **Icon phần mềm** là tranh của chính đạo hữu «Tiên Thư Các · Tiên Nhân»: cuốn sách pixel bìa xanh, ấn Tiên Nhân giữa
+  bìa, sương mù và sao quanh. Dùng nguyên tranh (giữ ở `art/logo`), chỉ thu nhỏ cho từng cỡ bằng `tools/logo_user.py`;
+  icon thích ứng đặt tranh nền trong suốt vào vùng an toàn, nền cùng màu xanh đêm của tranh. Logo trong app cũng là tranh
+  này. Gác sách vẽ ở bản 4.4 cất ở `luu-tru/cong-cu/logo_gac_sach.py`.
+- versionCode 441.
+
 ## Bản 4.4 · Tiên Thư Khai Các
 
 - **Đổi tên app thành Tiên Thư Các**: tên dưới icon, trong Cài đặt, Thư viện, màn kết phần hai; file cài từ nay là

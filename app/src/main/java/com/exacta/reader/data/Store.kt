@@ -248,6 +248,8 @@ object Store {
     var homeStyle = 0           // see HomeView.STYLES
     var showHeader = true       // the book's title above the page
     var showNotices = true      // the cultivation's lines in the footer
+    var tinhTam = false         // 8.8 Tĩnh tâm: nothing of the game shows while reading; all is kept for Home
+    var avatar = 0              // 8.8: the cultivator's hình tướng (NhanVat, char_NN)
     var hyphens = false
     var indent = false
     var indentEm = 0.0          // 3.6: the first line's indent in em, 0 = none
@@ -293,6 +295,7 @@ object Store {
         if (!PhuLuc.started) PhuLuc.migrate()
         if (!NhatKy.started) NhatKy.migrate()
         if (!TienLo.started) TienLo.migrate()
+        if (!LinhThu.started) LinhThu.migrate()
     }
 
     private fun read(o: JSONObject) {
@@ -384,6 +387,7 @@ object Store {
         o.optJSONObject("phuLuc")?.let { PhuLuc.read(it) }
         o.optJSONObject("nhatKy")?.let { NhatKy.read(it) }
         o.optJSONObject("tienLo")?.let { TienLo.read(it) }
+        o.optJSONObject("linhThu")?.let { LinhThu.read(it) }
         o.optJSONObject("titles")?.let { t ->
             val v2 = t.optInt("v") >= 2
             val move = { i: Int -> if (v2 || i < 0) i else (i / 6) * 12 + i % 6 }
@@ -407,6 +411,7 @@ object Store {
             if (!it.optBoolean("homeStyles4")) homeStyle = intArrayOf(0, 0, 1, 2, 1, 3).getOrElse(homeStyle) { 0 }
             homeStyle = homeStyle.coerceIn(0, 3)
             showNotices = it.optBoolean("showNotices", showNotices); hyphens = it.optBoolean("hyphens", hyphens)
+            tinhTam = it.optBoolean("tinhTam", tinhTam); avatar = it.optInt("avatar", avatar)
             indent = it.optBoolean("indent", indent)
             indentEm = if (it.has("indentEm")) it.optDouble("indentEm") else if (indent) 1.0 else 0.0
             showProverb = it.optBoolean("showProverb", showProverb)
@@ -481,13 +486,14 @@ object Store {
             put("phuLuc", PhuLuc.toJson())
             put("nhatKy", NhatKy.toJson())
             put("tienLo", TienLo.toJson())
+            put("linhThu", LinhThu.toJson())
             put("titles", JSONObject().put("v", 2).put("chosen", titleChosen).put("last", titleLast).put("unseen", titleUnseen)
                 .put("days", JSONObject().apply { titleDays.forEach { (t, d) -> put(t.toString(), d) } }))
             put("prefs", JSONObject().put("fontSize", fontSize).put("lineHeight", lineHeight).put("margins", margins)
                 .put("fontFamily", fontFamily).put("justify", justify).put("swapTaps", swapTaps)
                 .put("uiScale", uiScale).put("birthDay", birthDay).put("birthMonth", birthMonth)
                 .put("textWeight", textWeight).put("footerMode", footerMode).put("weightRef", weightRef).put("weightPct", weightPct).put("chanTu", chanTu)
-                .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices)
+                .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam).put("avatar", avatar)
                 .put("hyphens", hyphens).put("indent", indentEm > 0).put("indentEm", indentEm).put("showProverb", showProverb)
                 .put("dailyGoal", dailyGoal).put("librarySort", librarySort).put("idleMinutes", idleMinutes)
                 .put("refreshEvery", refreshEvery).put("sizeBase156", true).put("kyNgoPopup", kyNgoPopup).put("homeStyles4", true)
@@ -544,6 +550,7 @@ object Store {
         PhuLuc.reset()
         NhatKy.reset()
         TienLo.reset()
+        LinhThu.reset()
         read(o)
         if (realmCap < 0) {
             realmCap = Realm.realmOf(Realm.level(totalWords))
@@ -564,6 +571,7 @@ object Store {
         if (!PhuLuc.started) PhuLuc.migrate()
         if (!NhatKy.started) NhatKy.migrate()
         if (!TienLo.started) TienLo.migrate()
+        if (!LinhThu.started) LinhThu.migrate()
         dirty = true
         save()
         return true
@@ -733,6 +741,7 @@ object Store {
         DaoPhap.onWords(words, book)
         TeLuyen.onWords(words)
         TienLo.onWords(words)
+        LinhThu.onWords(words)
         // The forge burns with every word read, in any book (twice on feast days with Tứ Hải Long Cung).
         var burn = if (setActive(6) && feastDay()) words * 2 else words
         burn = burn * (100 + PhapMon.effectValue(PhapMon.E_LO_LUYEN, DaoPhap.lv(PhapMon.E_LO_LUYEN))) / 100
@@ -742,7 +751,8 @@ object Store {
         }
         if (beQuanTarget > 0) burn = burn * beQuanBurn() / 10
         burn = burn * TranPhap.burnPercent() / 100
-        ltWords += words * (100 + PhapMon.effectValue(PhapMon.E_LINH_THACH, DaoPhap.lv(PhapMon.E_LINH_THACH)) + TranPhap.ltPart() - (if (DaoPhap.flaw(PhapMon.F_LINH_THACH)) 20 else 0)) / 100
+        burn = burn * (100 + LinhThu.part(LinhThu.P_LO)) / 100
+        ltWords += words * (100 + PhapMon.effectValue(PhapMon.E_LINH_THACH, DaoPhap.lv(PhapMon.E_LINH_THACH)) + TranPhap.ltPart() + LinhThu.part(LinhThu.P_LT) - (if (DaoPhap.flaw(PhapMon.F_LINH_THACH)) 20 else 0)) / 100
         while (ltWords >= 10_000) {
             ltWords -= 10_000
             gainLinhThach(5L * feastMultiplier())
@@ -1066,7 +1076,7 @@ object Store {
     fun luck(permille: Int): Int {
         if (permille >= 1000) return 1000
         val v = permille.toLong() * (if (setActive(10)) 15 else 10) / 10 * (if (seekWords > 0) 3 else 1) *
-            (if (beQuanTarget > 0) 2 else 1) * (100 + PhapMon.effectValue(PhapMon.E_KY_NGO, DaoPhap.lv(PhapMon.E_KY_NGO)) + TranPhap.kyNgo() - (if (DaoPhap.flaw(PhapMon.F_KY_NGO)) 20 else 0)) / 100
+            (if (beQuanTarget > 0) 2 else 1) * (100 + PhapMon.effectValue(PhapMon.E_KY_NGO, DaoPhap.lv(PhapMon.E_KY_NGO)) + TranPhap.kyNgo() + LinhThu.part(LinhThu.P_KY_NGO) - (if (DaoPhap.flaw(PhapMon.F_KY_NGO)) 20 else 0)) / 100
         return v.coerceAtMost(950).toInt()
     }
 
@@ -1596,6 +1606,7 @@ object Store {
         }
         TuLuyen.advance()
         TienLo.check()
+        LinhThu.check()
         DaoPhap.check()
         DongPhu.tick()
         TongMon.check()

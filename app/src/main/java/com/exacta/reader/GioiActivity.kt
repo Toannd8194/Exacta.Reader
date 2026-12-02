@@ -578,8 +578,12 @@ class GioiActivity : TabActivity() {
             val g = q.envoy
             val got = q.progress()
             val need = QuyNhat.ENVOY_GOAL[g]
-            k.text(c, q.envoyName(), a.left, y, sb)
-            y += sl + 4 * u
+            // 8.8: the envoy's face beside the name.
+            val fs = 2 * sl + 8 * u
+            val ev = com.exacta.reader.game.NhanVat.ENVOY[g.coerceIn(0, 5)]
+            k.framed(c, "char_%02d".format(ev), com.exacta.reader.game.NhanVat.grade(ev), a.left, y, fs)
+            k.text(c, q.envoyName(), a.left + fs + 12 * u, y + (fs - k.lineH(sb)) / 2, sb)
+            y += fs + 6 * u
             val shown = if (q.done) "xong" else if (g == QuyNhat.ENVOY_WORDS) "${Realm.van(minOf(got, need))} / ${Realm.van(need)} vạn" else "${minOf(got, need)} / $need"
             y = meterRow(c, k, QuyNhat.ENVOY_TASK[g], shown, if (q.done) 1f else got.toFloat() / need, a.left, y, a.width())
             y = para(c, k, "Xong việc: +${QuyNhat.REWARD} hỗn nguyên khí. Đã tiếp ${q.envoys} sứ giả.", a.left, y, a.width(), small, 2) + 14 * u

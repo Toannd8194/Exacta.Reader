@@ -160,6 +160,11 @@ class TongMonActivity : TabActivity() {
         val theirs = TongMon.rivalWords.toLong()
         val card = RectF(a.left, y, a.right, y + 2 * pad + k.lineH(k.ui10Bold) + 3 * sl)
         k.card(c, card, selected = mine > theirs)
+        // 8.8: the rival's face.
+        val face = card.height() - pad
+        val rv = com.exacta.reader.game.NhanVat.rival(TongMon.rivalName)
+        k.framed(c, "char_%02d".format(rv), com.exacta.reader.game.NhanVat.grade(rv), card.left + pad / 2, card.top + pad / 2, face)
+        card.left += face + pad / 2
         k.text(c, k.fit(TongMon.rivalName, card.width() - 2 * pad - 220 * u, k.ui10Bold), card.left + pad, card.top + pad, k.ui10Bold)
         k.right(c, TongMon.rivalRealm(), card.right - pad, card.top + pad + (k.lineH(k.ui10Bold) - sl) / 2, sb)
         var cy = card.top + pad + k.lineH(k.ui10Bold) + 2 * u

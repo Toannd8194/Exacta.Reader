@@ -454,8 +454,12 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         // 2.1: the tầng of a book are ngộ tính now; tầng 4 and 7 say so through the notes.
         lastTang = maxOf(lastTang, Realm.tangOf(book.percent))
         chapterTitle = locator.title ?: tocTitle(tocCurrent()) ?: chapterTitle
-        Store.takeNote().takeIf { it.isNotEmpty() && Store.showNotices }?.let { showNotice(it) }
-        com.exacta.reader.ui.KyNgoPopup.show(this)
+        if (Store.tinhTam) {
+            while (Store.takeNote().isNotEmpty()) Unit
+        } else {
+            Store.takeNote().takeIf { it.isNotEmpty() && Store.showNotices }?.let { showNotice(it) }
+            com.exacta.reader.ui.KyNgoPopup.show(this)
+        }
         if (noticePages > 0) noticePages--
         updateFooter()
         if (sheet.visibility == View.VISIBLE) sheet.invalidate()

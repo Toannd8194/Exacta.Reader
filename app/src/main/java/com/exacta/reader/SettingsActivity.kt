@@ -89,6 +89,10 @@ class SettingsActivity : TabActivity() {
                     choose("Ngừng tính giờ đọc sau", idles.map { "$it phút không chạm" }, idles.indexOf(Store.idleMinutes)) { Store.idleMinutes = idles[it] }
                 },
                 Row("Ngày sinh nhật", "$birth · cho đạo hiệu Sinh Thần Đọc Sách") { pickBirthday() },
+                Row("Tĩnh tâm khi đọc", if (Store.tinhTam) "Bật · đang đọc không hiện gì của trò tu tiên; mọi thứ vẫn tính, xem lại ở Home" else "Tắt · chân trang và kỳ ngộ hiện khi đọc") {
+                    Store.tinhTam = !Store.tinhTam
+                    Store.touch()
+                },
                 Row("Báo kỳ ngộ bằng khung nổi", if (Store.kyNgoPopup) "Bật · hiện cả khi đang đọc" else "Tắt · chỉ ghi ở chân trang và Niên kỷ") {
                     Store.kyNgoPopup = !Store.kyNgoPopup
                     Store.touch()

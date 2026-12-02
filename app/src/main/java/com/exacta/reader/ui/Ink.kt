@@ -327,13 +327,25 @@ class Ink(private val context: Context, width: Int) {
         centered(c, fit(s, w, q), x, w, y, q)
     }
 
+    /** 8.8: a sprite (char_NN, beast_NN) on the frame of its grade (frame_0 … frame_5), the frame as large as `size`. */
+    fun framed(c: Canvas, name: String, grade: Int, x: Float, y: Float, size: Float, alpha: Int = 255) {
+        art(c, "frame_" + grade.coerceIn(0, 5), x, y, size, alpha)
+        val inner = size * 0.76f
+        art(c, name, x + (size - inner) / 2, y + (size - inner) / 2 + size * 0.015f, inner, alpha)
+    }
+
     /** A grayscale drawing (res/drawable-nodpi/<name>.png) as it is, optionally faded. */
     fun art(c: Canvas, name: String, x: Float, y: Float, size: Float, alpha: Int = 255) {
         val id = drawable(name)
         if (id == 0) return
-        val p = if (alpha >= 255) pixels else Paint(pixels).apply { this.alpha = alpha }
-        c.drawBitmap(bitmap(id), null, RectF(x, y, x + size, y + size), p)
+        val bmp = bitmap(id)
+        // 8.8: pixel art grown larger keeps its square pixels; shrunk, it is smoothed.
+        val base = if (size >= bmp.width * 0.98f) blocky else pixels
+        val p = if (alpha >= 255) base else Paint(base).apply { this.alpha = alpha }
+        c.drawBitmap(bmp, null, RectF(x, y, x + size, y + size), p)
     }
+
+    private val blocky = Paint()
 
     /**
      * An ore of a grade (each its own stone, from a rough rock to the chaos star); with `bar`, a thin

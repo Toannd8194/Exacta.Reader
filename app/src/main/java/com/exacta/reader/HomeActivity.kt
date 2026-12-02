@@ -35,6 +35,9 @@ class HomeActivity : AppCompatActivity() {
                 }
                 HomeView.Action.DAO_HIEU -> startActivity(Intent(this, DaoHieuActivity::class.java))
                 HomeView.Action.NIEN_KY -> startActivity(Intent(this, NienKyActivity::class.java))
+                HomeView.Action.AVATAR -> startActivity(Intent(this, DongHanhActivity::class.java).putExtra(com.exacta.reader.ui.TabActivity.EXTRA_TAB, 0))
+                HomeView.Action.LINH_THU -> startActivity(Intent(this, DongHanhActivity::class.java).putExtra(com.exacta.reader.ui.TabActivity.EXTRA_TAB,
+                    if (com.exacta.reader.data.LinhThu.companion < 0 && com.exacta.reader.data.LinhThu.pending >= 0) 3 else 1))
                 HomeView.Action.LIBRARY -> startActivity(Intent(this, LibraryActivity::class.java))
                 HomeView.Action.PHAP_BAO -> startActivity(Intent(this, PhapBaoActivity::class.java))
                 HomeView.Action.TU_VI -> startActivity(Intent(this, TuViActivity::class.java).apply {

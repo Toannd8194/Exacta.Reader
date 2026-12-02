@@ -176,6 +176,8 @@ class BienNienActivity : TabActivity() {
                 "Đổi tên thành Tiên Thư Các; logo pixel gác sách ba tầng trên mây dưới trăng; mười dấu cảnh giới là tranh của chính đạo hữu."),
             Era("4.4.1", "Tiên Thư Ấn Ký",
                 "Icon phần mềm là tranh của chính đạo hữu: cuốn sách pixel mang ấn Tiên Nhân trong sương mù."),
+            Era("8.8", "Vạn Cổ Thư Đăng",
+                "Bản vĩnh cửu: 24 nhân vật và 72 linh thú chia sáu phẩm, khung theo phẩm; mọi hình vẽ lại một phong cách chibi pixel; gặp, thuần phục, nuôi linh thú bằng chữ đọc; chế độ Tĩnh tâm khi đọc."),
         )
     }
 }
