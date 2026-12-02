@@ -2,6 +2,25 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 8.8.2 · Hiệp Khách Hành · Họa lại
+
+Vẽ lại bốn hiệp khách thành chân dung, thon gọn và nét cao hơn.
+
+- **Chân dung nửa người**, mặt nghiêng nhẹ (ba phần tư): mắt gần to hơn mắt xa, tai và má bên phải, sống mũi đổ bóng.
+- **Nét gấp đôi**: mỗi hình 80 × 80 ô (8.8.1 là 40 × 44 ô cả người), xuất 240 × 240 điểm ảnh, không nhòe.
+- **Dựng khối, đổ bóng** (`tools/vo_hiep.py`): tóc, giáp vai tròn sáng trên trái; da mịn; áo dải sáng bên trái, tối
+  bên phải; bộ phận nằm trên kẻ nét tối lên bộ phận nằm dưới; cả hình có viền ngoài.
+- **Bốn hiệp khách**: Thiếu Hiệp búi tóc, đuôi tóc, dải lụa đỏ; Thư Sinh mũ nho, tóc rẽ ngôi; Lãng Khách nón tre, tóc
+  dài, râu lún phún, mặt khuất bóng nón; Võ Tăng sáu chấm hương, tràng hạt quanh cổ, cà sa chéo vai.
+- **Y phục năm bậc**: vải thô có miếng vá; nhuộm viền; viền vàng, mây thêu trước ngực; giáp vai và cổ áo choàng; tiên
+  y trắng, giáp vàng, vầng sáng sau đầu. Thu Đông: áo khoác vai, cổ lông.
+- **Đạo cụ hai lớp**: kiếm, búa đeo sau lưng (chuôi nhô qua vai), lá bùa, sách, linh châu, đèn lồng, đỉnh vàng bay
+  bên vai; thiên nhãn trên trán; Thể tu giơ nắm tay quấn vải, đeo hộ uyển.
+- Ô hình trên Home gọn hơn (chân dung vuông, nhỏ hơn hình cả người của 8.8.1). Mọi luật của 8.8.1 giữ nguyên.
+  versionCode 882.
+
+Ở 9.0 hình tướng nhân vật bị bỏ hẳn (màn Hình tướng, chân dung trên Home, `tools/vo_hiep.py` cất vào `luu-tru/cong-cu/8.8/`).
+
 ## Bản 8.8.1 · Hiệp Khách Hành
 
 Sửa lại bản 8.8 theo ý đạo hữu: bỏ những hình vẽ lại chưa đẹp, giữ một bộ hình tướng võ hiệp vẽ kỹ.

@@ -197,9 +197,9 @@ class KetActivity : TabActivity() {
         k.centered(c, "${Realm.van(TienDinh.keptWords())} vạn", r.left, r.width(), r.top + pad, k.big)
         k.centered(c, if (g == 0) "tiên lực từ ngày qua cửa · ${TuLuyen.name()}" else "chữ đọc từ ngày qua cửa, ghi ở tiền đình", r.left, r.width(), r.top + pad + k.lineH(k.big) + 8 * u, sb)
         y = r.bottom + 18 * u
-        val text = if (g == 0) "Cửu Tiêu Vân Khuyết tiếp nối chín phẩm Thiên Tiên: mỗi chữ đọc là tiên lực, phẩm lên theo chữ như trước. Luật riêng của tiên giới (tiên phủ, tiên lực) để dành cho phần hai."
-            else "Phần hai của ${TuLuyen.GIOI[g]} chưa mở. Đạo hữu đứng ở tiền đình: tu vi vẫn tăng theo chữ đọc và được ghi lại từng chữ, " +
-                "để khi giới mở, mọi chữ đã đọc đều được tính. Những gì mang qua cửa (bản mệnh, công pháp, linh căn, kiếp ấn) chờ cùng đạo hữu."
+        val text = if (g == 0) "Cửu Tiêu Vân Khuyết tiếp nối chín phẩm Thiên Tiên: mỗi chữ đọc là tiên lực, phẩm lên theo chữ như trước. Luật riêng của tiên giới ở Thiên Đình, mở từ Home."
+            else "Mọi chữ đọc từ ngày qua cửa được ghi ở tiền đình và tính vào ${TuLuyen.GIOI[g]}: tiên vị, cơ sở, luật riêng, thế lực, tiên kiếp " +
+                "ở ${com.exacta.reader.data.TienLo.seat()}, mở từ Home. Những gì mang qua cửa (bản mệnh, công pháp, linh căn, kiếp ấn) đi cùng đạo hữu."
         y = para(c, k, text, a.left, y, a.width(), small, 6) + 16 * u
 
         // 2.8: what the journal has kept since the crossing, counted by the giới's rules.

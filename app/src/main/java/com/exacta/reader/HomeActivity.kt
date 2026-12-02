@@ -35,7 +35,6 @@ class HomeActivity : AppCompatActivity() {
                 }
                 HomeView.Action.DAO_HIEU -> startActivity(Intent(this, DaoHieuActivity::class.java))
                 HomeView.Action.NIEN_KY -> startActivity(Intent(this, NienKyActivity::class.java))
-                HomeView.Action.AVATAR -> startActivity(Intent(this, DongHanhActivity::class.java).putExtra(com.exacta.reader.ui.TabActivity.EXTRA_TAB, 0))
                 HomeView.Action.LIBRARY -> startActivity(Intent(this, LibraryActivity::class.java))
                 HomeView.Action.PHAP_BAO -> startActivity(Intent(this, PhapBaoActivity::class.java))
                 HomeView.Action.TU_VI -> startActivity(Intent(this, TuViActivity::class.java).apply {
@@ -49,6 +48,7 @@ class HomeActivity : AppCompatActivity() {
                 HomeView.Action.LINH_GIOI -> startActivity(Intent(this, LinhGioiActivity::class.java))
                 HomeView.Action.KET -> startActivity(Intent(this, KetActivity::class.java))
                 HomeView.Action.GIOI -> startActivity(Intent(this, GioiActivity::class.java))
+                HomeView.Action.HON_DON -> startActivity(Intent(this, HonDonActivity::class.java))
                 HomeView.Action.BI_CANH -> startActivity(Intent(this, BiCanhActivity::class.java))
                 HomeView.Action.PERMISSION -> askAllFiles()
             }

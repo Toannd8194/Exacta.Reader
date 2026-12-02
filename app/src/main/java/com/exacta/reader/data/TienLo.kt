@@ -25,7 +25,8 @@ import kotlin.random.Random
  *
  * Each giới writes its own part as [GioiRules]: Cửu Tiêu Vân Khuyết in 3.0 ([CuuTieu]), Huyết Nguyệt
  * Trầm Uyên in 3.5 ([HuyetNguyet]), Bát Nhã Liên Đài in 3.7 ([BatNha]), Hồng Hoang Cổ Địa ([HongHoang]), Vong
- * Xuyên Bỉ Ngạn ([VongXuyen]) and Thư Hải Vô Nhai ([ThuHai]) in 4.0, with [QuyNhat], the end of part two.
+ * Xuyên Bỉ Ngạn ([VongXuyen]) and Thư Hải Vô Nhai ([ThuHai]) in 4.0, with [QuyNhat], the end of part two, and
+ * (9.0) [HonDon], part three and the end of the road.
  */
 object TienLo {
     /** The giới whose part two is written. */
@@ -114,6 +115,7 @@ object TienLo {
         VongXuyen.reset()
         ThuHai.reset()
         QuyNhat.reset()
+        HonDon.reset()
     }
 
     private fun today() = Store.today()
@@ -147,7 +149,7 @@ object TienLo {
     fun homeLines(): List<Pair<String, Boolean>> {
         val r = NhatKy.RESOURCE[gioi.coerceIn(0, 5)]
         return when {
-            QuyNhat.united() -> listOf("Quy Nhất · ${QuyNhat.TITLE}" to true, "Cửa Hỗn Độn để ngỏ" to false)
+            QuyNhat.united() -> HonDon.homeLines()
             bac >= 9 -> listOf(supreme() to true, "${res()} $r · ${tienThach} tiên thạch" to false)
             kiepActive >= 0 -> listOf("${kiepName(kiepActive)} · ${kiepKept()}/${kiepNeed(kiepActive)} ${rules().kiepUnit(kiepActive)}" to true, "Còn ${kiepLeft()} ngày" to false)
             injured() -> listOf("Thương thế sau tiên kiếp" to true, "Còn ${injuryUntil - today() + 1} ngày, tài nguyên giảm nửa" to false)
@@ -457,7 +459,7 @@ object TienLo {
         .put("halls", JSONArray().apply { halls.forEach { put(it) } }).put("faction", faction).put("cong", congHien)
         .put("taskMonth", taskMonth).put("tasks", tasksDone).put("last", lastResult).put("cuuTieu", CuuTieu.toJson()).put("huyetNguyet", HuyetNguyet.toJson())
         .put("batNha", BatNha.toJson()).put("hongHoang", HongHoang.toJson()).put("vongXuyen", VongXuyen.toJson())
-        .put("thuHai", ThuHai.toJson()).put("quyNhat", QuyNhat.toJson())
+        .put("thuHai", ThuHai.toJson()).put("quyNhat", QuyNhat.toJson()).put("honDon", HonDon.toJson())
 
     fun read(o: JSONObject) {
         reset()
@@ -480,6 +482,7 @@ object TienLo {
         o.optJSONObject("vongXuyen")?.let { VongXuyen.read(it) }
         o.optJSONObject("thuHai")?.let { ThuHai.read(it) }
         o.optJSONObject("quyNhat")?.let { QuyNhat.read(it) }
+        o.optJSONObject("honDon")?.let { HonDon.read(it) }
     }
 }
 

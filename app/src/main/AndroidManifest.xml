@@ -41,6 +41,7 @@
         <activity android:name=".DaoLoActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".LinhGioiActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".KetActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".HonDonActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".GioiActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".BiCanhActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".PhapBaoActivity" android:exported="false" android:screenOrientation="portrait" />
@@ -48,7 +49,6 @@
         <activity android:name=".DaoHieuActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".NienKyActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".BienNienActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".DongHanhActivity" android:exported="false" android:screenOrientation="portrait" />
 
         <activity
             android:name=".ReaderActivity"

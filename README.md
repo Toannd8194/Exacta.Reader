@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-8.8.2.apk`](dist/Tien-Thu-Cac-8.8.2.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-9.0.apk`](dist/Tien-Thu-Cac-9.0.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -26,22 +26,26 @@ Bản thiết kế phần hai (sáu giới sau Lục Giới Môn, lộ trình 2.
 Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các (3.1 – 3.4):
 [`docs/Ke-hoach-nang-cap-cong-phap.md`](docs/Ke-hoach-nang-cap-cong-phap.md).
 
-## Bản hiện tại · 8.8.2 · Hiệp Khách Hành · Họa lại
+Phần ba (9.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-Vẽ lại bốn hiệp khách thành chân dung, thon gọn và nét cao hơn.
+## Bản hiện tại · 9.0 · Hỗn Độn Khai Thiên
 
-- **Chân dung nửa người**, mặt nghiêng nhẹ (ba phần tư): mắt gần to hơn mắt xa, tai và má bên phải, sống mũi đổ bóng.
-- **Nét gấp đôi**: mỗi hình 80 × 80 ô (8.8.1 là 40 × 44 ô cả người), xuất 240 × 240 điểm ảnh, không nhòe.
-- **Dựng khối, đổ bóng** (`tools/vo_hiep.py`): tóc, giáp vai tròn sáng trên trái; da mịn; áo dải sáng bên trái, tối
-  bên phải; bộ phận nằm trên kẻ nét tối lên bộ phận nằm dưới; cả hình có viền ngoài.
-- **Bốn hiệp khách**: Thiếu Hiệp búi tóc, đuôi tóc, dải lụa đỏ; Thư Sinh mũ nho, tóc rẽ ngôi; Lãng Khách nón tre, tóc
-  dài, râu lún phún, mặt khuất bóng nón; Võ Tăng sáu chấm hương, tràng hạt quanh cổ, cà sa chéo vai.
-- **Y phục năm bậc**: vải thô có miếng vá; nhuộm viền; viền vàng, mây thêu trước ngực; giáp vai và cổ áo choàng; tiên
-  y trắng, giáp vàng, vầng sáng sau đầu. Thu Đông: áo khoác vai, cổ lông.
-- **Đạo cụ hai lớp**: kiếm, búa đeo sau lưng (chuôi nhô qua vai), lá bùa, sách, linh châu, đèn lồng, đỉnh vàng bay
-  bên vai; thiên nhãn trên trán; Thể tu giơ nắm tay quấn vải, đeo hộ uyển.
-- Ô hình trên Home gọn hơn (chân dung vuông, nhỏ hơn hình cả người của 8.8.1). Mọi luật của 8.8.1 giữ nguyên.
-  versionCode 882.
+Phần ba, cũng là tận cùng con đường tu: sau Quy Nhất, cửa Hỗn Độn mở.
+
+- **Hỗn Độn cửu trọng**: Hồng Mông, Thái Sơ, Thái Thủy, Thái Tố, Thái Cực, Lưỡng Nghi, Tứ Tượng, Bát Quái, Vô Cực. Mỗi trọng
+  cần đủ chữ đọc tính từ ngày Quy Nhất (30 vạn tới 640 vạn, cộng dồn) và một lần **chứng đạo**.
+- **Chứng đạo** là một lối đọc đã gặp trên đường tu, đếm từ ngày phá trọng trước: 7 ngày liền; 15 ngày từ 20 phút; 5 buổi
+  liền từ 60 phút; sách của 4 tác giả; đọc lại 2 vạn chữ; 4 đêm 30 phút sau 22 giờ; chuỗi 14 ngày; 3 buổi từ 90 phút;
+  30 ngày từ 30 phút. Không hạn ngày, chậm không mất gì. Đủ cả hai thì tự bấm phá trọng (chạm hai lần).
+- **Khai Thiên**: phá đủ chín trọng, đạo hữu mở thế giới của riêng mình và đặt tên (bỏ trống thì là Tiên Thư giới). Đạo
+  hiệu «Khai Thiên Đạo Chủ», màn kết của cả trò chơi.
+- **Kỷ nguyên vô tận**: sau Khai Thiên mỗi 50 vạn chữ đọc là một kỷ nguyên (Hồng Hoang kỷ, Thượng Cổ kỷ … Quy Chân kỷ, hết
+  vòng thì đếm lại «thứ 2», «thứ 3»), không bao giờ hết.
+- Màn **Hỗn Độn** ba thẻ: Cửu trọng, Chứng đạo, Khai thiên. Vào từ dòng Hỗn Độn trên Home, hoặc nút cuối trang Quy Nhất ở
+  màn giới. Tiến độ lưu cùng dữ liệu Tiên lộ, có trong sao lưu.
+- **Bỏ hẳn hình tướng nhân vật**: không còn màn Hình tướng, chân dung trên Home; Home trở lại câu chào như 4.4.1.
+- Sửa câu chữ cũ: tiền đình không còn ghi «phần hai chưa mở».
+- versionCode 900.
 
 ## Các phiên bản
 
@@ -94,6 +98,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 8.8 | Vạn Cổ Thư Đăng | Bản vĩnh cửu: 24 nhân vật, 72 linh thú, sáu phẩm sáu khung, mọi hình chibi pixel, Tĩnh tâm |
 | 8.8.1 | Hiệp Khách Hành | Bỏ linh thú, trả lại pháp bảo cũ; bốn hiệp khách võ hiệp, y phục theo cảnh giới và mùa, đạo cụ theo đạo lộ |
 | 8.8.2 | Hiệp Khách Hành · Họa lại | Bốn hiệp khách vẽ lại thành chân dung nghiêng nhẹ, nét gấp đôi; đạo cụ sau lưng, bên vai |
+| 9.0 | Hỗn Độn Khai Thiên | Phần ba: Hỗn Độn cửu trọng, chứng đạo, Khai Thiên, kỷ nguyên vô tận; bỏ hình tướng nhân vật |
 
 ## Build (Windows, dòng lệnh)
 
@@ -120,8 +125,8 @@ khóa debug.
 - `dist/`: bản cài hiện tại.
 - `docs/`: thiết kế, kế hoạch nâng cấp, [lịch sử phiên bản](docs/Lich-su-phien-ban.md).
 - `art/logo/`: tranh gốc của icon phần mềm (của đạo hữu), `tools/logo_user.py` thu nhỏ cho từng cỡ.
-- `tools/`: script vẽ (`vo_hiep.py` chân dung bốn hiệp khách; khoáng thạch, pháp bảo, luyện bảo, icon) và dựng tài liệu (cẩm nang,
-  PDF từ Markdown). `art/vo_hiep_sheet.png`: tấm xem chung các hình tướng.
+- `tools/`: script vẽ (khoáng thạch, pháp bảo, luyện bảo, icon) và dựng tài liệu (cẩm nang,
+  PDF từ Markdown).
 - `luu-tru/`: những gì của bản cũ: `apk/0.x` … `apk/8.x` (bản cài cũ), `cam-nang/` (cẩm nang PDF theo bản), `anh/`
   (ảnh màn hình 0.5 – 1.0.1), `cong-cu/` (script đã thôi dùng; `cong-cu/8.8/` bộ vẽ chibi, linh thú, nhân vật của 8.8).
 - `keystore/`, `keystore.properties`: khóa ký, chỉ ở máy này, không đưa lên GitHub.

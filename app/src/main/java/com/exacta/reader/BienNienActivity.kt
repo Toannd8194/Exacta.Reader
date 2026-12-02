@@ -182,6 +182,8 @@ class BienNienActivity : TabActivity() {
                 "Bỏ hẳn linh thú, trả lại pháp bảo, đan phù như trước; bốn hiệp khách võ hiệp pixel toàn thân, y phục năm bậc theo cảnh giới và hai mùa theo tiết khí, tay cầm đạo cụ của đạo lộ ba cấp."),
             Era("8.8.2", "Hiệp Khách Hành · Họa lại",
                 "Vẽ lại bốn hiệp khách thành chân dung nửa người, mặt nghiêng nhẹ, dáng thon, nét gấp đôi; kiếm, búa đeo sau lưng, vật pháp bay bên vai; ô hình trên Home gọn hơn."),
+            Era("9.0", "Hỗn Độn Khai Thiên",
+                "Phần ba, tận cùng con đường: Hỗn Độn cửu trọng sau Quy Nhất, mỗi trọng một lần chứng đạo; Khai Thiên đặt tên thế giới, kỷ nguyên không hết. Bỏ hình tướng nhân vật."),
         )
     }
 }

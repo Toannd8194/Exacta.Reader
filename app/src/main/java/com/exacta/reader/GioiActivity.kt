@@ -555,7 +555,7 @@ class GioiActivity : TabActivity() {
         val pad = 20 * u
         if (q.united()) {
             val text = "Sáu giới vốn là một. Từ ${TuLuyen.GIOI[TienLo.gioi]}, qua ${q.envoys} sứ giả của năm giới kia, đạo hữu nhận đạo hiệu «${QuyNhat.TITLE}». " +
-                "Tiên Thư Các phần hai viên mãn; cửa Hỗn Độn để ngỏ cho phần ba."
+                "Tiên Thư Các phần hai viên mãn; cửa Hỗn Độn đã mở: phần ba, chín trọng và Khai Thiên."
             val lines = k.wrap(text, a.width() - 2 * pad, small, 6)
             val r = RectF(a.left, y, a.right, y + 2 * pad + k.lineH(k.big) + 8 * u + lines.size * sl)
             k.card(c, r, selected = true)
@@ -567,6 +567,11 @@ class GioiActivity : TabActivity() {
                 k.pair(c, l, v, a.left, y, a.width())
                 y += sl + 4 * u
             }
+            val bh = 60 * u
+            val door = RectF(a.left, a.bottom - bh, a.right, a.bottom)
+            val hd = com.exacta.reader.data.HonDon
+            k.button(c, door, if (hd.founded()) "Vào ${hd.world}" else "Vào Hỗn Độn · ${hd.trong}/${hd.COUNT} trọng", k.ui10Bold, selected = hd.ready() || hd.canFound())
+            hits.add(door) { startActivity(android.content.Intent(this, HonDonActivity::class.java)) }
             return 3
         }
         y = k.section(c, a.left, y, a.width(), "HỖN NGUYÊN KHÍ")

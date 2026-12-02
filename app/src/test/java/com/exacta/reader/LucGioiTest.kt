@@ -6,6 +6,7 @@ import com.exacta.reader.data.DaoLo
 import com.exacta.reader.data.DaoPhap
 import com.exacta.reader.data.DoKiep
 import com.exacta.reader.data.DongPhu
+import com.exacta.reader.data.HonDon
 import com.exacta.reader.data.HongHoang
 import com.exacta.reader.data.LinhGioi
 import com.exacta.reader.data.NhatKy
@@ -33,7 +34,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.random.Random
 
-/** The rules of 4.0: Hồng Hoang Cổ Địa, Vong Xuyên Bỉ Ngạn, Thư Hải Vô Nhai, and Quy Nhất. */
+/** The rules of 4.0: Hồng Hoang Cổ Địa, Vong Xuyên Bỉ Ngạn, Thư Hải Vô Nhai, Quy Nhất; and of 9.0: Hỗn Độn. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class LucGioiTest {
@@ -245,7 +246,7 @@ class LucGioiTest {
         QuyNhat.hnk = 600
         assertTrue(QuyNhat.unite())
         assertTrue(QuyNhat.united())
-        assertEquals("Quy Nhất · ${QuyNhat.TITLE}", TienLo.homeLines()[0].first)
+        assertEquals("Hỗn Độn · tới ${HonDon.TRONG[0]} trọng", TienLo.homeLines()[0].first)
     }
 
     @Test
@@ -278,5 +279,100 @@ class LucGioiTest {
         assertEquals(44, ThuHai.tnTotal)
         assertEquals(120, QuyNhat.hnk)
         assertTrue(QuyNhat.united())
+    }
+
+    // --- Hỗn Độn (9.0) -------------------------------------------------------------------------------
+
+    private fun unite(ago: Long) {
+        cross(0, ago = ago + 10)
+        TienLo.check()
+        TienLo.bac = 9
+        QuyNhat.quyDay = today - ago
+    }
+
+    @Test
+    fun hỗnĐộnOpensOnlyAfterQuyNhất() {
+        cross(0, ago = 40)
+        TienLo.check()
+        assertFalse(HonDon.open())
+        for (d in today - 9..today) day(d, 40)
+        assertEquals(0, HonDon.words())
+        assertFalse(HonDon.ready())
+        assertFalse(HonDon.breakThrough())
+    }
+
+    @Test
+    fun aTrọngNeedsWordsAndItsProof() {
+        unite(ago = 30)
+        for (d in today - 5..today) day(d, 40)            // six days in a row, 6 vạn
+        assertEquals(60_000, HonDon.words())
+        assertEquals(6, HonDon.progress())
+        assertFalse(HonDon.proofMet())
+        day(today - 6, 40)
+        assertEquals(7, HonDon.progress())
+        assertTrue(HonDon.proofMet())
+        assertFalse(HonDon.wordsMet())                     // 7 vạn of 30
+        Store.dayWords[today - 20] = 300_000
+        assertTrue(HonDon.ready())
+        assertTrue(HonDon.breakThrough())
+        assertEquals(1, HonDon.trong)
+        assertEquals(today, HonDon.since)
+        // The next proof counts from today: the days before do not count again.
+        assertEquals(if (Store.minutes(today) >= 20) 1L else 0L, HonDon.progress())
+    }
+
+    @Test
+    fun eachProofCountsItsOwnWay() {
+        unite(ago = 40)
+        for (d in today - 3..today) day(d, 95)             // four sittings of 95 minutes
+        HonDon.trong = 2
+        assertEquals(4, HonDon.progress())                 // sittings of an hour
+        HonDon.trong = 7
+        assertEquals(4, HonDon.progress())                 // sittings of 90 minutes
+        HonDon.trong = 8
+        assertEquals(4, HonDon.progress())                 // days of 30 minutes
+        HonDon.trong = 3
+        assertEquals(0, HonDon.progress())                 // no book, no author
+    }
+
+    @Test
+    fun khaiThiênEndsTheRoadAndTheAgesGoOn() {
+        unite(ago = 20)
+        HonDon.trong = HonDon.COUNT - 1
+        assertFalse(HonDon.canFound())
+        HonDon.trong = HonDon.COUNT
+        assertTrue(HonDon.canFound())
+        assertFalse(HonDon.found("x".repeat(HonDon.NAME_MAX + 1)))
+        assertTrue(HonDon.found("  Thư   Hương  giới "))
+        assertEquals("Thư Hương giới", HonDon.world)
+        assertTrue(HonDon.founded())
+        assertFalse(HonDon.found("Khác"))
+        assertEquals(0, HonDon.era())
+        assertEquals(HonDon.ERA[0], HonDon.eraName())
+        Store.dayWords[today] = HonDon.ERA_WORDS * 10 + 1
+        assertEquals(10, HonDon.era())
+        assertEquals("${HonDon.ERA[1]} thứ 2", HonDon.eraName())
+        assertEquals("Thư Hương giới · ${HonDon.ERA[1]} thứ 2", TienLo.homeLines()[0].first)
+    }
+
+    @Test
+    fun aBlankNameTakesTheHouse() {
+        unite(ago = 5)
+        HonDon.trong = HonDon.COUNT
+        assertTrue(HonDon.found("   "))
+        assertEquals("Tiên Thư giới", HonDon.world)
+    }
+
+    @Test
+    fun hỗnĐộnIsSaved() {
+        unite(ago = 10)
+        HonDon.trong = 9; HonDon.since = today - 3; HonDon.found("Vạn Quyển giới")
+        val o = JSONObject(TienLo.toJson().toString())
+        TienLo.reset()
+        assertEquals(0, HonDon.trong)
+        TienLo.read(o)
+        assertEquals(9, HonDon.trong)
+        assertEquals("Vạn Quyển giới", HonDon.world)
+        assertEquals(today, HonDon.khaiDay)
     }
 }

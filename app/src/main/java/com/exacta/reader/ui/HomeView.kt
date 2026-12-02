@@ -30,7 +30,7 @@ import kotlin.random.Random
  */
 @SuppressLint("ViewConstructor")
 class HomeView(context: Context, private val onAction: (Action, String?) -> Unit) : View(context) {
-    enum class Action { READ, LIBRARY, PHAP_BAO, TU_VI, SETTINGS, PERMISSION, DAO_HIEU, NIEN_KY, CONG_PHAP, DONG_PHU, TONG_MON, BI_CANH, DAO_LO, LINH_GIOI, KET, GIOI, AVATAR }
+    enum class Action { READ, LIBRARY, PHAP_BAO, TU_VI, SETTINGS, PERMISSION, DAO_HIEU, NIEN_KY, CONG_PHAP, DONG_PHU, TONG_MON, BI_CANH, DAO_LO, LINH_GIOI, KET, GIOI, HON_DON }
 
     var book: Book? = null
     var needsPermission = false
@@ -176,22 +176,14 @@ class HomeView(context: Context, private val onAction: (Action, String?) -> Unit
         val biH = 2 * sl + 6 * u
         val saying = k.wrap(Texts.PROVERBS[proverb], w, small, 3)
         val sayingH = 12 * u + saying.size * sl
-        // 8.8.2: the cultivator's portrait on the left of the greeting.
-        val people = 84 * u
-        val blocks = mutableListOf(maxOf(sl, people), realmH, barH, statsH, termH, trialH, biH)
+        val blocks = mutableListOf(sl, realmH, barH, statsH, termH, trialH, biH)
         val inner = r.height() - 2 * pad
         if (Store.showProverb && blocks.sum() + sayingH + 7 * 10 * u <= inner) blocks.add(sayingH)
         val gap = ((inner - blocks.sum()) / (blocks.size - 1)).coerceIn(4 * u, 26 * u)
         var y = r.top + pad + maxOf(0f, (inner - blocks.sum() - gap * (blocks.size - 1)) / 2)
 
-        val fw = people * Ink.FIGURE_W
-        val av = RectF(x - 6 * u, y, x - 6 * u + fw, y + people)
-        k.figure(c, com.exacta.reader.game.NhanVat.now(Store.avatar, Store.realmCap), av.left, av.top, people)
-        on(av, Action.AVATAR)
-        val gl = k.wrap(greet, w - 2 * fw, dark, 2)
-        var gy = y + (people - gl.size * sl) / 2
-        for (l in gl) { k.centered(c, l, x + fw, w - 2 * fw, gy, dark); gy += sl }
-        y += maxOf(sl, people) + gap
+        k.centered(c, greet, x, w, y, dark)
+        y += sl + gap
 
         // The realm: its mark, its name large, the tu vi under it.
         val tw0 = maxOf(nameP.measureText(name), small.measureText(sub))
@@ -225,7 +217,7 @@ class HomeView(context: Context, private val onAction: (Action, String?) -> Unit
         val l2 = gateLines.getOrNull(1)?.first ?: ""
         k.text(c, k.fit(l1, tw, sb), tx, y, sb)
         k.text(c, k.fit(l2, tw, small), tx, y + sl, small)
-        on(trialRow, Action.TU_VI, "2")
+        on(trialRow, if (com.exacta.reader.data.QuyNhat.united()) Action.HON_DON else Action.TU_VI, "2")
         y += trialH + gap
 
         // Bí cảnh, one row with the week.

@@ -249,7 +249,6 @@ object Store {
     var showHeader = true       // the book's title above the page
     var showNotices = true      // the cultivation's lines in the footer
     var tinhTam = false         // 8.8 Tĩnh tâm: nothing of the game shows while reading; all is kept for Home
-    var avatar = 0              // 8.8.1: the cultivator's hình tướng, one of the four heroes (NhanVat)
     var hyphens = false
     var indent = false
     var indentEm = 0.0          // 3.6: the first line's indent in em, 0 = none
@@ -409,7 +408,7 @@ object Store {
             if (!it.optBoolean("homeStyles4")) homeStyle = intArrayOf(0, 0, 1, 2, 1, 3).getOrElse(homeStyle) { 0 }
             homeStyle = homeStyle.coerceIn(0, 3)
             showNotices = it.optBoolean("showNotices", showNotices); hyphens = it.optBoolean("hyphens", hyphens)
-            tinhTam = it.optBoolean("tinhTam", tinhTam); avatar = it.optInt("avatar", avatar)
+            tinhTam = it.optBoolean("tinhTam", tinhTam);
             indent = it.optBoolean("indent", indent)
             indentEm = if (it.has("indentEm")) it.optDouble("indentEm") else if (indent) 1.0 else 0.0
             showProverb = it.optBoolean("showProverb", showProverb)
@@ -490,7 +489,7 @@ object Store {
                 .put("fontFamily", fontFamily).put("justify", justify).put("swapTaps", swapTaps)
                 .put("uiScale", uiScale).put("birthDay", birthDay).put("birthMonth", birthMonth)
                 .put("textWeight", textWeight).put("footerMode", footerMode).put("weightRef", weightRef).put("weightPct", weightPct).put("chanTu", chanTu)
-                .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam).put("avatar", avatar)
+                .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam)
                 .put("hyphens", hyphens).put("indent", indentEm > 0).put("indentEm", indentEm).put("showProverb", showProverb)
                 .put("dailyGoal", dailyGoal).put("librarySort", librarySort).put("idleMinutes", idleMinutes)
                 .put("refreshEvery", refreshEvery).put("sizeBase156", true).put("kyNgoPopup", kyNgoPopup).put("homeStyles4", true)

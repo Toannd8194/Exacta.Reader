@@ -327,27 +327,6 @@ class Ink(private val context: Context, width: Int) {
         centered(c, fit(s, w, q), x, w, y, q)
     }
 
-    /** 8.8.1: a hình tướng (NhanVat): the figure and the road's piece over it, `h` tall, 10 : 11. */
-    fun figure(c: Canvas, look: com.exacta.reader.game.NhanVat.Look, x: Float, y: Float, h: Float, alpha: Int = 255) {
-        val w = h * FIGURE_W
-        // Faded as one: the piece behind must stay hidden behind the figure.
-        val layer = if (alpha < 255) c.saveLayerAlpha(x, y, x + w, y + h, alpha) else -1
-        look.piece?.let { sprite(c, it + "_sau", x, y, w, h) }
-        sprite(c, look.base, x, y, w, h)
-        look.piece?.let { sprite(c, it, x, y, w, h) }
-        if (layer >= 0) c.restoreToCount(layer)
-    }
-
-    /** A drawing stretched to a box, pixel art kept square when grown. */
-    fun sprite(c: Canvas, name: String, x: Float, y: Float, w: Float, h: Float, alpha: Int = 255) {
-        val id = drawable(name)
-        if (id == 0) return
-        val bmp = bitmap(id)
-        val base = if (w >= bmp.width * 0.98f) blocky else pixels
-        val p = if (alpha >= 255) base else Paint(base).apply { this.alpha = alpha }
-        c.drawBitmap(bmp, null, RectF(x, y, x + w, y + h), p)
-    }
-
     /** A grayscale drawing (res/drawable-nodpi/<name>.png) as it is, optionally faded. */
     fun art(c: Canvas, name: String, x: Float, y: Float, size: Float, alpha: Int = 255) {
         val id = drawable(name)
@@ -624,8 +603,6 @@ class Ink(private val context: Context, width: Int) {
     }
 
     companion object {
-        /** A hình tướng is a square portrait, 80 × 80 cells. */
-        const val FIGURE_W = 1f
         // Decoded images, shared by every screen (an e-ink app opens few at a time).
         private val bitmaps = HashMap<Int, Bitmap>()
         private val ids = HashMap<String, Int>()

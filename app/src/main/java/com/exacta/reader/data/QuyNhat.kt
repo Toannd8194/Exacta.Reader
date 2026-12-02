@@ -5,7 +5,7 @@ import org.json.JSONObject
 /**
  * 4.0 Quy Nhất, the end of part two. From bậc 6 an envoy of another giới comes each month with a task
  * in the way of his giới; done, it gives hỗn nguyên khí, the one resource the six share. Bậc 9 and 600
- * hỗn nguyên khí open Quy Nhất: the six giới were one. A door of Hỗn Độn is left open for part three.
+ * hỗn nguyên khí open Quy Nhất: the six giới were one. The door of Hỗn Độn then opens: part three ([HonDon]).
  */
 object QuyNhat {
     const val FROM_BAC = 6

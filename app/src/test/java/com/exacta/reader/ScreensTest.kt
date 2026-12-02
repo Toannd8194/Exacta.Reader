@@ -373,26 +373,6 @@ class ScreensTest {
 
     @Test fun tongMon() = tabs(TongMonActivity::class.java, "tongmon")
 
-    /** 8.8.1: the four heroes, the clothes by realm and season, the road's pieces; the figure on Home. */
-    @Test fun dongHanh() {
-        val cap = Store.realmCap
-        val way = com.exacta.reader.data.DaoLo.way
-        Store.realmCap = 4
-        com.exacta.reader.data.DaoLo.way = 3
-        Store.avatar = 2
-        tabs(DongHanhActivity::class.java, "donghanh")
-        com.exacta.reader.ui.Ink.recordCuts = true
-        com.exacta.reader.ui.Ink.cuts.clear()
-        val h = Robolectric.buildActivity(HomeActivity::class.java).setup().get()
-        idle()
-        shoot(root(h), "donghanh_home")
-        com.exacta.reader.ui.Ink.recordCuts = false
-        File(out, "donghanh_home_cuts.txt").writeText(com.exacta.reader.ui.Ink.cuts.joinToString(System.lineSeparator()))
-        Store.avatar = 0
-        com.exacta.reader.data.DaoLo.way = way
-        Store.realmCap = cap
-    }
-
     @Test fun linhGioi() {
         tabs(LinhGioiActivity::class.java, "linhgioi")
         val l = com.exacta.reader.data.LinhGioi
@@ -531,6 +511,22 @@ class ScreensTest {
         val h = Robolectric.buildActivity(HomeActivity::class.java).setup().get()
         idle()
         shoot(root(h), "quynhat_home")
+        // 9.0 Hỗn Độn: three trọng broken, the fourth at hand; then Khai Thiên.
+        val hd = com.exacta.reader.data.HonDon
+        val dw = HashMap(Store.dayWords)
+        com.exacta.reader.data.QuyNhat.quyDay = Store.today() - 60
+        for (d in Store.today() - 60..Store.today()) Store.dayWords[d] = (Store.dayWords[d] ?: 0) + 30_000
+        hd.trong = 3; hd.since = Store.today() - 12; hd.last = "Phá Thái Thủy trọng"
+        tabs(HonDonActivity::class.java, "hondon")
+        hd.trong = hd.COUNT
+        hd.found("Thư Hương giới")
+        hd.endSeen = true
+        tabs(HonDonActivity::class.java, "hondon_khai")
+        val h2 = Robolectric.buildActivity(HomeActivity::class.java).setup().get()
+        idle()
+        shoot(root(h2), "hondon_home")
+        hd.reset()
+        Store.dayWords.clear(); Store.dayWords.putAll(dw)
         for (key in Store.books.keys.toList()) if (key !in saved) Store.books.remove(key)
         tl.reset(); tl.started = true
         td.reset(); td.started = true
