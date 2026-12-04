@@ -88,7 +88,8 @@ class HomeView(context: Context, private val onAction: (Action, String?) -> Unit
         val t = Store.shownTitle()
         // After Lục Giới Môn the tiên hiệu, unless a đạo hiệu was chosen to be worn.
         val tien = com.exacta.reader.data.TienDinh.crossed() && Store.titleChosen < 0
-        k.status(c, w, if (tien) "« ${com.exacta.reader.data.TienDinh.tienHieu()} »" else if (t >= 0) "« ${DaoHieu.NAMES[t]} »" else Lunar.plainDate(today.dayOfMonth, today.monthValue, lunar))
+        val date = Lunar.plainDate(today.dayOfMonth, today.monthValue, lunar)
+        k.status(c, w, if (Store.homeCentre == 1) date else if (tien) "« ${com.exacta.reader.data.TienDinh.tienHieu()} »" else if (t >= 0) "« ${DaoHieu.NAMES[t]} »" else date)
         on(RectF(w / 2 - 200 * u, 0f, w / 2 + 200 * u, Ink.STATUS_H * u), if (tien) Action.KET else Action.DAO_HIEU)
         val m = Ink.MARGIN * u
         val area = RectF(m, (Ink.STATUS_H + 12) * u, w - m, h - 10 * u)

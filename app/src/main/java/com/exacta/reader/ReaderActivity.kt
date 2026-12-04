@@ -547,18 +547,18 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         val now = LocalTime.now()
         headerLeft.text = "${book.percent}%"
         headerTitle.text = if (Store.beQuanTarget > 0) "Bế quan ${Store.beQuanSeconds / 60}/${Store.beQuanTarget} phút" else book.title
-        headerRight.text = com.exacta.reader.game.ThoiThan.clock(now)
+        headerRight.text = com.exacta.reader.game.ThoiThan.clockText(now)
         footer.visibility = if (mode == 2 && noticePages <= 0) View.INVISIBLE else View.VISIBLE
         footerLeft.text = when {
             noticePages > 0 -> notice
             mode == 0 -> chapterTitle
             else -> ""
         }
-        // "còn 8 canh giờ (còn nửa khắc)": the book, then the chapter in brackets.
         val bookLeft = HomeView.timeLeft(book)
         val chapter = chapterLeft()
+        // 5.2.8: "còn 64h57p · chương 12p", hours and minutes.
         footerRight.text = when {
-            bookLeft != null && chapter != null -> "  còn $bookLeft (còn $chapter)"
+            bookLeft != null && chapter != null -> "  còn $bookLeft · chương $chapter"
             bookLeft != null -> "  còn $bookLeft"
             chapter != null -> "  chương còn $chapter"
             else -> ""

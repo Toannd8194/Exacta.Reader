@@ -17,10 +17,21 @@ object ThoiThan {
         return if (khac == 0) "Đầu giờ $chi" else "Giờ $chi $khac khắc"
     }
 
-    /** A length of time, kept short: "8 canh giờ", "3 khắc", "nửa khắc". */
-    fun span(minutes: Long): String = when {
-        minutes < 10 -> "nửa khắc"
-        minutes < 120 -> "${((minutes + 7) / 15).coerceAtLeast(1)} khắc"
-        else -> "${(minutes + 60) / 120} canh giờ"
+    val CLOCK_STYLES = listOf("Canh giờ (24 giờ)", "24 giờ", "Canh giờ")
+
+    /** 5.2.8: the clock as the reader chose: "Giờ Dần 3 khắc (04:45)", "04:45" or "Giờ Dần 3 khắc". */
+    fun clockText(t: LocalTime, style: Int = com.exacta.reader.data.Store.clockStyle): String {
+        val h24 = "%02d:%02d".format(t.hour, t.minute)
+        return when (style) {
+            1 -> h24
+            2 -> clock(t)
+            else -> clock(t) + " (" + h24 + ")"
+        }
+    }
+
+    /** 5.2.8: a length of time in hours and minutes, kept short: "64h57p", "12p", "1p". */
+    fun span(minutes: Long): String {
+        val m = minutes.coerceAtLeast(1)
+        return if (m < 60) "${m}p" else "${m / 60}h" + (m % 60).toString().padStart(2, '0') + "p"
     }
 }

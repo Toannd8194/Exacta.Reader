@@ -60,7 +60,7 @@ object NhatKy {
     const val E_REBORN = 3    // tọa hóa, reborn
 
     const val BACK_DAYS = 90
-    private const val PAGE_MAX = 450L
+    private const val PAGE_MAX = 1200L
     private const val PAGE_SWIPE = 600L
     private const val FINISH = 0.95
 

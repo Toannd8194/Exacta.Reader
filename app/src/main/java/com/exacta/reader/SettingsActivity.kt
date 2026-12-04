@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import com.exacta.reader.data.BookCss
 import com.exacta.reader.data.Library
 import com.exacta.reader.data.Store
+import com.exacta.reader.game.ThoiThan
 import com.exacta.reader.ui.Epd
 import com.exacta.reader.ui.HomeView
 import com.exacta.reader.ui.Hits
@@ -25,12 +26,12 @@ import java.util.Locale
 import kotlin.math.abs
 
 /**
- * Cài đặt, in five tabs: the look, reading, the cultivation, the library, and about the app (with
- * backup and restore). Each row shows its value; tapping it offers the choices.
+ * Cài đặt, in five tabs: the look (Home, clock), the e-ink screen, the cultivation, the library, and about the app
+ * (with backup and restore). The settings of the page itself live in the reader (tap the middle of a page). Each row shows its value; tapping it offers the choices.
  */
 class SettingsActivity : TabActivity() {
     override fun title() = "Cài đặt"
-    override fun tabs() = listOf("Giao diện", "Tu tiên", "Thư viện", "Thông tin")
+    override fun tabs() = listOf("Giao diện", "E-ink", "Tu tiên", "Thư viện", "Thông tin")
 
     private class Row(val title: String, val value: String, val action: (() -> Unit)?)
 
@@ -66,7 +67,6 @@ class SettingsActivity : TabActivity() {
                 Row("Kiểu Home", HomeView.STYLES[style] + " · " + HomeView.STYLE_NOTES[style]) {
                     choose("Kiểu Home", HomeView.STYLES.mapIndexed { i, s -> "$s\n${HomeView.STYLE_NOTES[i]}" }, style) { Store.homeStyle = it }
                 },
-                Row("Cài đặt đọc sách", "Font, cỡ chữ, độ đậm, giãn dòng, lề, giãn đoạn: chạm giữa trang khi đang đọc", null),
                 Row("Cỡ giao diện", sizes[at].second + " · chữ và khung của mọi màn, không đổi chữ trong sách") {
                     choose("Cỡ giao diện", sizes.map { it.second }, at) {
                         Store.uiScale = sizes[it].first
@@ -74,28 +74,41 @@ class SettingsActivity : TabActivity() {
                         recreate()
                     }
                 },
-                Row("Khử răng cưa", Ink.AA_NAMES[Store.khuRang] + " · " + Ink.AA_NOTES[Store.khuRang]) {
-                    choose("Khử răng cưa", Ink.AA_NAMES.mapIndexed { i, s -> s + " · " + Ink.AA_NOTES[i] }, Store.khuRang) {
-                        Store.khuRang = it
-                        Store.save()
-                        recreate()
-                    }
-                },
-                Row("Làm tươi mực e-ink", Epd.NAMES[Store.epd] + " · " + Epd.NOTES[Store.epd]) {
-                    choose("Làm tươi mực e-ink", Epd.NAMES.mapIndexed { i, s -> s + " · " + Epd.NOTES[i] }, Store.epd) { Store.epd = it; Epd.tune(this) }
+                Row("Giữa thanh trên Home", HOME_CENTRE[Store.homeCentre.coerceIn(0, 1)]) {
+                    choose("Giữa thanh trên Home", HOME_CENTRE, Store.homeCentre) { Store.homeCentre = it }
                 },
                 Row("Câu nói trên Home", onOff(Store.showProverb) + " · một câu tục ngữ đổi mỗi lần về Home") {
                     Store.showProverb = !Store.showProverb
                     Store.touch()
                 },
+                Row("Đồng hồ khi đọc", ThoiThan.CLOCK_STYLES[Store.clockStyle.coerceIn(0, 2)] + " · " + ThoiThan.clockText(java.time.LocalTime.now())) {
+                    choose("Đồng hồ khi đọc", ThoiThan.CLOCK_STYLES.mapIndexed { i, s -> s + " · " + ThoiThan.clockText(java.time.LocalTime.now(), i) }, Store.clockStyle) { Store.clockStyle = it }
+                },
             )
         }
-        1 -> {
+        // 5.2.8: the e-ink screen in a tab of its own: Khử răng cưa and Làm tươi mực side by side.
+        1 -> listOf(
+            Row("Khử răng cưa", Ink.AA_NAMES[Store.khuRang] + " · " + Ink.AA_NOTES[Store.khuRang]) {
+                choose("Khử răng cưa", Ink.AA_NAMES.mapIndexed { i, s -> s + " · " + Ink.AA_NOTES[i] }, Store.khuRang) {
+                    Store.khuRang = it
+                    Store.save()
+                    recreate()
+                }
+            },
+            Row("Làm tươi mực e-ink", Epd.NAMES[Store.epd] + " · " + Epd.NOTES[Store.epd]) {
+                choose("Làm tươi mực e-ink", Epd.NAMES.mapIndexed { i, s -> s + " · " + Epd.NOTES[i] }, Store.epd) { Store.epd = it; Epd.tune(this) }
+            },
+            Row("Màn e-ink · " + Epd.platform(), Epd.device() + " · chạm để dò") { startActivity(android.content.Intent(this, EpdProbeActivity::class.java)) },
+        )
+        2 -> {
             val birth = if (Store.birthDay > 0) "${Store.birthDay}/${Store.birthMonth}" else "Chưa đặt"
             listOf(
                 Row("Mục tiêu đọc mỗi ngày", if (Store.dailyGoal > 0) "${Store.dailyGoal} phút · Home hiện số phút còn thiếu" else "Không đặt") {
                     choose("Mục tiêu đọc mỗi ngày", goals.map { if (it == 0) "Không đặt" else "$it phút" }, goals.indexOf(Store.dailyGoal)) { Store.dailyGoal = goals[it] }
                 },
+                Row("Nhịp đọc đo được", (if (Store.pace() > 0) "${Store.pace()} chữ một phút" else "Chưa đủ 10 phút đọc") +
+                    (if (Store.pageTurns >= 20) " · trung bình ${Store.pageWords / Store.pageTurns} chữ một trang" else "") +
+                    " · đếm theo chữ thật của trang, theo cỡ chữ và lề đang dùng", null),
                 Row("Ngừng tính giờ đọc sau", "${Store.idleMinutes} phút không chạm màn hình") {
                     choose("Ngừng tính giờ đọc sau", idles.map { "$it phút không chạm" }, idles.indexOf(Store.idleMinutes)) { Store.idleMinutes = idles[it] }
                 },
@@ -112,7 +125,7 @@ class SettingsActivity : TabActivity() {
                 Row("Luật tu tiên", "Cảnh giới, thiên kiếp, bí cảnh, pháp bảo, đạo hiệu") { showRules() },
             )
         }
-        2 -> listOf(
+        3 -> listOf(
             Row("Quét lại thẻ nhớ", "Tìm sách EPUB mới (5 tầng thư mục, bỏ qua Android/)") { rescan() },
             Row("Xếp tab Tất cả theo", sorts[Store.librarySort.coerceIn(0, 2)]) {
                 choose("Xếp tab Tất cả theo", sorts, Store.librarySort) { Store.librarySort = it }
@@ -128,15 +141,20 @@ class SettingsActivity : TabActivity() {
                 Store.touch()
                 toast("Thư viện sẽ đếm lại")
             },
+            // 5.2.8: adding a font, from here: a file picked, or the fonts folder read again.
+            Row("Thêm font", "Chọn tệp .ttf/.otf trong máy (chọn được nhiều tệp, vd. Bookerly và Bookerly Bold)") { addFonts() },
+            Row("Thư mục font", "Bộ nhớ máy › ExactaReader › fonts: chép tệp vào đây (qua cáp USB), chạm để nhận ngay") {
+                val n = runCatching { BookCss.importFromStorage() }.getOrDefault(0)
+                toast(if (n > 0) "Đã nhận $n tệp font" else "Không có font mới trong ExactaReader/fonts")
+            },
             BookCss.userFonts().let { fonts ->
-                Row("Font đã thêm · ${fonts.size}", if (fonts.isEmpty()) "Chép tệp TTF/OTF vào ExactaReader/fonts, hoặc thêm khi đọc (tab Chữ)" else fonts.joinToString(" · ") { it.family } + " · chạm để gỡ") {
+                Row("Font đã có · ${fonts.size}", if (fonts.isEmpty()) "Chưa có" else fonts.joinToString(" · ") { it.family } + " · chạm để gỡ") {
                     if (fonts.isNotEmpty()) choose("Gỡ font nào?", fonts.map { it.family }, -1) { i -> BookCss.removeFamily(fonts[i].family) }
                 }
             },
         )
         else -> listOf(
                 Row("Biên niên phát triển", "Từ Exacta.OS trên Xteink X4 · ${BienNienActivity.COUNT} thế hệ, nay là ${BienNienActivity.CURRENT}") { startActivity(android.content.Intent(this, BienNienActivity::class.java)) },
-                Row("Màn e-ink · " + Epd.platform(), Epd.device() + " · chạm để dò") { startActivity(android.content.Intent(this, EpdProbeActivity::class.java)) },
                 Row("Sao lưu dữ liệu", "Chép tiến độ, tu vi, pháp bảo, đạo hiệu vào ExactaReader/backup") { backup() },
                 Row("Khôi phục từ bản sao lưu", "Thay toàn bộ dữ liệu bằng một bản sao lưu") { restore() },
         )
@@ -151,10 +169,10 @@ class SettingsActivity : TabActivity() {
         val pad = 18 * u
         val s = 112 * u
         val textW = area.width() - 2 * pad - s - pad
-        val intro = if (tab == 3) k.wrap(INTRO, textW, k.small, 9) else emptyList()
+        val intro = if (tab == 4) k.wrap(INTRO, textW, k.small, 9) else emptyList()
         val textH = k.lineH(k.ui10Bold) + k.lineH(k.smallBold) + 8 * u + intro.size * k.lineH(k.small)
-        val logoH = if (tab == 3) maxOf(s, textH) + 2 * pad + 10 * u else 0f
-        if (tab == 3 && page == 0) {
+        val logoH = if (tab == 4) maxOf(s, textH) + 2 * pad + 10 * u else 0f
+        if (tab == 4 && page == 0) {
             val card = RectF(area.left, top, area.right, top + logoH - 10 * u)
             k.card(c, card)
             k.logo(c, card.left + pad, card.centerY() - s / 2, s)
@@ -194,9 +212,37 @@ class SettingsActivity : TabActivity() {
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
 
     companion object {
+        val HOME_CENTRE = listOf("Đạo hiệu (khi chưa có: ngày âm lịch)", "Ngày dương và âm lịch")
         const val INTRO = "Tiên Thư Các là gác sách dành cho người đọc trên máy e-ink. Mỗi trang sách đọc xong hóa thành linh khí: " +
             "chữ tích thành tu vi, ngày đọc đều đặn thành đạo tâm, buổi đọc dài thành cơ duyên. Từ Luyện Khí lên Hỗn Độn, " +
             "mọi cảnh giới đều do chính việc đọc mở ra. Sách vẫn là chủ, trò tu tiên chỉ là người bạn đồng hành."
+    }
+
+    /** 5.2.8: fonts picked from the device, several at once, copied into the app's fonts. */
+    private val pickFonts = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNullOrEmpty()) return@registerForActivityResult
+        lifecycleScope.launch {
+            val n = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                uris.count { uri ->
+                    val display = contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                        if (it.moveToFirst()) it.getString(0) else null
+                    } ?: return@count false
+                    if (!BookCss.isFont(display)) return@count false
+                    BookCss.importFile(display) { target -> contentResolver.openInputStream(uri)?.use { i -> target.outputStream().use { i.copyTo(it) } } }
+                    true
+                }
+            }
+            toast(if (n > 0) "Đã thêm $n tệp font; chọn ở tab Chữ khi đọc" else "Chỉ nhận tệp .ttf hoặc .otf")
+            refresh()
+        }
+    }
+
+    private fun addFonts() {
+        try {
+            pickFonts.launch(arrayOf("font/ttf", "font/otf", "application/x-font-ttf", "application/x-font-otf", "application/octet-stream", "*/*"))
+        } catch (e: Exception) {
+            toast("Máy không mở được trình chọn tệp; hãy chép font vào ExactaReader/fonts")
+        }
     }
 
     private fun rescan() {

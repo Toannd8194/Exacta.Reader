@@ -2,6 +2,19 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2.7 · Nhất Song Quy Giản
+
+- **Hàng Font gọn lại**: một ô ghi font đang dùng và một nút **Tất cả font ▾**. Chạm vào một trong hai thì các font xổ
+  xuống ngay dưới hàng, ba font một dòng (font đang dùng nền đen); chạm một font là đổi, chạm ra ngoài là đóng. Danh
+  sách gồm **Font gốc của sách**, Bitter (font của app) và mọi font trong thư mục font; nhiều quá thì ô cuối «Thêm ›»
+  lật sang trang sau. Bỏ hai nút font gần nhất, nút ▾ riêng và hai font máy (Có chân, Không chân).
+- **Đậm nhạt cho font thêm vào**: font biến thiên (Literata, Alegreya, EB Garamond…) vẫn đậm theo nét thật. Font nét
+  cố định giờ đậm rõ hơn gấp đôi (bóng chữ 0 – 0,25 – 0,5 – 0,8 – 1,1 px; trước đây mỏng tới mức Khử răng cưa xóa
+  mất). Nếu thư mục có **file đậm** cùng họ (vd. `Bookerly.ttf` và `Bookerly Bold.ttf`), từ mức 4/5 app đọc thẳng bằng
+  nét đậm thật của font.
+- Giữ nguyên mọi thứ của 5.2.6 (menu hai bước, logo đen trắng, 4 font OFL kèm sẵn, thư mục `ExactaReader/fonts`).
+- versionCode 927.
+
 ## Bản 5.2.6 · Song Hành Nhất Tuyến
 
 - Thẻ Chữ khi đọc: **Font** một dòng riêng; **Cỡ chữ** và **Độ đậm** chung một dòng, mỗi thứ một giá trị giữa − và +.

@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.2.7.apk`](dist/Tien-Thu-Cac-5.2.7.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.2.8.apk`](dist/Tien-Thu-Cac-5.2.8.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,18 +28,21 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.2.7 · Nhất Song Quy Giản
+## Bản hiện tại · 5.2.8 · Tịnh Song Tri Thời
 
-- **Hàng Font gọn lại**: một ô ghi font đang dùng và một nút **Tất cả font ▾**. Chạm vào một trong hai thì các font xổ
-  xuống ngay dưới hàng, ba font một dòng (font đang dùng nền đen); chạm một font là đổi, chạm ra ngoài là đóng. Danh
-  sách gồm **Font gốc của sách**, Bitter (font của app) và mọi font trong thư mục font; nhiều quá thì ô cuối «Thêm ›»
-  lật sang trang sau. Bỏ hai nút font gần nhất, nút ▾ riêng và hai font máy (Có chân, Không chân).
-- **Đậm nhạt cho font thêm vào**: font biến thiên (Literata, Alegreya, EB Garamond…) vẫn đậm theo nét thật. Font nét
-  cố định giờ đậm rõ hơn gấp đôi (bóng chữ 0 – 0,25 – 0,5 – 0,8 – 1,1 px; trước đây mỏng tới mức Khử răng cưa xóa
-  mất). Nếu thư mục có **file đậm** cùng họ (vd. `Bookerly.ttf` và `Bookerly Bold.ttf`), từ mức 4/5 app đọc thẳng bằng
-  nét đậm thật của font.
-- Giữ nguyên mọi thứ của 5.2.6 (menu hai bước, logo đen trắng, 4 font OFL kèm sẵn, thư mục `ExactaReader/fonts`).
-- versionCode 927.
+- **Giờ khi đọc**: đầu trang ghi giờ canh kèm giờ 24 tiếng trong ngoặc, vd. «Giờ Dần 3 khắc (04:45)»; đổi được ở
+  Cài đặt › Giao diện › Đồng hồ khi đọc (canh giờ kèm 24 giờ, chỉ 24 giờ, chỉ canh giờ). Thời gian còn lại ghi theo giờ
+  phút: «còn 64h57p · chương 12p» (cả ở Home và thanh tiến độ), thôi tính bằng canh giờ và khắc.
+- **Popup**: khung đen dày hơn (4dp), bỏ lớp xám phủ nền và bóng đổ dưới khung, nên màn e-ink không nháy, không nhòe.
+- **Cài đặt** năm thẻ: Giao diện (kiểu Home, cỡ giao diện, giữa thanh trên Home là đạo hiệu hay ngày dương và âm lịch,
+  câu nói, đồng hồ khi đọc), **E-ink** (khử răng cưa, làm tươi mực, dò màn), Tu tiên, Thư viện, Thông tin. Bỏ dòng
+  «Cài đặt đọc sách»: chữ và trang chỉnh ngay trong sách.
+- **Font trong Cài đặt › Thư viện**: «Thêm font» chọn tệp .ttf/.otf trong máy (chọn nhiều tệp một lần, vd. thường và
+  đậm), «Thư mục font» chỉ rõ chỗ chép (Bộ nhớ máy › ExactaReader › fonts) và nhận ngay khi chạm, «Font đã có» để gỡ.
+- **Đếm chữ**: mỗi trang được tính tới 1.200 chữ (trước 450, trang chữ nhỏ lề hẹp bị tính thiếu). Tu tiên › Nhịp đọc
+  đo được hiện số chữ một phút và số chữ trung bình một trang theo cỡ chữ, lề đang dùng.
+- Tên font đang dùng trong thẻ Chữ to hơn 15%.
+- versionCode 928.
 
 ## Các phiên bản
 
@@ -104,6 +107,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.2.5 | Thư Các Tự Chủ | Gọi EinkAPI của iReader: bật khử răng cưa, bỏ tô đậm, viền chữ; độ đậm n/5 |
 | 5.2.6 | Song Hành Nhất Tuyến | Font một dòng; 4 font OFL kèm sẵn; thư mục fonts tự nhận; menu hai bước; logo đen trắng |
 | 5.2.7 | Nhất Song Quy Giản | Hàng font: ô font đang dùng và nút xổ tất cả font; font thêm vào đậm nhạt rõ, dùng file đậm thật |
+| 5.2.8 | Tịnh Song Tri Thời | Giờ canh kèm 24h, còn lại theo giờ phút; popup khung dày không nháy; Cài đặt có thẻ E-ink, thêm font; trang tính tới 1.200 chữ |
 
 ## Build (Windows, dòng lệnh)
 

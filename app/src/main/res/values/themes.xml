@@ -22,7 +22,10 @@
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:textColorPrimary">@android:color/black</item>
         <item name="colorAccent">@android:color/black</item>
-        <item name="android:backgroundDimAmount">0.15</item>
+        <!-- 5.2.8: no grey veil and no shadow under the frame: on e-ink both flash and smear. -->
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:backgroundDimAmount">0</item>
+        <item name="android:windowElevation">0dp</item>
         <item name="android:fontFamily">@font/bitter_ui</item>
         <item name="fontFamily">@font/bitter_ui</item>
         <item name="android:textColor">@android:color/black</item>

@@ -255,6 +255,10 @@ object Store {
     var indent = false
     var indentEm = 0.0          // 3.6: the first line's indent in em, 0 = none
     var showProverb = true
+    var pageTurns = 0L          // 5.2.8: pages turned forward and their words, for the words a page shown in Cài đặt
+    var pageWords = 0L
+    var clockStyle = 0          // 5.2.8: the reader's clock: 0 canh giờ (24h), 1 24h alone, 2 canh giờ alone
+    var homeCentre = 0          // 5.2.8: the middle of Home's top line: 0 đạo hiệu, 1 the date (dương and âm lịch)
     var dailyGoal = 30          // minutes, 0 = none
     var librarySort = 0         // 0 recent, 1 title, 2 author
     var idleMinutes = 3         // reading time stops counting after this long without a touch
@@ -415,7 +419,7 @@ object Store {
             bundledFonts = it.optInt("bundledFonts", bundledFonts);
             indent = it.optBoolean("indent", indent)
             indentEm = if (it.has("indentEm")) it.optDouble("indentEm") else if (indent) 1.0 else 0.0
-            showProverb = it.optBoolean("showProverb", showProverb)
+            showProverb = it.optBoolean("showProverb", showProverb); clockStyle = it.optInt("clockStyle", clockStyle); pageTurns = it.optLong("pageTurns"); pageWords = it.optLong("pageWords"); homeCentre = it.optInt("homeCentre", homeCentre)
             dailyGoal = it.optInt("dailyGoal", dailyGoal); librarySort = it.optInt("librarySort", librarySort)
             idleMinutes = it.optInt("idleMinutes", idleMinutes)
             paraSpacing = if (it.has("paraSpacing")) it.optDouble("paraSpacing") else null
@@ -494,7 +498,7 @@ object Store {
                 .put("uiScale", uiScale).put("birthDay", birthDay).put("birthMonth", birthMonth)
                 .put("textWeight", textWeight).put("footerMode", footerMode).put("weightRef", weightRef).put("weightPct", weightPct).put("chanTu", chanTu)
                 .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam).put("khuRang2", khuRang).put("bundledFonts", bundledFonts)
-                .put("hyphens", hyphens).put("indent", indentEm > 0).put("indentEm", indentEm).put("showProverb", showProverb)
+                .put("hyphens", hyphens).put("indent", indentEm > 0).put("indentEm", indentEm).put("showProverb", showProverb).put("clockStyle", clockStyle).put("pageTurns", pageTurns).put("pageWords", pageWords).put("homeCentre", homeCentre)
                 .put("dailyGoal", dailyGoal).put("librarySort", librarySort).put("idleMinutes", idleMinutes)
                 .put("refreshEvery", refreshEvery).put("epd", epd).put("sizeBase156", true).put("kyNgoPopup", kyNgoPopup).put("homeStyles4", true)
                 .apply { paraSpacing?.let { v -> put("paraSpacing", v) } })
@@ -677,7 +681,10 @@ object Store {
             // Jumps by the contents, the chapter buttons or the slider only move the mark.
             if (book.words > 0) {
                 val words = (step * book.words).toLong()
-                if (pageTurn || words <= PAGE_SWIPE) credit(book, minOf(words, PAGE_MAX)) else TuLuyen.onJump()
+                if (pageTurn || words <= PAGE_SWIPE) {
+                    credit(book, minOf(words, PAGE_MAX))
+                    if (pageTurn && words in 20..PAGE_MAX) { pageTurns++; pageWords += words }
+                } else TuLuyen.onJump()
             }
             book.maxProgress = progression
         }
@@ -720,7 +727,8 @@ object Store {
         touch()
     }
 
-    private const val PAGE_MAX = 450L     // words credited for one page at most
+    // 5.2.8: a page of small letters and narrow margins holds more than 450 words: the cap is only against skipping.
+    private const val PAGE_MAX = 1200L    // words credited for one page at most
     private const val PAGE_SWIPE = 600L   // a move this small without a tap is a swiped page
     private const val FINISH = 0.95
 

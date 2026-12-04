@@ -149,6 +149,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Thẻ Chữ gọn lại: Font một dòng; Cỡ chữ và Độ đậm chung một dòng, mỗi thứ một giá trị giữa hai nút − +. Menu đọc mở hai bước: thanh thẻ trước, chạm thẻ mới mở. Logo vẽ lại đen trắng cho màn e-ink. Hàng font hiện hai font vừa dùng, nút Tất cả và nút xổ; kèm sẵn Literata, Alegreya, EB Garamond, Aleo; thư mục ExactaReader/fonts tự nhận font chép vào."),
             Era("5.2.7", "Nhất Song Quy Giản",
                 "Hàng font chỉ còn một ô font đang dùng và một nút xổ tất cả font. Font chép vào thư mục đậm nhạt rõ hơn; có file đậm thì từ mức 4/5 đọc bằng nét đậm thật."),
+            Era("5.2.8", "Tịnh Song Tri Thời",
+                "Giờ canh kèm giờ 24 tiếng, thời gian còn lại theo giờ phút. Popup khung dày, không phủ xám, không bóng. Cài đặt có thẻ E-ink, thêm font ngay trong Thư viện; mỗi trang tính tới 1.200 chữ."),
         )
     }
 }

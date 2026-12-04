@@ -221,6 +221,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
      * the bold face of the same size; only the − + ‹ › signs a little larger, so they read as signs.
      */
     private fun glyph(k: Ink) = k.paint(Ink.SMALL * 1.4f, bold = true)
+    private fun fontName(k: Ink) = k.paint(Ink.SMALL * 1.15f, bold = true)
 
     /** 5.2.5: the names of the settings a little larger than their values. */
     private var labelPaint: Pair<Ink, Paint>? = null
@@ -289,8 +290,9 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         val all = RectF(r[0].right - allW, r[0].top, r[0].right, r[0].bottom)
         val box = RectF(r[0].left + lw, r[0].top, all.left - gap, r[0].bottom)
         val name = fonts.firstOrNull { it.first == Store.fontFamily }?.second ?: Store.fontFamily
-        // No frame: the name alone, in bold.
-        k.text(c, name, box.left, box.centerY() - k.lineH(k.smallBold) / 2, whole(name, box.width() - 16 * u, k.smallBold))
+        // No frame: the name alone, in bold, 15% larger than the values (5.2.8).
+        val np = whole(name, box.width() - 16 * u, fontName(k))
+        k.text(c, name, box.left, box.centerY() - k.lineH(np) / 2, np)
         val label = if (fontDrop) "Tất cả font ▴" else "Tất cả font ▾"
         k.button(c, all, label, whole(label, allW - 16 * u, k.smallBold), selected = fontDrop)
         val toggle = {
