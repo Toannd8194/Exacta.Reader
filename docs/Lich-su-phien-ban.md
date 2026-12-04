@@ -2,6 +2,20 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.1.1 · Thanh Văn Vô Xỉ
+
+Sửa chữ răng cưa của 5.1. Ảnh chụp trên máy cho thấy quanh nét chữ của app có răng cưa đều đặn: viền xám khử răng cưa bị
+màn e-ink rải chấm (dither) khi hiển thị app ở chế độ nhanh, còn trình đọc mặc định thì không. Độ đen của 5.1 chỉ kéo viền
+ấy về tối, nên nét dày lên mà răng cưa vẫn còn.
+
+- Bỏ **Độ đen** (đường cong kéo xám về đen trên mọi màn): nét chữ về đúng độ dày của font.
+- Thêm **Nét chữ** (Cài đặt › Giao diện), mặc định **Sắc**: chữ giao diện vẽ không viền xám; trang sách đi qua ngưỡng cắt
+  đúng nửa mực, mỗi điểm mép chữ hoặc là mực hoặc là giấy, không còn xám để màn hình rải chấm; nét không dày lên.
+  **Mượt** là khử răng cưa như thường, hợp khi máy hiển thị app ở chế độ rõ nét. Ảnh minh họa trong sách cũng thành
+  đen trắng ở chế độ Sắc.
+- Chữ sách vẫn đen tuyền như 5.1.
+- versionCode 911.
+
 ## Bản 5.1 · Huyền Mặc Thanh Văn
 
 Bản tu bổ cho mực và trang: chữ đen sâu, sắc hơn trên e-ink, lật trang không trượt, đọc chữ dài theo trang.

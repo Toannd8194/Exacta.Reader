@@ -233,7 +233,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             fontList(c, k, panel, fonts)
             return
         }
-        val r = rows(k, panel, 3)
+        val r = rows(k, panel, 4)
         // Font: the name in a box that drops the list down; "Thêm" beside it.
         val lw = labelW(k)
         k.text(c, "Font", r[0].left, r[0].centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
@@ -261,6 +261,11 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             host.applyPrefs(false)
         }) {
             Store.weightPct = 100
+            host.applyPrefs(false)
+        }
+        // 5.1.2: how much grey edge the letters keep, from none to the full anti-aliasing.
+        choices(c, k, r[3], "Răng cưa", Ink.AA_NAMES, Store.khuRang) {
+            Store.khuRang = it
             host.applyPrefs(false)
         }
     }

@@ -248,7 +248,7 @@ object Store {
     var homeStyle = 0           // see HomeView.STYLES
     var showHeader = true       // the book's title above the page
     var showNotices = true      // the cultivation's lines in the footer
-    var netChu = 1              // 5.1.1 Nét chữ: 0 Mượt (anti-aliased), 1 Sắc (no grey edges for the e-ink to dither)
+    var khuRang = 2             // 5.1.2 Khử răng cưa: 0 Tắt, 1 Nhẹ, 2 Vừa, 3 Mượt (a cut at half ink, softer each level)
     var tinhTam = false         // 4.5 Tĩnh tâm: nothing of the game shows while reading; all is kept for Home
     var hyphens = false
     var indent = false
@@ -409,7 +409,7 @@ object Store {
             if (!it.optBoolean("homeStyles4")) homeStyle = intArrayOf(0, 0, 1, 2, 1, 3).getOrElse(homeStyle) { 0 }
             homeStyle = homeStyle.coerceIn(0, 3)
             showNotices = it.optBoolean("showNotices", showNotices); hyphens = it.optBoolean("hyphens", hyphens)
-            tinhTam = it.optBoolean("tinhTam", tinhTam); netChu = it.optInt("netChu", netChu).coerceIn(0, 1);
+            tinhTam = it.optBoolean("tinhTam", tinhTam); khuRang = it.optInt("khuRang", khuRang).coerceIn(0, 3);
             indent = it.optBoolean("indent", indent)
             indentEm = if (it.has("indentEm")) it.optDouble("indentEm") else if (indent) 1.0 else 0.0
             showProverb = it.optBoolean("showProverb", showProverb)
@@ -490,7 +490,7 @@ object Store {
                 .put("fontFamily", fontFamily).put("justify", justify).put("swapTaps", swapTaps)
                 .put("uiScale", uiScale).put("birthDay", birthDay).put("birthMonth", birthMonth)
                 .put("textWeight", textWeight).put("footerMode", footerMode).put("weightRef", weightRef).put("weightPct", weightPct).put("chanTu", chanTu)
-                .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam).put("netChu", netChu)
+                .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam).put("khuRang", khuRang)
                 .put("hyphens", hyphens).put("indent", indentEm > 0).put("indentEm", indentEm).put("showProverb", showProverb)
                 .put("dailyGoal", dailyGoal).put("librarySort", librarySort).put("idleMinutes", idleMinutes)
                 .put("refreshEvery", refreshEvery).put("sizeBase156", true).put("kyNgoPopup", kyNgoPopup).put("homeStyles4", true)

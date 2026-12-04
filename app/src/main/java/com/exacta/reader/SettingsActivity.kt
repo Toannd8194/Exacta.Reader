@@ -73,9 +73,9 @@ class SettingsActivity : TabActivity() {
                         recreate()
                     }
                 },
-                Row("Nét chữ", Ink.NET_NAMES[Store.netChu] + " · " + Ink.NET_NOTES[Store.netChu]) {
-                    choose("Nét chữ", Ink.NET_NAMES.mapIndexed { i, s -> "$s\n${Ink.NET_NOTES[i]}" }, Store.netChu) {
-                        Store.netChu = it
+                Row("Khử răng cưa", Ink.AA_NAMES[Store.khuRang] + " · " + Ink.AA_NOTES[Store.khuRang]) {
+                    choose("Khử răng cưa", Ink.AA_NAMES.mapIndexed { i, s -> s + " · " + Ink.AA_NOTES[i] }, Store.khuRang) {
+                        Store.khuRang = it
                         Store.save()
                         recreate()
                     }

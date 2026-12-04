@@ -713,26 +713,31 @@ class Ink(private val context: Context, width: Int) {
         val DARK = Color.rgb(60, 60, 60)
         const val TEXT_FLAGS = Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG
 
-        val NET_NAMES = listOf("Mượt", "Sắc")
-        val NET_NOTES = listOf(
-            "khử răng cưa như thường, hợp chế độ hiển thị rõ nét",
-            "bỏ viền xám, e-ink hết răng cưa, nét không dày",
+        /** 5.1.2 Khử răng cưa, four levels: how much of a letter's grey edge is kept. */
+        val AA_NAMES = listOf("Tắt", "Nhẹ", "Vừa", "Mượt")
+        val AA_NOTES = listOf(
+            "không viền xám, nét gọn nhất",
+            "giữ ít viền xám",
+            "giữ nửa viền xám, cân giữa sắc và mịn",
+            "khử răng cưa đầy đủ như trình đọc thường",
         )
-        fun sharp() = com.exacta.reader.data.Store.netChu == 1
+        /** How steep the cut at half ink is for each level (Mượt: no cut). */
+        private val AA_STEEP = floatArrayOf(12f, 5f, 2.5f, 1f)
+        fun sharp() = com.exacta.reader.data.Store.khuRang == 0
 
-        /** 5.1.1: text paints. Sắc draws glyphs without grey edge pixels; Mượt anti-aliases them. */
+        /** 5.1.1: text paints. Tắt draws glyphs without grey edge pixels; every other level anti-aliases them. */
         fun textFlags() = if (sharp()) Paint.SUBPIXEL_TEXT_FLAG else TEXT_FLAGS
 
         /**
          * 5.1.1 Sắc for the book's pages: the reader's page view through a threshold at half ink
          * (out = k·(in − 128) + 128). A letter's grey edge pixels, which an e-ink panel in a fast mode dithers into
          * saw teeth, become either ink or paper; strokes keep their weight (the cut is at 50%, not toward black).
-         * Mượt takes the layer off.
+         * 5.1.2: a gentler cut (Nhẹ, Vừa) keeps part of the grey edge; Mượt takes the layer off.
          */
         fun applySharp(v: android.view.View?) {
             v ?: return
-            if (!sharp()) { v.setLayerType(android.view.View.LAYER_TYPE_NONE, null); return }
-            val k = 12f
+            val k = AA_STEEP[com.exacta.reader.data.Store.khuRang.coerceIn(0, 3)]
+            if (k <= 1f) { v.setLayerType(android.view.View.LAYER_TYPE_NONE, null); return }
             val o = 128f * (1f - k)
             val m = android.graphics.ColorMatrix(floatArrayOf(
                 k, 0f, 0f, 0f, o,

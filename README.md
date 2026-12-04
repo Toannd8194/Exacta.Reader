@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.1.1.apk`](dist/Tien-Thu-Cac-5.1.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.1.2.apk`](dist/Tien-Thu-Cac-5.1.2.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,19 +28,16 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.1.1 · Thanh Văn Vô Xỉ
+## Bản hiện tại · 5.1.2 · Tứ Phẩm Nhu Phong
 
-Sửa chữ răng cưa của 5.1. Ảnh chụp trên máy cho thấy quanh nét chữ của app có răng cưa đều đặn: viền xám khử răng cưa bị
-màn e-ink rải chấm (dither) khi hiển thị app ở chế độ nhanh, còn trình đọc mặc định thì không. Độ đen của 5.1 chỉ kéo viền
-ấy về tối, nên nét dày lên mà răng cưa vẫn còn.
+5.1.1 hết răng cưa nhưng chữ chưa mịn bằng trình đọc mặc định. Nay khử răng cưa có bốn mức để tự chọn theo mắt.
 
-- Bỏ **Độ đen** (đường cong kéo xám về đen trên mọi màn): nét chữ về đúng độ dày của font.
-- Thêm **Nét chữ** (Cài đặt › Giao diện), mặc định **Sắc**: chữ giao diện vẽ không viền xám; trang sách đi qua ngưỡng cắt
-  đúng nửa mực, mỗi điểm mép chữ hoặc là mực hoặc là giấy, không còn xám để màn hình rải chấm; nét không dày lên.
-  **Mượt** là khử răng cưa như thường, hợp khi máy hiển thị app ở chế độ rõ nét. Ảnh minh họa trong sách cũng thành
-  đen trắng ở chế độ Sắc.
-- Chữ sách vẫn đen tuyền như 5.1.
-- versionCode 911.
+- **Khử răng cưa** bốn mức: **Tắt** (không viền xám, như Sắc của 5.1.1), **Nhẹ**, **Vừa** (mặc định), **Mượt** (khử răng
+  cưa đầy đủ như trình đọc thường). Mức càng cao càng giữ nhiều viền xám quanh nét: mịn hơn, nhưng nếu máy hiển thị app ở
+  chế độ nhanh thì viền xám dễ bị rải chấm thành răng cưa.
+- Chọn ngay khi đọc: chạm giữa trang › thẻ **Chữ** › dòng **Răng cưa**, đổi là thấy liền. Cũng có ở Cài đặt › Giao diện ›
+  Khử răng cưa. Mức Tắt vẽ chữ giao diện không viền xám; các mức khác vẽ có viền.
+- versionCode 912.
 
 ## Các phiên bản
 
@@ -96,6 +93,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.0 | Hỗn Độn Khai Thiên | Phần ba: Hỗn Độn cửu trọng, chứng đạo, Khai Thiên, kỷ nguyên vô tận; bỏ hình tướng nhân vật |
 | 5.1 | Huyền Mặc Thanh Văn | Độ đen sâu nhất, chữ sắc; lật trang không trượt; icon đọc nét đơn; popup chữ to; Biên niên thành truyện; Luật tu tiên lật trang |
 | 5.1.1 | Thanh Văn Vô Xỉ | Bỏ làm dày nét; Nét chữ Sắc (mặc định) bỏ viền xám để màn e-ink không làm răng cưa; Mượt như cũ |
+| 5.1.2 | Tứ Phẩm Nhu Phong | Khử răng cưa bốn mức (Tắt, Nhẹ, Vừa, Mượt), chọn trong thẻ Chữ khi đọc |
 
 ## Build (Windows, dòng lệnh)
 

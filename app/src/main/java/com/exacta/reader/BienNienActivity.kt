@@ -131,6 +131,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Đánh số lại phiên bản cho đúng thứ bậc; độ đen sâu nhất, chữ sắc hơn trên e-ink; lật trang không trượt; icon menu đọc nét đơn; popup chữ to; Biên niên thành truyện."),
             Era("5.1.1", "Thanh Văn Vô Xỉ",
                 "Bỏ làm dày nét; thêm Nét chữ Sắc: chữ không còn viền xám để màn e-ink rải chấm thành răng cưa, nét giữ nguyên độ dày."),
+            Era("5.1.2", "Tứ Phẩm Nhu Phong",
+                "Khử răng cưa bốn mức Tắt, Nhẹ, Vừa, Mượt, chọn ngay trong thẻ Chữ khi đọc; mặc định Vừa, cân giữa sắc và mịn."),
         )
     }
 }
