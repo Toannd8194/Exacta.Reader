@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.2.8.apk`](dist/Tien-Thu-Cac-5.2.8.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-6.0.apk`](dist/Tien-Thu-Cac-6.0.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,21 +28,17 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.2.8 · Tịnh Song Tri Thời
+## Bản hiện tại · 6.0 · Phản Phác Quy Chân
 
-- **Giờ khi đọc**: đầu trang ghi giờ canh kèm giờ 24 tiếng trong ngoặc, vd. «Giờ Dần 3 khắc (04:45)»; đổi được ở
-  Cài đặt › Giao diện › Đồng hồ khi đọc (canh giờ kèm 24 giờ, chỉ 24 giờ, chỉ canh giờ). Thời gian còn lại ghi theo giờ
-  phút: «còn 64h57p · chương 12p» (cả ở Home và thanh tiến độ), thôi tính bằng canh giờ và khắc.
-- **Popup**: khung đen dày hơn (4dp), bỏ lớp xám phủ nền và bóng đổ dưới khung, nên màn e-ink không nháy, không nhòe.
-- **Cài đặt** năm thẻ: Giao diện (kiểu Home, cỡ giao diện, giữa thanh trên Home là đạo hiệu hay ngày dương và âm lịch,
-  câu nói, đồng hồ khi đọc), **E-ink** (khử răng cưa, làm tươi mực, dò màn), Tu tiên, Thư viện, Thông tin. Bỏ dòng
-  «Cài đặt đọc sách»: chữ và trang chỉnh ngay trong sách.
-- **Font trong Cài đặt › Thư viện**: «Thêm font» chọn tệp .ttf/.otf trong máy (chọn nhiều tệp một lần, vd. thường và
-  đậm), «Thư mục font» chỉ rõ chỗ chép (Bộ nhớ máy › ExactaReader › fonts) và nhận ngay khi chạm, «Font đã có» để gỡ.
-- **Đếm chữ**: mỗi trang được tính tới 1.200 chữ (trước 450, trang chữ nhỏ lề hẹp bị tính thiếu). Tu tiên › Nhịp đọc
-  đo được hiện số chữ một phút và số chữ trung bình một trang theo cỡ chữ, lề đang dùng.
-- Tên font đang dùng trong thẻ Chữ to hơn 15%.
-- versionCode 928.
+*Đời thứ sáu. Từ đây gác sách thôi lớn thêm hệ thống mới: mọi thay đổi chỉ để người đọc quên chiếc máy, quên cả việc
+dựng app, chỉ còn trang sách. Trò tu tiên vẫn chạy đủ ba phần, lặng lẽ phía sau.*
+
+- **Tóm tắt buổi đọc**: đóng sách về Home thì hiện một bảng «Buổi đọc «tên sách»»: «Buổi này 38 phút, 9.200 chữ, +0,9
+  vạn tu vi», số phút hôm nay so với mục tiêu, và mọi kỳ ngộ gặp trong buổi. Liếc qua dưới 2 phút thì không hiện.
+- **Kỳ ngộ không cắt mạch đọc**: đang đọc chỉ ghi một dòng ở chân trang; popup gom hết vào bảng tóm tắt khi đóng sách.
+- **Nhắc mục tiêu ngày**: còn 5 phút thì chân trang ghi «Còn 5p là đủ 30p hôm nay», đủ rồi thì «Đủ 30p hôm nay»
+  (mỗi ngày một lần, theo Cài đặt › Tu tiên › Mục tiêu đọc mỗi ngày).
+- versionCode 1000.
 
 ## Các phiên bản
 
@@ -108,6 +104,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.2.6 | Song Hành Nhất Tuyến | Font một dòng; 4 font OFL kèm sẵn; thư mục fonts tự nhận; menu hai bước; logo đen trắng |
 | 5.2.7 | Nhất Song Quy Giản | Hàng font: ô font đang dùng và nút xổ tất cả font; font thêm vào đậm nhạt rõ, dùng file đậm thật |
 | 5.2.8 | Tịnh Song Tri Thời | Giờ canh kèm 24h, còn lại theo giờ phút; popup khung dày không nháy; Cài đặt có thẻ E-ink, thêm font; trang tính tới 1.200 chữ |
+| 6.0 | Phản Phác Quy Chân | Tóm tắt buổi đọc khi đóng sách; kỳ ngộ gom vào đó; nhắc còn 5 phút đủ mục tiêu ngày |
 
 ## Build (Windows, dòng lệnh)
 

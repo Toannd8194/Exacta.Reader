@@ -1221,6 +1221,10 @@ object Store {
     /** The kỳ ngộ to show as a popup, oldest first. */
     fun takePopup(): Pair<String, String>? = popups.removeFirstOrNull()
 
+    /** 6.0: the summary of the book just closed (title, text), shown once at Home; its kỳ ngộ go with it. */
+    var sitting: Pair<String, String>? = null
+    fun clearPopups() = popups.clear()
+
     /** An item by its weight; the ones that cannot serve now are left out. */
     private fun rollItem(): Int {
         val highSlot = forge.any { it.tier >= 3 && (!it.busy && !it.isFinish || it.khai == KhaiLo.COND) }

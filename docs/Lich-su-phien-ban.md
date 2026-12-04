@@ -2,6 +2,22 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2.8 · Tịnh Song Tri Thời
+
+- **Giờ khi đọc**: đầu trang ghi giờ canh kèm giờ 24 tiếng trong ngoặc, vd. «Giờ Dần 3 khắc (04:45)»; đổi được ở
+  Cài đặt › Giao diện › Đồng hồ khi đọc (canh giờ kèm 24 giờ, chỉ 24 giờ, chỉ canh giờ). Thời gian còn lại ghi theo giờ
+  phút: «còn 64h57p · chương 12p» (cả ở Home và thanh tiến độ), thôi tính bằng canh giờ và khắc.
+- **Popup**: khung đen dày hơn (4dp), bỏ lớp xám phủ nền và bóng đổ dưới khung, nên màn e-ink không nháy, không nhòe.
+- **Cài đặt** năm thẻ: Giao diện (kiểu Home, cỡ giao diện, giữa thanh trên Home là đạo hiệu hay ngày dương và âm lịch,
+  câu nói, đồng hồ khi đọc), **E-ink** (khử răng cưa, làm tươi mực, dò màn), Tu tiên, Thư viện, Thông tin. Bỏ dòng
+  «Cài đặt đọc sách»: chữ và trang chỉnh ngay trong sách.
+- **Font trong Cài đặt › Thư viện**: «Thêm font» chọn tệp .ttf/.otf trong máy (chọn nhiều tệp một lần, vd. thường và
+  đậm), «Thư mục font» chỉ rõ chỗ chép (Bộ nhớ máy › ExactaReader › fonts) và nhận ngay khi chạm, «Font đã có» để gỡ.
+- **Đếm chữ**: mỗi trang được tính tới 1.200 chữ (trước 450, trang chữ nhỏ lề hẹp bị tính thiếu). Tu tiên › Nhịp đọc
+  đo được hiện số chữ một phút và số chữ trung bình một trang theo cỡ chữ, lề đang dùng.
+- Tên font đang dùng trong thẻ Chữ to hơn 15%.
+- versionCode 928.
+
 ## Bản 5.2.7 · Nhất Song Quy Giản
 
 - **Hàng Font gọn lại**: một ô ghi font đang dùng và một nút **Tất cả font ▾**. Chạm vào một trong hai thì các font xổ

@@ -85,9 +85,18 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
     private var lastInput = 0L
     private var lastTick = 0L
     private var sessionStart = 0L
+    // 6.0: where this opening of the book began, for the summary shown at Home when it closes.
+    private var startWords = -1L
+    private var startSeconds = 0L
+    private var startTuVi = 0L
+    private var startKyNgo = 0
+    private var goalHinted = -1L     // the day «còn 5p» was said
+    private var goalMet = -1L        // the day «đủ mục tiêu» was said
+
     private val tick = object : Runnable {
         override fun run() {
             account()
+            goalHint()
             updateFooter()
             ticker.postDelayed(this, 20_000)
         }
@@ -98,6 +107,10 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         super.onCreate(null)
         val path = intent.getStringExtra(EXTRA_PATH) ?: run { finish(); return }
         book = Store.book(path)
+        startWords = Store.totalWords
+        startSeconds = Store.totalSeconds
+        startTuVi = Store.tuVi()
+        startKyNgo = Store.kyNgoCount
         book.lastOpened = System.currentTimeMillis()
         lastTang = Realm.tangOf(book.percent)
         chapterTitle = book.title
@@ -181,6 +194,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
     override fun onPause() {
         account()
         if (::book.isInitialized) Store.endSession((lastInput - sessionStart) / 1000)
+        if (isFinishing && ::book.isInitialized) Store.sitting = sittingSummary()
         ticker.removeCallbacks(tick)
         Store.save()
         super.onPause()
@@ -209,6 +223,44 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
             lastTick += seconds * 1000
         } else {
             lastTick = now
+        }
+    }
+
+    /** 6.0: «Buổi này 38 phút, 9.200 chữ, +0,9 vạn tu vi», and the kỳ ngộ met meanwhile; null for a glance. */
+    private fun sittingSummary(): Pair<String, String>? {
+        val words = Store.totalWords - startWords
+        val seconds = Store.totalSeconds - startSeconds
+        if (startWords < 0 || (words < 200 && seconds < 120)) return null
+        val tv = Store.tuVi() - startTuVi
+        val nf = java.text.NumberFormat.getIntegerInstance(java.util.Locale.GERMANY)
+        val tuVi = if (tv >= 1000) "+" + Realm.van(tv) + " vạn tu vi" else "+" + nf.format(tv.coerceAtLeast(0)) + " tu vi"
+        val lines = ArrayList<String>()
+        lines.add("Buổi này ${maxOf(1, seconds / 60)} phút, ${nf.format(words)} chữ, $tuVi.")
+        val today = Store.minutes(Store.today())
+        if (Store.dailyGoal > 0) lines.add(if (today >= Store.dailyGoal) "Hôm nay ${today}p, đã đủ mục tiêu ${Store.dailyGoal}p." else "Hôm nay ${today}p, còn ${Store.dailyGoal - today}p là đủ ${Store.dailyGoal}p.")
+        val met = (Store.kyNgoCount - startKyNgo).coerceIn(0, Store.kyNgoLog.size)
+        if (met > 0) {
+            lines.add("")
+            lines.add("Kỳ ngộ trong buổi:")
+            Store.kyNgoLog.take(met).reversed().forEach { lines.add("✦ " + it.substringAfter(" · ")) }
+        }
+        return "Buổi đọc «${book.title}»" to lines.joinToString(System.lineSeparator())
+    }
+
+    /** 6.0: a quiet line at the foot when the day's goal is 5 minutes away, and when it is met. */
+    private fun goalHint() {
+        val goal = Store.dailyGoal
+        if (goal <= 0) return
+        val d = Store.today()
+        val m = Store.minutes(d)
+        if (m >= goal) {
+            if (goalMet != d && goalHinted == d) {
+                goalMet = d
+                showNotice("Đủ ${goal}p hôm nay")
+            }
+        } else if (goal - m <= 5 && goalHinted != d) {
+            goalHinted = d
+            showNotice("Còn ${goal - m}p là đủ ${goal}p hôm nay")
         }
     }
 
@@ -500,8 +552,8 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         if (Store.tinhTam) {
             while (Store.takeNote().isNotEmpty()) Unit
         } else {
+            // 6.0: a kỳ ngộ met while reading is a line at the foot; its popup waits for the book to close.
             Store.takeNote().takeIf { it.isNotEmpty() && Store.showNotices }?.let { showNotice(it) }
-            com.exacta.reader.ui.KyNgoPopup.show(this)
         }
         if (noticePages > 0) noticePages--
         updateFooter()

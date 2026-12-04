@@ -151,6 +151,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Hàng font chỉ còn một ô font đang dùng và một nút xổ tất cả font. Font chép vào thư mục đậm nhạt rõ hơn; có file đậm thì từ mức 4/5 đọc bằng nét đậm thật."),
             Era("5.2.8", "Tịnh Song Tri Thời",
                 "Giờ canh kèm giờ 24 tiếng, thời gian còn lại theo giờ phút. Popup khung dày, không phủ xám, không bóng. Cài đặt có thẻ E-ink, thêm font ngay trong Thư viện; mỗi trang tính tới 1.200 chữ."),
+            Era("6.0", "Phản Phác Quy Chân",
+                "Đời thứ sáu: thôi dựng thêm, chỉ để người đọc quên chiếc máy. Đóng sách thì một bảng tóm tắt buổi đọc: số phút, số chữ, tu vi thêm và kỳ ngộ gặp trong buổi. Đang đọc, kỳ ngộ chỉ là một dòng ở chân trang; còn 5 phút là đủ mục tiêu ngày thì chân trang nhắc khẽ."),
         )
     }
 }

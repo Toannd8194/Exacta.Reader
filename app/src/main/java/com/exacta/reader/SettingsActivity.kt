@@ -117,7 +117,7 @@ class SettingsActivity : TabActivity() {
                     Store.tinhTam = !Store.tinhTam
                     Store.touch()
                 },
-                Row("Báo kỳ ngộ bằng khung nổi", if (Store.kyNgoPopup) "Bật · hiện cả khi đang đọc" else "Tắt · chỉ ghi ở chân trang và Niên kỷ") {
+                Row("Báo kỳ ngộ bằng khung nổi", if (Store.kyNgoPopup) "Bật · hiện ở Home; khi đọc chỉ ghi ở chân trang, đóng sách thì gom vào bảng tóm tắt" else "Tắt · chỉ ghi ở chân trang, bảng tóm tắt và Niên kỷ") {
                     Store.kyNgoPopup = !Store.kyNgoPopup
                     Store.touch()
                 },
