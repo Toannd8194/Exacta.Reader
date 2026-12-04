@@ -343,6 +343,23 @@ class ScreensTest {
         tabs(NienKyActivity::class.java, "nienky")
     }
     @Test fun settings() = tabs(SettingsActivity::class.java, "settings")
+
+    /** 6.1.1: every tab and sub-tab of Cài đặt is one page; the second sub-tabs shot too. */
+    @Test
+    fun settingsOnePage() {
+        val a = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        a.resources.displayMetrics.xdpi = 300f
+        for (sub in 0..1) {
+            a.lookSub = sub
+            a.libSub = sub
+            for (t in a.tabs().indices) {
+                a.selectTab(t)
+                idle()
+                if (sub == 1 && (t == 0 || t == 2)) shoot(root(a), "settings_${t}_sub")
+                assertEquals("tab $t sub $sub", 1, a.pageCount())
+            }
+        }
+    }
     @Test fun dongBo() = tabs(DongBoActivity::class.java, "dongbo")
     @Test fun bienNien() = tabs(BienNienActivity::class.java, "biennien")
     @Test fun luat() = tabs(LuatActivity::class.java, "luat")

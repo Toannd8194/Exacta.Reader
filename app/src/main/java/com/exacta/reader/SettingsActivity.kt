@@ -26,12 +26,17 @@ import java.util.Locale
 import kotlin.math.abs
 
 /**
- * Cài đặt, in five tabs: the look (Home, clock), the e-ink screen, the cultivation, the library, and about the app
- * (with backup and restore). The settings of the page itself live in the reader (tap the middle of a page). Each row shows its value; tapping it offers the choices.
+ * Cài đặt, in four tabs, each one page: the look (two sub-tabs: Màn hình and E-ink), the cultivation, the library
+ * (two sub-tabs: Sách and Font chữ), and about the app (sync with the X4C, backup and restore). The birthday is set
+ * in Tu vi (6.1.1). The settings of the page itself live in the reader (tap the middle of a page). Each row shows its value; tapping it offers the choices.
  */
 class SettingsActivity : TabActivity() {
     override fun title() = "Cài đặt"
-    override fun tabs() = listOf("Giao diện", "E-ink", "Tu tiên", "Thư viện", "Thông tin")
+    override fun tabs() = listOf("Giao diện", "Tu tiên", "Thư viện", "Thông tin")
+
+    /** 6.1.1: the sub-tab of Giao diện (0 Màn hình, 1 E-ink) and of Thư viện (0 Sách, 1 Font chữ). */
+    var lookSub = 0
+    var libSub = 0
 
     private class Row(val title: String, val value: String, val action: (() -> Unit)?)
 
@@ -60,7 +65,7 @@ class SettingsActivity : TabActivity() {
     private fun num(v: Double) = String.format(Locale.US, "%.1f", v).replace('.', ',')
 
     private fun rows(tab: Int): List<Row> = when (tab) {
-        0 -> {
+        0 -> if (lookSub == 1) einkRows() else {
             val at = sizes.indexOfFirst { abs(it.first - Store.uiScale) < 0.01 }.coerceAtLeast(0)
             val style = Store.homeStyle.coerceIn(0, HomeView.STYLES.size - 1)
             listOf(
@@ -86,22 +91,7 @@ class SettingsActivity : TabActivity() {
                 },
             )
         }
-        // 5.2.8: the e-ink screen in a tab of its own: Khử răng cưa and Làm tươi mực side by side.
-        1 -> listOf(
-            Row("Khử răng cưa", Ink.AA_NAMES[Store.khuRang] + " · " + Ink.AA_NOTES[Store.khuRang]) {
-                choose("Khử răng cưa", Ink.AA_NAMES.mapIndexed { i, s -> s + " · " + Ink.AA_NOTES[i] }, Store.khuRang) {
-                    Store.khuRang = it
-                    Store.save()
-                    recreate()
-                }
-            },
-            Row("Làm tươi mực e-ink", Epd.NAMES[Store.epd] + " · " + Epd.NOTES[Store.epd]) {
-                choose("Làm tươi mực e-ink", Epd.NAMES.mapIndexed { i, s -> s + " · " + Epd.NOTES[i] }, Store.epd) { Store.epd = it; Epd.tune(this) }
-            },
-            Row("Màn e-ink · " + Epd.platform(), Epd.device() + " · chạm để dò") { startActivity(android.content.Intent(this, EpdProbeActivity::class.java)) },
-        )
-        2 -> {
-            val birth = if (Store.birthDay > 0) "${Store.birthDay}/${Store.birthMonth}" else "Chưa đặt"
+        1 -> {
             listOf(
                 Row("Mục tiêu đọc mỗi ngày", if (Store.dailyGoal > 0) "${Store.dailyGoal} phút · Home hiện số phút còn thiếu" else "Không đặt") {
                     choose("Mục tiêu đọc mỗi ngày", goals.map { if (it == 0) "Không đặt" else "$it phút" }, goals.indexOf(Store.dailyGoal)) { Store.dailyGoal = goals[it] }
@@ -112,7 +102,6 @@ class SettingsActivity : TabActivity() {
                 Row("Ngừng tính giờ đọc sau", "${Store.idleMinutes} phút không chạm màn hình") {
                     choose("Ngừng tính giờ đọc sau", idles.map { "$it phút không chạm" }, idles.indexOf(Store.idleMinutes)) { Store.idleMinutes = idles[it] }
                 },
-                Row("Ngày sinh nhật", "$birth · cho đạo hiệu Sinh Thần Đọc Sách") { pickBirthday() },
                 Row("Tĩnh tâm khi đọc", if (Store.tinhTam) "Bật · đang đọc không hiện gì của trò tu tiên; mọi thứ vẫn tính, xem lại ở Home" else "Tắt · chân trang và kỳ ngộ hiện khi đọc") {
                     Store.tinhTam = !Store.tinhTam
                     Store.touch()
@@ -125,7 +114,7 @@ class SettingsActivity : TabActivity() {
                 Row("Luật tu tiên", "Cảnh giới, thiên kiếp, bí cảnh, pháp bảo, đạo hiệu") { showRules() },
             )
         }
-        3 -> listOf(
+        2 -> if (libSub == 0) listOf(
             Row("Quét lại thẻ nhớ", "Tìm sách EPUB mới (5 tầng thư mục, bỏ qua Android/)") { rescan() },
             Row("Xếp tab Tất cả theo", sorts[Store.librarySort.coerceIn(0, 2)]) {
                 choose("Xếp tab Tất cả theo", sorts, Store.librarySort) { Store.librarySort = it }
@@ -141,6 +130,7 @@ class SettingsActivity : TabActivity() {
                 Store.touch()
                 toast("Thư viện sẽ đếm lại")
             },
+        ) else listOf(
             // 5.2.8: adding a font, from here: a file picked, or the fonts folder read again.
             Row("Thêm font", "Chọn tệp .ttf/.otf trong máy (chọn được nhiều tệp, vd. Bookerly và Bookerly Bold)") { addFonts() },
             Row("Thư mục font", "Bộ nhớ máy › ExactaReader › fonts: chép tệp vào đây (qua cáp USB), chạm để nhận ngay") {
@@ -154,15 +144,47 @@ class SettingsActivity : TabActivity() {
             },
         )
         else -> listOf(
+                Row("Đồng bộ X4C", "Nhập mã ngày, mã tuần từ X4C; xem mã ấn tín để gõ vào X4C") { startActivity(android.content.Intent(this, DongBoActivity::class.java)) },
                 Row("Biên niên phát triển", "Từ Exacta.OS trên Xteink X4 · ${BienNienActivity.COUNT} thế hệ, nay là ${BienNienActivity.CURRENT}") { startActivity(android.content.Intent(this, BienNienActivity::class.java)) },
-                Row("Đồng bộ X4C", "Nhập mã ngày, mã tuần của Exacta.OS; lấy mã ấn tín cho X4C") { startActivity(android.content.Intent(this, DongBoActivity::class.java)) },
                 Row("Sao lưu dữ liệu", "Chép tiến độ, tu vi, pháp bảo, đạo hiệu vào ExactaReader/backup") { backup() },
                 Row("Khôi phục từ bản sao lưu", "Thay toàn bộ dữ liệu bằng một bản sao lưu") { restore() },
         )
     }
 
-    override fun content(c: Canvas, k: Ink, area: RectF, tab: Int, page: Int, hits: Hits): Int {
+    /** 5.2.8 E-ink tab, 6.1.1 the E-ink sub-tab of Giao diện: Khử răng cưa, Làm tươi mực and the screen probe. */
+    private fun einkRows() = listOf(
+        Row("Khử răng cưa", Ink.AA_NAMES[Store.khuRang] + " · " + Ink.AA_NOTES[Store.khuRang]) {
+            choose("Khử răng cưa", Ink.AA_NAMES.mapIndexed { i, s -> s + " · " + Ink.AA_NOTES[i] }, Store.khuRang) {
+                Store.khuRang = it
+                Store.save()
+                recreate()
+            }
+        },
+        Row("Làm tươi mực e-ink", Epd.NAMES[Store.epd] + " · " + Epd.NOTES[Store.epd]) {
+            choose("Làm tươi mực e-ink", Epd.NAMES.mapIndexed { i, s -> s + " · " + Epd.NOTES[i] }, Store.epd) { Store.epd = it; Epd.tune(this) }
+        },
+        Row("Màn e-ink · " + Epd.platform(), Epd.device() + " · chạm để dò") { startActivity(android.content.Intent(this, EpdProbeActivity::class.java)) },
+    )
+
+    override fun content(c: Canvas, k: Ink, area0: RectF, tab: Int, page: Int, hits: Hits): Int {
         val u = k.u
+        var area = area0
+        // 6.1.1: Giao diện and Thư viện open on two sub-tabs each.
+        if (tab == 0 || tab == 2) {
+            val bh = 50 * u
+            val half = (area.width() - 12 * u) / 2
+            val sub = if (tab == 0) lookSub else libSub
+            (if (tab == 0) listOf("Màn hình", "E-ink") else listOf("Sách", "Font chữ")).forEachIndexed { i, s ->
+                val r = RectF(area.left + i * (half + 12 * u), area.top, area.left + i * (half + 12 * u) + half, area.top + bh)
+                k.button(c, r, s, k.ui10Bold, selected = i == sub)
+                if (i != sub) hits.add(r) {
+                    if (tab == 0) lookSub = i else libSub = i
+                    this.page = 0
+                    refresh()
+                }
+            }
+            area = RectF(area.left, area.top + bh + 16 * u, area.right, area.bottom)
+        }
         val rows = rows(tab)
         var top = area.top
         // 5.2.3: one card heads the about tab: the logo on the left; the name, version and a few words on the house
@@ -170,10 +192,10 @@ class SettingsActivity : TabActivity() {
         val pad = 18 * u
         val s = 112 * u
         val textW = area.width() - 2 * pad - s - pad
-        val intro = if (tab == 4) k.wrap(INTRO, textW, k.small, 9) else emptyList()
+        val intro = if (tab == 3) k.wrap(INTRO, textW, k.small, 9) else emptyList()
         val textH = k.lineH(k.ui10Bold) + k.lineH(k.smallBold) + 8 * u + intro.size * k.lineH(k.small)
-        val logoH = if (tab == 4) maxOf(s, textH) + 2 * pad + 10 * u else 0f
-        if (tab == 4 && page == 0) {
+        val logoH = if (tab == 3) maxOf(s, textH) + 2 * pad + 10 * u else 0f
+        if (tab == 3 && page == 0) {
             val card = RectF(area.left, top, area.right, top + logoH - 10 * u)
             k.card(c, card)
             k.logo(c, card.left + pad, card.centerY() - s / 2, s)
@@ -184,8 +206,10 @@ class SettingsActivity : TabActivity() {
             for (l in intro) { k.text(c, l, tx, ty, k.small); ty += k.lineH(k.small) }
             top += logoH
         }
-        val rowH = 84 * u
         val gap = 10 * u
+        // 6.1.1: rows close up a little (to 72) rather than leave one row alone on a second page.
+        val fitH = (area.bottom - area.top - logoH + gap) / rows.size.coerceAtLeast(1) - gap
+        val rowH = if (fitH < 84 * u && fitH >= 72 * u) fitH else 84 * u
         val perFirst = ((area.bottom - area.top - logoH + gap) / (rowH + gap)).toInt().coerceAtLeast(1)
         val perRest = ((area.bottom - area.top + gap) / (rowH + gap)).toInt().coerceAtLeast(1)
         val from = if (page == 0) 0 else perFirst + (page - 1) * perRest
@@ -195,8 +219,9 @@ class SettingsActivity : TabActivity() {
             k.card(c, r)
             val pad = 20 * u
             val tw = r.width() - 2 * pad - if (row.action != null) 30 * u else 0f
-            k.text(c, k.fit(row.title, tw, k.ui10Bold), r.left + pad, r.top + 14 * u, k.ui10Bold)
-            val vy = r.top + 18 * u + k.lineH(k.ui10Bold)
+            val ty = r.top + (rowH - 84 * u) / 2 + 14 * u
+            k.text(c, k.fit(row.title, tw, k.ui10Bold), r.left + pad, ty, k.ui10Bold)
+            val vy = ty + 4 * u + k.lineH(k.ui10Bold)
             k.line(c, row.value, r.left + pad, vy, tw, k.small)
             if (row.action != null) {
                 k.right(c, "›", r.right - pad, r.centerY() - k.lineH(k.big) / 2, k.big)
@@ -289,37 +314,6 @@ class SettingsActivity : TabActivity() {
     }
 
     private fun showRules() = startActivity(android.content.Intent(this, LuatActivity::class.java))
-
-    private fun pickBirthday() {
-        val a = this
-        val day = NumberPicker(a).apply { minValue = 1; maxValue = 31; value = Store.birthDay.coerceIn(1, 31) }
-        val month = NumberPicker(a).apply { minValue = 1; maxValue = 12; value = Store.birthMonth.coerceIn(1, 12) }
-        val row = LinearLayout(a).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-            addView(Widgets.text(a, "Ngày", 15f))
-            addView(day)
-            addView(Widgets.text(a, "  Tháng", 15f))
-            addView(month)
-        }
-        AlertDialog.Builder(a)
-            .setTitle("Ngày sinh nhật")
-            .setView(row)
-            .setPositiveButton("Lưu") { _, _ ->
-                Store.birthDay = day.value
-                Store.birthMonth = month.value
-                Store.touch()
-                refresh()
-            }
-            .setNeutralButton("Bỏ") { _, _ ->
-                Store.birthDay = 0
-                Store.birthMonth = 0
-                Store.touch()
-                refresh()
-            }
-            .setNegativeButton("Thôi", null)
-            .show()
-    }
 
     /** Tùy Duyên and Chân Tu: the choice is asked twice for Chân Tu. */
     private fun modeDialog() {

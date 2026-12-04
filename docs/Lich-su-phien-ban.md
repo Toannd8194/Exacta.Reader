@@ -2,6 +2,22 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 6.1 · Song Thư Hợp Bích
+
+*Hai gác sách một tâm: đọc trên X4 Classic (Exacta.OS) cũng được tính tu vi ở đây, bằng mã gõ tay, không cần mạng
+hay cáp. Đặc tả chung: [`docs/Ma-dong-bo.md`](docs/Ma-dong-bo.md).*
+
+- **Mã ngày, mã tuần**: mỗi ngày có đọc, X4C sinh một mã ngày (Tu vi › Đồng bộ); ngày không đọc thì không có mã.
+  Sang 0h thứ Hai, X4C gộp tuần qua thành một mã tuần và xóa mọi mã ngày; giữ tối đa ba mã tuần, quá ba tuần là mất.
+- **Nhập mã**: Cài đặt › Thông tin › Đồng bộ X4C › Nhập mã. App cộng phút, chữ, tu vi, giờ đọc, lần đọc dài và
+  tiến độ sách (khớp theo tên sách). Mã ngày chỉ nhận trong tuần này, mã tuần chỉ nhận ba tuần gần nhất.
+- **Không cộng hai lần**: sổ ghi theo từng máy và từng ngày, chỉ cộng phần vượt quá số đã nhận. Nhập sáu mã ngày rồi
+  thêm mã tuần, hay nhập một mã hai lần, đều không thêm gì. Mã có dấu kiểm 20 bit: gõ sai một ký tự là bị từ chối.
+- **Ấn tín**: thẻ Ấn tín hiện mã 21 ký tự (cảnh giới, tu vi, giới, Hỗn Độn, đạo hiệu, tông môn, chuỗi ngày) để gõ
+  vào X4C; X4C hiện đúng cảnh giới và danh hiệu của đạo hữu.
+- Mở sách đã có tiến độ mà chưa có vị trí (từ mã X4C) thì mở đúng chỗ theo phần trăm.
+- versionCode 1001.
+
 ## Bản 6.0 · Phản Phác Quy Chân
 
 *Đời thứ sáu. Từ đây gác sách thôi lớn thêm hệ thống mới: mọi thay đổi chỉ để người đọc quên chiếc máy, quên cả việc

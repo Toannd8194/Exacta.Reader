@@ -155,6 +155,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Đời thứ sáu: thôi dựng thêm, chỉ để người đọc quên chiếc máy. Đóng sách thì một bảng tóm tắt buổi đọc: số phút, số chữ, tu vi thêm và kỳ ngộ gặp trong buổi. Đang đọc, kỳ ngộ chỉ là một dòng ở chân trang; còn 5 phút là đủ mục tiêu ngày thì chân trang nhắc khẽ."),
             Era("6.1", "Song Thư Hợp Bích",
                 "Hai gác sách một tâm. Đọc trên X4 Classic, mỗi ngày có một mã; sang thứ Hai, các mã ngày gộp thành mã tuần, giữ ba tuần. Gõ mã vào đây thì phút, chữ và tu vi được cộng, mỗi ngày chỉ một lần dù nhập bao nhiêu mã. Ngược lại, ấn tín của gác sách đưa cảnh giới và đạo hiệu sang X4C."),
+            Era("6.1.1", "Các Đắc Kỳ Sở",
+                "Mỗi thứ về đúng chỗ. Cài đặt còn bốn thẻ, mỗi thẻ một trang; e-ink thành thẻ con của Giao diện, font chữ thành thẻ con của Thư viện; Đồng bộ X4C đứng đầu Thông tin; sinh thần về Tu vi, cạnh cảnh giới."),
         )
     }
 }

@@ -85,6 +85,14 @@ class TuViActivity : TabActivity() {
         val nextR = RectF(a.left, y - 6 * u, a.right, y + sl + 6 * u)
         k.centered(c, next, a.left, a.width(), y, k.smallBold)
         if (Store.realmCap < 9) hits.add(nextR) { selectTab(2) }
+        y += sl + 10 * u
+
+        // 6.1.1: the birthday, set here (it was in Cài đặt).
+        val birth = if (Store.birthDay > 0) "Sinh thần ${Store.birthDay}/${Store.birthMonth} · chạm để đổi"
+            else "Chưa đặt sinh thần · chạm để đặt (đạo hiệu Sinh Thần Đọc Sách)"
+        val bR = RectF(a.left, y - 6 * u, a.right, y + sl + 6 * u)
+        k.centered(c, k.fit(birth, a.width(), small), a.left, a.width(), y, small)
+        hits.add(bR) { pickBirthday() }
         y += sl + 14 * u
 
         // 2.1: the công pháp running and the linh căn, a tap from here.
@@ -123,6 +131,38 @@ class TuViActivity : TabActivity() {
             y += rowH
         }
         return 1
+    }
+
+    /** 6.1.1: the birthday, for the đạo hiệu Sinh Thần Đọc Sách (moved here from Cài đặt). */
+    private fun pickBirthday() {
+        val a = this
+        val day = android.widget.NumberPicker(a).apply { minValue = 1; maxValue = 31; value = Store.birthDay.coerceIn(1, 31) }
+        val month = android.widget.NumberPicker(a).apply { minValue = 1; maxValue = 12; value = Store.birthMonth.coerceIn(1, 12) }
+        val row = android.widget.LinearLayout(a).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER
+            addView(Widgets.text(a, "Ngày", 15f))
+            addView(day)
+            addView(Widgets.text(a, "  Tháng", 15f))
+            addView(month)
+        }
+        androidx.appcompat.app.AlertDialog.Builder(a)
+            .setTitle("Ngày sinh nhật")
+            .setView(row)
+            .setPositiveButton("Lưu") { _, _ ->
+                Store.birthDay = day.value
+                Store.birthMonth = month.value
+                Store.touch()
+                refresh()
+            }
+            .setNeutralButton("Bỏ") { _, _ ->
+                Store.birthDay = 0
+                Store.birthMonth = 0
+                Store.touch()
+                refresh()
+            }
+            .setNegativeButton("Thôi", null)
+            .show()
     }
 
     // --- Thân: the five measures and what weighs on them -------------------------------------------

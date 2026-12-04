@@ -28,21 +28,17 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 6.1 · Song Thư Hợp Bích
+## Bản hiện tại · 6.1.1 · Các Đắc Kỳ Sở
 
-*Hai gác sách một tâm: đọc trên X4 Classic (Exacta.OS) cũng được tính tu vi ở đây, bằng mã gõ tay, không cần mạng
-hay cáp. Đặc tả chung: [`docs/Ma-dong-bo.md`](docs/Ma-dong-bo.md).*
+*Mỗi cài đặt về đúng chỗ của nó.*
 
-- **Mã ngày, mã tuần**: mỗi ngày có đọc, X4C sinh một mã ngày (Tu vi › Đồng bộ); ngày không đọc thì không có mã.
-  Sang 0h thứ Hai, X4C gộp tuần qua thành một mã tuần và xóa mọi mã ngày; giữ tối đa ba mã tuần, quá ba tuần là mất.
-- **Nhập mã**: Cài đặt › Thông tin › Đồng bộ X4C › Nhập mã. App cộng phút, chữ, tu vi, giờ đọc, lần đọc dài và
-  tiến độ sách (khớp theo tên sách). Mã ngày chỉ nhận trong tuần này, mã tuần chỉ nhận ba tuần gần nhất.
-- **Không cộng hai lần**: sổ ghi theo từng máy và từng ngày, chỉ cộng phần vượt quá số đã nhận. Nhập sáu mã ngày rồi
-  thêm mã tuần, hay nhập một mã hai lần, đều không thêm gì. Mã có dấu kiểm 20 bit: gõ sai một ký tự là bị từ chối.
-- **Ấn tín**: thẻ Ấn tín hiện mã 21 ký tự (cảnh giới, tu vi, giới, Hỗn Độn, đạo hiệu, tông môn, chuỗi ngày) để gõ
-  vào X4C; X4C hiện đúng cảnh giới và danh hiệu của đạo hữu.
-- Mở sách đã có tiến độ mà chưa có vị trí (từ mã X4C) thì mở đúng chỗ theo phần trăm.
-- versionCode 1001.
+- **Cài đặt còn bốn thẻ, mỗi thẻ đúng một trang**: Giao diện, Tu tiên, Thư viện, Thông tin.
+- **Giao diện có hai thẻ con**: Màn hình (kiểu Home, cỡ chữ giao diện, thanh trên, câu nói, đồng hồ) và E-ink (khử
+  răng cưa, làm tươi mực, dò màn).
+- **Thư viện có hai thẻ con**: Sách (quét thẻ nhớ, xếp, bìa, đếm chữ) và Font chữ (thêm font, thư mục font, font đã có).
+- **Đồng bộ X4C** đứng đầu thẻ Thông tin, ngay dưới thẻ giới thiệu.
+- **Sinh thần** chuyển sang Tu vi › Cảnh giới (dòng nhỏ dưới thanh cảnh giới, chạm để đặt); bỏ khỏi Cài đặt.
+- versionCode 1002.
 
 ## Các phiên bản
 
@@ -110,6 +106,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.2.8 | Tịnh Song Tri Thời | Giờ canh kèm 24h, còn lại theo giờ phút; popup khung dày không nháy; Cài đặt có thẻ E-ink, thêm font; trang tính tới 1.200 chữ |
 | 6.0 | Phản Phác Quy Chân | Tóm tắt buổi đọc khi đóng sách; kỳ ngộ gom vào đó; nhắc còn 5 phút đủ mục tiêu ngày |
 | 6.1 | Song Thư Hợp Bích | Đồng bộ tay với X4C: mã ngày, mã tuần, ấn tín; mỗi ngày chỉ cộng một lần |
+| 6.1.1 | Các Đắc Kỳ Sở | Cài đặt bốn thẻ một trang (E-ink thành thẻ con của Giao diện), Thư viện tách thẻ Font chữ, Đồng bộ X4C lên đầu Thông tin, sinh thần sang Tu vi |
 
 ## Build (Windows, dòng lệnh)
 
