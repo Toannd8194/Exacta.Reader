@@ -1,0 +1,57 @@
+## Hồi một · Ngọn đèn trên Xteink
+
+Thuở ban đầu chưa có gác sách nào, chỉ có một chiếc máy đọc nhỏ tên Xteink X4 và một người muốn ngày nào cũng đọc. Người ấy tách bộ firmware mã nguồn mở CrossPoint 2.0.0, gọt bớt những gì rườm rà, đặt tên mới là Exacta.OS: menu gọn, mở sách nhanh, chữ rõ trên nền giấy điện tử. Đó là buổi khởi nguyên. Máy chỉ biết đọc, chưa biết chơi, và người ấy cũng chưa nghĩ tới chuyện chơi.
+
+Rồi một đêm, gấp sách lại, người ấy tự hỏi: nếu mỗi trang sách là một hạt cơm thì sao? Thế là có linh thú. Mỗi trang đọc xong, linh thú được ăn một miếng, lớn thêm một chút. Bỏ sách mấy ngày, linh thú gầy đi. Trò chơi nhỏ ấy là hạt mầm đầu tiên của mọi thứ về sau.
+
+## Hồi hai · Từ linh thú tới tiên lộ
+
+Linh thú chưa đủ để giữ người ta ngồi xuống mỗi tối. Ở bản Beta 9, linh thú hóa thành con đường tu tiên: chữ đọc quy ra cảnh giới, có linh thạch, kỳ ngộ, bế quan, thiên phú và những món trang trí nhỏ. Người đọc bắt đầu nói với nhau bằng giọng người tu: hôm nay được bao nhiêu tu vi, còn bao xa tới Trúc Cơ.
+
+Beta 11 dựng thêm thiên kiếp chặn cửa đại cảnh giới, bí cảnh mở mỗi tuần, tầng công pháp gắn với từng cuốn sách, và phép hợp luyện pháp bảo. Tới đời Omega, chín bộ pháp bảo, ba mươi sáu đạo hiệu, Kinh Các, Niên kỷ, phong ấn trên màn hình ngủ đều đã có, kèm một cuốn sổ tay in ra giấy. Bản cuối cùng cho chọn kiểu Home và ghi ngày âm lịch trên dòng trạng thái.
+
+Chiếc X4 đã chật. Bộ nhớ ít, màn hình nhỏ, mỗi tính năng mới phải đổi bằng một tính năng cũ. Con đường cần một thân xác mới.
+
+## Hồi ba · Chuyển thế sang Android
+
+Thân xác mới là chiếc iReader Neo 3: màn e-ink sáu inch, ba trăm điểm ảnh mỗi inch, chạy Android nhưng không cho cắm dây gỡ lỗi. Mọi lỗi phải đoán qua một tệp nhật ký chép ra bộ nhớ máy. Người ấy dựng bản 0.1 Nhất Quyển Sơ Khai bằng Kotlin và Readium, ký APK để cài thẳng vào máy, không cần máy tính bên cạnh. Bản 0.2 Chuyển Thế Trùng Sinh đem cả trò tu tiên sang: Home như ngày trước, Thư viện quét thẻ nhớ, tu vi theo chữ đọc, lò luyện pháp bảo.
+
+Những bản sau là những ngày sửa móng nhà. Sách mở không còn văng app. Giao diện đo theo mật độ thật của màn hình, không theo con số máy tự khai. Mọi màn chia tab và trang, bỏ hẳn cuộn, vì trên e-ink mỗi lần cuộn để lại một lớp bóng mờ. Cài đặt đọc dời vào trong sách; chương sách nhận CSS thật nên giãn dòng, lề, giãn đoạn đều chạy; chữ được đếm trung thực theo từng trang lật, không đếm khống.
+
+Lò có sáu ô, một cuốn sách luyện ba chặng. Bảy mươi hai pháp bảo vẽ pixel chia mười tám bộ. Đan dược và phù chú giữ chuỗi ngày đọc, Phường thị bán khoáng thạch, bế quan cho lò cháy nhanh hơn. Tới bản 1.0 Vạn Pháp Quy Nhất, gác sách có bản chính thức đầu tiên, và cuốn Biên niên này bắt đầu được ghi.
+
+## Hồi bốn · Đường tu dài ra
+
+Thế hệ thứ hai làm con đường sâu hơn là rộng hơn. Người tu có năm thước đo và tâm ma; mỗi cảnh giới bốn tiểu cảnh, tới đỉnh thì gặp bình cảnh; đột phá phải tự bấm, tỉ lệ hiện rõ từng phần. Linh căn thức tỉnh theo giờ hay đọc, công pháp chín tầng mở bằng ngộ tính, tâm pháp vận chuyển theo lối đọc riêng.
+
+Động phủ có linh mạch. Dược viên trồng linh thảo theo ngày đọc, đan phòng lấy một buổi đọc liền làm hỏa hầu. Năm tông môn mở cửa, có nhiệm vụ, đối thủ và đại bỉ; bí cảnh thành bản đồ biến cố. Phi Thăng thành cảnh giới thật, sáu giới hiện ra, năm tiên lộ để chọn. Rồi Linh giới, Độ Kiếp chín tầng, thọ nguyên, và chế độ Chân Tu cho ai muốn đọc như sống thật, cạn thọ nguyên là tọa hóa.
+
+Phần một khép lại ở Lục Giới Môn. Người tu mang theo bản mệnh, công pháp, linh căn, kiếp ấn mà bước qua; chữ đọc sau cửa được ghi lại ở tiền đình, chờ phần hai.
+
+## Hồi năm · Cửu Tiêu và những cõi khác
+
+Bản 3.0 mở phần hai: Cửu Tiêu Vân Khuyết với chín bậc tiên vị, thiên quy mỗi tuần, tiên chức, Tiên phủ ba gian. Ba mươi sáu tông môn mở dần theo cảnh giới; bảy mươi hai công pháp trong mười hai mạch; mười tám tâm pháp bốn phái; ba mươi sáu thuật pháp tự ra tay khi có biến. Tàng Kinh chín tầng lầu bắt người đọc đủ chữ mới học được một ngọc giản.
+
+Rồi những cõi khác lần lượt mở cửa. Huyết Nguyệt Trầm Uyên dành cho kẻ đọc đêm, nơi ma khí sinh ra từ trang sách lúc khuya và tâm ma. Bát Nhã Liên Đài lấy công đức thay tu vi, xá lợi giữ chuỗi ngày, độ hóa những cuốn sách bỏ dở. Hồng Hoang, Vong Xuyên, Thư Hải mỗi cõi một thước đo riêng: khí huyết, hồn lực, văn khí. Các cõi rốt cuộc quy về một mối, gọi là Quy Nhất.
+
+Cũng trong những năm ấy, câu chữ trong app được viết lại theo giọng cổ phong, để gác sách nói một giọng thống nhất từ màn đầu tới màn cuối.
+
+## Hồi sáu · Gác sách có tên
+
+Thế hệ thứ tư quay về chăm chút những gì đã có. Pháp bảo luyện qua sáu giai đoạn, từ phôi liệu tới thành hình. Mọi icon vẽ lại thành pixel đen trắng. Lò không còn kẹt; kiếp phá lô hỏng chỉ phải độ lại kiếp. Đánh dấu trang bằng một ấn ở góc phải.
+
+Ở bản 4.4, ứng dụng đổi tên thành Tiên Thư Các và nhận logo gác sách ba tầng trên mây dưới trăng; icon là cuốn sách mang ấn Tiên Nhân trong sương mù. Từ đó, người đọc không còn mở một trò chơi có kèm sách, mà bước vào một gác sách có kèm con đường tu.
+
+Bản 4.5 thử một điều táo bạo: hai mươi bốn nhân vật, bảy mươi hai linh thú chia sáu phẩm, và chế độ Tĩnh tâm để khi đọc không hiện gì của trò tu tiên. Linh thú lui đi, nhường chỗ cho bốn hiệp khách võ hiệp, rồi những bức chân dung nửa người. Nhưng hình tướng không hợp với gác sách. Người ấy bỏ hẳn, giữ lại điều cốt lõi: chữ đọc là đường tu, không cần ai đứng thay mình trên màn hình. Tĩnh tâm thì ở lại.
+
+## Hồi bảy · Hỗn Độn khai thiên
+
+Bản 5.0 viết chương cuối của con đường. Sau Quy Nhất, cửa Hỗn Độn mở: chín trọng từ Hồng Mông tới Vô Cực. Mỗi trọng cần đủ chữ đọc và một lần chứng đạo, gọi về một lối đọc đã gặp trên đường tu: bảy ngày đầu cầm sách, những buổi ngồi lâu một mạch, đọc nhiều nhà, đọc lại điều đã quên, đêm khuya trăng đỏ, rồi tháng tròn ngày nào cũng đủ. Không hạn ngày, chậm không mất gì.
+
+Phá đủ chín trọng thì Khai Thiên. Người tu đặt tên cho thế giới của riêng mình, và thế giới ấy lớn lên theo từng chữ đọc: mỗi năm mươi vạn chữ là một kỷ nguyên, kỷ nguyên nối kỷ nguyên, không bao giờ hết.
+
+## Hồi tám · Huyền Mặc Thanh Văn
+
+Đi tới tận cùng, người ấy quay về với điều giản dị nhất: trang sách. Bản 5.1 đánh số lại các phiên bản cho đúng thứ bậc, không còn đoạn nhảy cóc. Mực được đẩy tới độ đen sâu nhất để chữ đậm và sắc trên e-ink. Lật trang bằng tay vuốt hay chạm đều nhảy trang ngay, không còn hiệu ứng trượt để lại bóng mờ. Icon trong menu đọc sách thành nét đơn, popup chữ to và đậm hơn, Luật tu tiên lật từng trang. Còn Biên niên thì được chép lại thành câu chuyện này, đọc từng trang như mọi cuốn sách trong gác.
+
+Con đường tu đã tới tận cùng, nhưng gác sách vẫn mở. Chừng nào còn người cầm sách lên, Tiên Thư Các còn thêm trang mới.

@@ -145,7 +145,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             val slot = RectF(m + i * sw, tabTop, m + (i + 1) * sw, tabTop + tabH)
             val icon = 34 * u
             if (i == tab) c.drawRoundRect(k.inset(slot, 8 * u), 14 * u, 14 * u, k.stroke(2.2f))
-            k.icon(c, name, slot.centerX() - icon / 2, slot.centerY() - icon / 2, icon)
+            k.lineIcon(c, name, slot.centerX() - icon / 2, slot.centerY() - icon / 2, icon)
             if (i == 4) {
                 hits.add(slot) { host.go("home") }
                 continue
@@ -353,7 +353,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             val icon = 28 * u
             val total = icon + 4 * u + k.lineH(k.smallBold)
             val iy = r.top + (ah - total) / 2
-            k.icon(c, a.first, r.centerX() - icon / 2, iy, icon)
+            k.lineIcon(c, a.first, r.centerX() - icon / 2, iy, icon)
             k.centered(c, a.second, r.left, r.width(), iy + icon + 4 * u, k.smallBold)
             hits.add(r) { a.third() }
         }

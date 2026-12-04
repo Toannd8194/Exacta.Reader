@@ -73,6 +73,12 @@ class SettingsActivity : TabActivity() {
                         recreate()
                     }
                 },
+                Row("Độ đen", Ink.DEPTH_NAMES[Store.inkLevel.coerceIn(0, 3)] + " · kéo nét xám về đen cho chữ đậm, sắc trên e-ink") {
+                    choose("Độ đen", Ink.DEPTH_NAMES, Store.inkLevel) {
+                        Store.inkLevel = it
+                        Ink.applyDepth(window)
+                    }
+                },
                 Row("Câu nói trên Home", onOff(Store.showProverb) + " · một câu tục ngữ đổi mỗi lần về Home") {
                     Store.showProverb = !Store.showProverb
                     Store.touch()
@@ -123,38 +129,30 @@ class SettingsActivity : TabActivity() {
                 }
             },
         )
-        else -> {
-            val list = mutableListOf(
+        else -> listOf(
                 Row("Tiên Thư Các ${BuildConfigInfo.VERSION} · ${BienNienActivity.CURRENT}", "Gác sách của người tu tiên · máy đọc e-ink Android", null),
                 Row("Biên niên phát triển", "Từ Exacta.OS trên Xteink X4 · ${BienNienActivity.COUNT} thế hệ, nay là ${BienNienActivity.CURRENT}") { startActivity(android.content.Intent(this, BienNienActivity::class.java)) },
                 Row("Sao lưu dữ liệu", "Chép tiến độ, tu vi, pháp bảo, đạo hiệu vào ExactaReader/backup") { backup() },
                 Row("Khôi phục từ bản sao lưu", "Thay toàn bộ dữ liệu bằng một bản sao lưu") { restore() },
-                Row("Nhật ký lỗi", "ExactaReader/exacta-log.txt trên bộ nhớ máy", null),
-            )
-            val crash = File(filesDir, ExactaApp.LAST_CRASH)
-            if (crash.exists()) {
-                val lines = crash.readLines()
-                val cause = lines.drop(1).firstOrNull { it.isNotBlank() } ?: ""
-                list.add(Row("Lỗi gần nhất · ${lines.firstOrNull() ?: ""}", "$cause · chạm để xóa") { crash.delete() })
-            }
-            list
-        }
+        )
     }
 
     override fun content(c: Canvas, k: Ink, area: RectF, tab: Int, page: Int, hits: Hits): Int {
         val u = k.u
         val rows = rows(tab)
         var top = area.top
+        // The logo and a few words on the house head the about tab (5.1).
+        val intro = if (tab == 3) k.wrap(INTRO, area.width(), k.small, 9) else emptyList()
+        val logoH = if (tab == 3) 96 * u + 14 * u + intro.size * k.lineH(k.small) + 20 * u else 0f
         if (tab == 3 && page == 0) {
-            // The logo heads the about tab.
             val s = 96 * u
             k.logo(c, area.centerX() - s / 2, top, s)
-            top += s + 20 * u
+            var ty = top + s + 14 * u
+            for (l in intro) { k.centered(c, l, area.left, area.width(), ty, k.small); ty += k.lineH(k.small) }
+            top += logoH
         }
         val rowH = 84 * u
         val gap = 10 * u
-        // The logo takes room on the first page of Thông tin only: later pages hold more rows.
-        val logoH = if (tab == 3) 96 * u + 20 * u else 0f
         val perFirst = ((area.bottom - area.top - logoH + gap) / (rowH + gap)).toInt().coerceAtLeast(1)
         val perRest = ((area.bottom - area.top + gap) / (rowH + gap)).toInt().coerceAtLeast(1)
         val from = if (page == 0) 0 else perFirst + (page - 1) * perRest
@@ -180,6 +178,12 @@ class SettingsActivity : TabActivity() {
     }
 
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
+
+    companion object {
+        const val INTRO = "Tiên Thư Các là gác sách dành cho người đọc trên máy e-ink. Mỗi trang sách đọc xong hóa thành linh khí: " +
+            "chữ tích thành tu vi, ngày đọc đều đặn thành đạo tâm, buổi đọc dài thành cơ duyên. Từ Luyện Khí lên Hỗn Độn, " +
+            "mọi cảnh giới đều do chính việc đọc mở ra. Sách vẫn là chủ, trò tu tiên chỉ là người bạn đồng hành."
+    }
 
     private fun rescan() {
         lifecycleScope.launch {
@@ -223,25 +227,7 @@ class SettingsActivity : TabActivity() {
         }
     }
 
-    private fun showRules() {
-        AlertDialog.Builder(this)
-            .setTitle("Luật tu tiên")
-            .setMessage(
-                "• Cảnh giới: chữ đọc tuần tự (lật trang) quy ra tu vi. Mỗi cảnh giới có sơ kỳ, trung kỳ, hậu kỳ, đại viên mãn (tầng chỉ là vạch trên thanh tiến độ); từ Trúc Cơ vào trung kỳ, hậu kỳ, đại viên mãn cần căn cơ 30, 45, 60, từ Kim Đan còn phải phá tiểu cảnh. Tới đỉnh là bình cảnh: chữ đọc dồn thành áp chế.\n\n" +
-                    "• Đột phá: tự bấm ở Tu vi › Đột phá, tỉ lệ hiện từng phần. Cửa ải Nhân giới đòi căn cơ, ngưng đan, lôi kiếp kèm tâm ma kiếp, ngộ đạo; từ Kim Đan đòi công pháp đủ phẩm. Hỏng thì bị thương, không rớt cảnh giới.\n\n" +
-                    "• Năm thước đo (Tu vi › Thân): linh lực, căn cơ, tâm cảnh, thần thức, thể phách; tâm ma tăng khi đứt chuỗi, nhảy chương, thất bại.\n\n" +
-                    "• Linh căn (Công pháp): thức tỉnh ở Luyện Khí trung kỳ theo giờ hay đọc. Công pháp chín tầng luyện bằng chữ, tầng 4, 7, 9 mở bằng ngộ tính (từ tầng sách, sách đọc trọn). Tâm pháp (18 bộ, bốn phái) vận chuyển mỗi buổi đọc 30 phút, đúng lối của bộ thì tính hai, qua năm cảnh; thuật pháp tự ra tay khi có biến cố.\n\n" +
-                    "• Bí cảnh tuần: 5 ngày đọc từ 30 phút trong tuần được khoáng thạch Huyền phẩm trở lên.\n\n" +
-                    "• Lò luyện 6 ô: khoáng thạch cháy bằng chữ đọc; một cuốn sách luyện tối đa 3 chặng; Thiên phẩm trở lên phải qua kiếp phá lô.\n\n" +
-                    "• Pháp bảo: 72 loại, 18 bộ bốn món, đủ bộ có hiệu quả mãi mãi. Hợp luyện: 3 món dư cùng phẩm thành 1 khoáng thạch phẩm trên.\n\n" +
-                    "• Kỳ ngộ: 36 loại, gặp ở những lúc riêng (mốc chữ ngẫu nhiên 10 – 50 vạn, buổi đọc liền dài, giờ Tý, giờ Mão, ngày rằm, lễ Tết, đọc xong sách, chuỗi ngày, đột phá); thưởng từ thường tới tuyệt thế. Xem Niên kỷ › Kỳ ngộ.\n\n" +
-                    "• Linh thạch: mỗi vạn từ +5, thưởng bế quan, bí cảnh, vượt kiếp; tiêu ở Phường thị. Bế quan 30–120 phút: lò ×1,5, kỳ ngộ ×2.\n\n" +
-                    "• Đạo hiệu: 72 đạo hiệu theo thói quen đọc, chọn một để mang.\n\n" +
-                    "• Niên kỷ: tổng kết mỗi năm âm lịch, mở vào dịp Tết."
-            )
-            .setPositiveButton("Đóng", null)
-            .show()
-    }
+    private fun showRules() = startActivity(android.content.Intent(this, LuatActivity::class.java))
 
     private fun pickBirthday() {
         val a = this

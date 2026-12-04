@@ -3,7 +3,7 @@ package com.exacta.reader.data
 import org.json.JSONObject
 
 /**
- * 9.0 Hỗn Độn Khai Thiên, part three and the end of the road. After Quy Nhất the door of Hỗn Độn opens:
+ * 5.0 Hỗn Độn Khai Thiên, part three and the end of the road. After Quy Nhất the door of Hỗn Độn opens:
  * nine trọng, each a stretch of reading (counted from the day of Quy Nhất) and a proof (chứng đạo) in one
  * way of reading met along the whole road, from the first days of Luyện Khí to the long sittings of the
  * tiên giới. The proof counts from the day the trọng before was broken. All nine broken, the cultivator

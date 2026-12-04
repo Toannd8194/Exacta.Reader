@@ -1,75 +1,18 @@
 package com.exacta.reader
 
-import android.graphics.Canvas
-import android.graphics.RectF
-import com.exacta.reader.ui.Hits
-import com.exacta.reader.ui.Ink
-import com.exacta.reader.ui.TabActivity
+import com.exacta.reader.ui.PagedTextActivity
 
 /**
- * Biên niên: how the app came to be. Tab one is its former life, Exacta.OS on the Xteink X4; tab two
- * the generations of Tiên Thư Các (Vạn Quyển Tiên Đồ until 4.4), each with a name of its own, from Nhất Quyển Sơ Khai to Vạn Pháp Quy Nhất.
+ * Biên niên: how the app came to be, told as one story (5.1) in pages turned like a book: from Exacta.OS on the
+ * Xteink X4 to the generations of Tiên Thư Các. The story is assets/text/bien-nien.txt; the list of eras
+ * below names the versions (Settings shows the newest).
  */
-class BienNienActivity : TabActivity() {
+class BienNienActivity : PagedTextActivity() {
     private class Era(val name: String, val title: String, val text: String)
 
     override fun title() = "Biên Niên"
     override fun right() = "Bản ${BuildConfigInfo.VERSION}"
-    override fun tabs() = listOf("Tiền kiếp · Exacta.OS", "Thế hệ · Tiên Đồ")
-
-    override fun content(c: Canvas, k: Ink, area: RectF, tab: Int, page: Int, hits: Hits): Int {
-        val u = k.u
-        val small = k.small
-        val sl = k.lineH(small)
-        val head = k.ui10Bold
-        val list = if (tab == 0) PAST else GENERATIONS
-        var top = area.top
-        if (page == 0) {
-            val intro = if (tab == 0) "Trước khi có app, trò tu tiên sống trong Exacta.OS: firmware nhẹ cho máy Xteink X4 Classic, tách từ CrossPoint 2.0.0, tự viết và tự nạp vào máy."
-                else "Chuyển kiếp sang Android cho iReader Neo 3. Mỗi thế hệ một danh hiệu riêng, từ bản dựng thử tới bản chính thức và những lần tu bổ sau đó."
-            for (l in k.wrap(intro, area.width(), small, 3)) {
-                k.text(c, l, area.left, top, small)
-                top += sl
-            }
-            top += 14 * u
-        }
-        val lines = 3
-        val pad = 14 * u
-        val cardH = 2 * pad + k.lineH(head) + 4 * u + lines * sl
-        val gap = 10 * u
-        // Page 0 holds fewer cards (the introduction); later pages hold the full count.
-        val perFirst = ((area.bottom - top + gap) / (cardH + gap)).toInt().coerceAtLeast(1)
-        val per = ((area.height() + gap) / (cardH + gap)).toInt().coerceAtLeast(1)
-        val from = if (page == 0) 0 else perFirst + (page - 1) * per
-        val count = if (page == 0) perFirst else per
-        var y = top
-        for ((j, e) in list.drop(from).take(count).withIndex()) {
-            val i = from + j
-            val r = RectF(area.left, y, area.right, y + cardH)
-            val now = tab == 1 && i == list.lastIndex
-            k.card(c, r, selected = now)
-            val ic = 56 * u
-            if (now) k.logo(c, r.left + pad, r.top + (cardH - ic) / 2, ic)
-            else if (tab == 1) {
-                // The version number in a seal.
-                val box = RectF(r.left + pad, r.centerY() - ic / 2, r.left + pad + ic, r.centerY() + ic / 2)
-                k.card(c, box)
-                k.centered(c, e.name, box.left + 2 * u, box.width() - 4 * u, box.centerY() - k.lineH(k.ui10Bold) / 2, k.ui10Bold)
-            } else k.diamond(c, r.left + pad + ic / 2, r.centerY(), 12 * u)
-            val tx = r.left + 2 * pad + ic
-            val tw = r.right - pad - tx
-            val heading = if (tab == 1) e.title else "${e.name} · ${e.title}"
-            k.text(c, k.fit(heading, tw, head), tx, r.top + pad, head)
-            var ty = r.top + pad + k.lineH(head) + 4 * u
-            for (l in k.wrap(e.text, tw, small, lines)) {
-                k.text(c, l, tx, ty, small)
-                ty += sl
-            }
-            y += cardH + gap
-        }
-        val rest = (list.size - perFirst).coerceAtLeast(0)
-        return 1 + (rest + per - 1) / per
-    }
+    override fun asset() = "text/bien-nien.txt"
 
     companion object {
         /** The newest generation's name, for Settings. */
@@ -176,14 +119,16 @@ class BienNienActivity : TabActivity() {
                 "Đổi tên thành Tiên Thư Các; logo pixel gác sách ba tầng trên mây dưới trăng; mười dấu cảnh giới là tranh của chính đạo hữu."),
             Era("4.4.1", "Tiên Thư Ấn Ký",
                 "Icon phần mềm là tranh của chính đạo hữu: cuốn sách pixel mang ấn Tiên Nhân trong sương mù."),
-            Era("8.8", "Vạn Cổ Thư Đăng",
+            Era("4.5", "Vạn Cổ Thư Đăng",
                 "Bản vĩnh cửu: 24 nhân vật và 72 linh thú chia sáu phẩm, khung theo phẩm; mọi hình vẽ lại một phong cách chibi pixel; gặp, thuần phục, nuôi linh thú bằng chữ đọc; chế độ Tĩnh tâm khi đọc."),
-            Era("8.8.1", "Hiệp Khách Hành",
+            Era("4.5.1", "Hiệp Khách Hành",
                 "Bỏ hẳn linh thú, trả lại pháp bảo, đan phù như trước; bốn hiệp khách võ hiệp pixel toàn thân, y phục năm bậc theo cảnh giới và hai mùa theo tiết khí, tay cầm đạo cụ của đạo lộ ba cấp."),
-            Era("8.8.2", "Hiệp Khách Hành · Họa lại",
+            Era("4.5.2", "Hiệp Khách Hành · Họa lại",
                 "Vẽ lại bốn hiệp khách thành chân dung nửa người, mặt nghiêng nhẹ, dáng thon, nét gấp đôi; kiếm, búa đeo sau lưng, vật pháp bay bên vai; ô hình trên Home gọn hơn."),
-            Era("9.0", "Hỗn Độn Khai Thiên",
+            Era("5.0", "Hỗn Độn Khai Thiên",
                 "Phần ba, tận cùng con đường: Hỗn Độn cửu trọng sau Quy Nhất, mỗi trọng một lần chứng đạo; Khai Thiên đặt tên thế giới, kỷ nguyên không hết. Bỏ hình tướng nhân vật."),
+            Era("5.1", "Huyền Mặc Thanh Văn",
+                "Đánh số lại phiên bản cho đúng thứ bậc; độ đen sâu nhất, chữ sắc hơn trên e-ink; lật trang không trượt; icon menu đọc nét đơn; popup chữ to; Biên niên thành truyện."),
         )
     }
 }

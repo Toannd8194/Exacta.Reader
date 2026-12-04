@@ -26,7 +26,7 @@ import kotlin.random.Random
  * Each giới writes its own part as [GioiRules]: Cửu Tiêu Vân Khuyết in 3.0 ([CuuTieu]), Huyết Nguyệt
  * Trầm Uyên in 3.5 ([HuyetNguyet]), Bát Nhã Liên Đài in 3.7 ([BatNha]), Hồng Hoang Cổ Địa ([HongHoang]), Vong
  * Xuyên Bỉ Ngạn ([VongXuyen]) and Thư Hải Vô Nhai ([ThuHai]) in 4.0, with [QuyNhat], the end of part two, and
- * (9.0) [HonDon], part three and the end of the road.
+ * (5.0) [HonDon], part three and the end of the road.
  */
 object TienLo {
     /** The giới whose part two is written. */

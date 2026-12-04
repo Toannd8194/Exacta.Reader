@@ -330,6 +330,46 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
     private var turns = 0
     private var pageTurn = false
 
+    // 5.1: a swipe jumps the page like a tap; Readium's pager never slides (the slide leaves ghosting on e-ink).
+    private var downX = 0f
+    private var downY = 0f
+    private var downAt = 0L
+    private var swipe = 0          // 0 watching, 1 taken over, -1 not ours (sheet open, long press)
+
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        val slop = 6 * resources.displayMetrics.density
+        when (ev.actionMasked) {
+            android.view.MotionEvent.ACTION_DOWN -> {
+                downX = ev.x; downY = ev.y; downAt = ev.eventTime
+                swipe = if (sheet.visibility == View.VISIBLE || navigator == null) -1 else 0
+            }
+            android.view.MotionEvent.ACTION_POINTER_DOWN -> if (swipe == 0) swipe = -1
+            android.view.MotionEvent.ACTION_MOVE -> if (swipe == 0) {
+                val dx = ev.x - downX
+                val dy = ev.y - downY
+                if (ev.eventTime - downAt > 450) swipe = -1  // a long press: text selection keeps its drag
+                else if (kotlin.math.abs(dx) > slop && kotlin.math.abs(dx) > kotlin.math.abs(dy)) {
+                    swipe = 1
+                    val cancel = android.view.MotionEvent.obtain(ev).apply { action = android.view.MotionEvent.ACTION_CANCEL }
+                    super.dispatchTouchEvent(cancel)
+                    cancel.recycle()
+                    return true
+                }
+            }
+        }
+        if (swipe != 1) return super.dispatchTouchEvent(ev)
+        if (ev.actionMasked == android.view.MotionEvent.ACTION_UP) {
+            swipe = 0
+            val dx = ev.x - downX
+            if (kotlin.math.abs(dx) > 40 * resources.displayMetrics.density) {
+                input()
+                // Swipe left: the next page (a finger pushes the page away).
+                turn(forward = dx < 0)
+            }
+        }
+        return true
+    }
+
     private fun turn(forward: Boolean) {
         val nav = navigator ?: return
         pageTurn = forward
@@ -679,6 +719,9 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         paragraphSpacing = Store.paraSpacing,
         wordSpacing = BookCss.strokeCarrier(),
         publisherStyles = false,
+        // 5.1: pure black ink (Readium's default is #121212) on pure white.
+        textColor = org.readium.r2.navigator.preferences.Color(Color.BLACK),
+        backgroundColor = org.readium.r2.navigator.preferences.Color(Color.WHITE),
         scroll = false,
     )
 

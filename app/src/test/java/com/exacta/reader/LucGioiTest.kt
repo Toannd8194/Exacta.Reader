@@ -34,7 +34,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.random.Random
 
-/** The rules of 4.0: Hồng Hoang Cổ Địa, Vong Xuyên Bỉ Ngạn, Thư Hải Vô Nhai, Quy Nhất; and of 9.0: Hỗn Độn. */
+/** The rules of 4.0: Hồng Hoang Cổ Địa, Vong Xuyên Bỉ Ngạn, Thư Hải Vô Nhai, Quy Nhất; and of 5.0: Hỗn Độn. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class LucGioiTest {
@@ -281,7 +281,7 @@ class LucGioiTest {
         assertTrue(QuyNhat.united())
     }
 
-    // --- Hỗn Độn (9.0) -------------------------------------------------------------------------------
+    // --- Hỗn Độn (5.0) -------------------------------------------------------------------------------
 
     private fun unite(ago: Long) {
         cross(0, ago = ago + 10)

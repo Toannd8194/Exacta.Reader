@@ -29,7 +29,9 @@ class Ink(private val context: Context, width: Int) {
     private val uiBold = ResourcesCompat.getFont(context, R.font.bitter_ui_bold) ?: Typeface.DEFAULT_BOLD
     private val title = ResourcesCompat.getFont(context, R.font.bitter_title) ?: Typeface.DEFAULT_BOLD
 
-    fun paint(size: Float, bold: Boolean = false, big: Boolean = false, color: Int = Color.BLACK) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    // 5.1: subpixel positions and full hinting keep the stems of the letters on whole pixels: crisper on e-ink.
+    fun paint(size: Float, bold: Boolean = false, big: Boolean = false, color: Int = Color.BLACK) = Paint(TEXT_FLAGS).apply {
+        hinting = Paint.HINTING_ON
         typeface = if (big) title else if (bold) uiBold else ui
         textSize = size * u
         this.color = color
@@ -332,7 +334,7 @@ class Ink(private val context: Context, width: Int) {
         val id = drawable(name)
         if (id == 0) return
         val bmp = bitmap(id)
-        // 8.8: pixel art grown larger keeps its square pixels; shrunk, it is smoothed.
+        // 4.5: pixel art grown larger keeps its square pixels; shrunk, it is smoothed.
         val base = if (size >= bmp.width * 0.98f) blocky else pixels
         val p = if (alpha >= 255) base else Paint(base).apply { this.alpha = alpha }
         c.drawBitmap(bmp, null, RectF(x, y, x + size, y + size), p)
@@ -469,6 +471,70 @@ class Ink(private val context: Context, width: Int) {
             }
         }
         c.drawBitmap(bitmap(id), null, RectF(x, y, x + size, y + size), p)
+    }
+
+    /**
+     * 5.1: the reader's menu draws plain line icons, not pixel art: solid black strokes, a size s square at x, y.
+     * Falls back to [icon] for a name it does not know.
+     */
+    fun lineIcon(c: Canvas, name: String, x: Float, y: Float, s: Float) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.BLACK; style = Paint.Style.STROKE; strokeWidth = s * 0.085f
+            strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
+        }
+        val f = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; style = Paint.Style.FILL }
+        fun X(v: Float) = x + v * s
+        fun Y(v: Float) = y + v * s
+        when (name) {
+            "toc" -> for (i in 0..2) {
+                val yy = Y(0.24f + i * 0.26f)
+                c.drawCircle(X(0.16f), yy, s * 0.06f, f)
+                c.drawLine(X(0.34f), yy, X(0.9f), yy, p)
+            }
+            "font" -> {
+                val t = Paint(TEXT_FLAGS).apply { typeface = uiBold; color = Color.BLACK; textSize = s * 0.78f; textAlign = Paint.Align.CENTER }
+                c.drawText("Aa", X(0.5f), Y(0.78f), t)
+            }
+            "page" -> {
+                c.drawRoundRect(RectF(X(0.2f), Y(0.08f), X(0.8f), Y(0.92f)), s * 0.06f, s * 0.06f, p)
+                for (i in 0..2) c.drawLine(X(0.34f), Y(0.32f + i * 0.18f), X(0.66f), Y(0.32f + i * 0.18f), p)
+            }
+            "more" -> for (i in 0..2) c.drawCircle(X(0.2f + i * 0.3f), Y(0.5f), s * 0.085f, f)
+            "home" -> {
+                val path = android.graphics.Path().apply {
+                    moveTo(X(0.1f), Y(0.5f)); lineTo(X(0.5f), Y(0.12f)); lineTo(X(0.9f), Y(0.5f))
+                    moveTo(X(0.22f), Y(0.4f)); lineTo(X(0.22f), Y(0.9f)); lineTo(X(0.78f), Y(0.9f)); lineTo(X(0.78f), Y(0.4f))
+                    moveTo(X(0.42f), Y(0.9f)); lineTo(X(0.42f), Y(0.64f)); lineTo(X(0.58f), Y(0.64f)); lineTo(X(0.58f), Y(0.9f))
+                }
+                c.drawPath(path, p)
+            }
+            "library" -> {
+                c.drawRect(X(0.12f), Y(0.14f), X(0.32f), Y(0.88f), p)
+                c.drawRect(X(0.4f), Y(0.14f), X(0.6f), Y(0.88f), p)
+                val path = android.graphics.Path().apply {
+                    moveTo(X(0.68f), Y(0.22f)); lineTo(X(0.84f), Y(0.17f)); lineTo(X(0.94f), Y(0.83f)); lineTo(X(0.78f), Y(0.88f)); close()
+                }
+                c.drawPath(path, p)
+                c.drawLine(X(0.06f), Y(0.92f), X(0.96f), Y(0.92f), p)
+            }
+            "bequan" -> {
+                // A closed door: the cultivator shuts himself in.
+                c.drawRoundRect(RectF(X(0.24f), Y(0.08f), X(0.76f), Y(0.92f)), s * 0.05f, s * 0.05f, p)
+                c.drawCircle(X(0.62f), Y(0.52f), s * 0.06f, f)
+                c.drawLine(X(0.1f), Y(0.92f), X(0.9f), Y(0.92f), p)
+            }
+            "refresh" -> {
+                val r = RectF(X(0.18f), Y(0.18f), X(0.82f), Y(0.82f))
+                c.drawArc(r, -60f, 300f, false, p)
+                val ax = X(0.5f + 0.32f * 0.5f)
+                val ay = Y(0.5f - 0.32f * 0.866f)
+                val head = android.graphics.Path().apply {
+                    moveTo(ax - s * 0.2f, ay - s * 0.06f); lineTo(ax + s * 0.02f, ay); lineTo(ax - s * 0.08f, ay + s * 0.2f)
+                }
+                c.drawPath(head, p)
+            }
+            else -> icon(c, name, x, y, s)
+        }
     }
 
     /** A section title with a rule under it, from x to x + w; returns the y below. */
@@ -644,6 +710,30 @@ class Ink(private val context: Context, width: Int) {
         const val TITLE_TOP = 56f
         const val CONTENT_TOP = 112f
         val LIGHT = Color.rgb(205, 205, 205)
-        val DARK = Color.rgb(110, 110, 110)
+        val DARK = Color.rgb(60, 60, 60)
+        const val TEXT_FLAGS = Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG
+
+        /** 5.1 Độ đen: how hard each level pulls the greys toward black (white stays white). */
+        val DEPTH = floatArrayOf(1f, 1.35f, 1.7f, 2.1f)
+        val DEPTH_NAMES = listOf("Tắt", "Nhẹ", "Đậm", "Sâu nhất")
+
+        /**
+         * 5.1: the whole window (the reader's pages too) drawn through a contrast curve on a hardware layer:
+         * out = k·in − 255·(k − 1). The soft grey edges of the letters turn to ink, which the e-ink screen
+         * shows as solid black instead of a dithered grey: deeper and sharper.
+         */
+        fun applyDepth(window: android.view.Window?) {
+            val v = window?.decorView ?: return
+            val k = DEPTH[com.exacta.reader.data.Store.inkLevel.coerceIn(0, DEPTH.size - 1)]
+            if (k <= 1f) { v.setLayerType(android.view.View.LAYER_TYPE_NONE, null); return }
+            val o = -255f * (k - 1f)
+            val m = android.graphics.ColorMatrix(floatArrayOf(
+                k, 0f, 0f, 0f, o,
+                0f, k, 0f, 0f, o,
+                0f, 0f, k, 0f, o,
+                0f, 0f, 0f, 1f, 0f,
+            ))
+            v.setLayerType(android.view.View.LAYER_TYPE_HARDWARE, Paint().apply { colorFilter = android.graphics.ColorMatrixColorFilter(m) })
+        }
     }
 }

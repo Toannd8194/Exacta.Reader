@@ -53,7 +53,7 @@ RAMPS = {
 }
 RAMPS = {k: [_hex(c) for c in v] for k, v in RAMPS.items()}
 LINE_RGB = (27, 19, 36)
-# 8.8: everything drawn here takes the chibi style of tools/chibi.py (flat tones, a warm dark line).
+# 4.5: everything drawn here takes the chibi style of tools/chibi.py (flat tones, a warm dark line).
 CHIBI = True
 LINE_CHIBI = (43, 27, 30)
 
@@ -214,7 +214,7 @@ class Canvas:
         coloured = (self.m[self.a] > 0).any()
         rgb = np.zeros((N, N, 3))
         if CHIBI:
-            # 8.8: the app's one style (tools/chibi.py): four flat tones a material, a dark warm line.
+            # 4.5: the app's one style (tools/chibi.py): four flat tones a material, a dark warm line.
             vv = np.clip(v, 0, 1)
             q = np.select([vv < 0.28, vv < 0.52, vv < 0.78], [0.2, 0.45, 0.7], 0.95)
             idx = np.select([vv < 0.28, vv < 0.52, vv < 0.78], [1, 2, 3], 5)

@@ -2,12 +2,31 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
-## Bản 8.8.2 · Hiệp Khách Hành · Họa lại
+## Bản 5.0 · Hỗn Độn Khai Thiên
+
+Phần ba, cũng là tận cùng con đường tu: sau Quy Nhất, cửa Hỗn Độn mở.
+
+- **Hỗn Độn cửu trọng**: Hồng Mông, Thái Sơ, Thái Thủy, Thái Tố, Thái Cực, Lưỡng Nghi, Tứ Tượng, Bát Quái, Vô Cực. Mỗi trọng
+  cần đủ chữ đọc tính từ ngày Quy Nhất (30 vạn tới 640 vạn, cộng dồn) và một lần **chứng đạo**.
+- **Chứng đạo** là một lối đọc đã gặp trên đường tu, đếm từ ngày phá trọng trước: 7 ngày liền; 15 ngày từ 20 phút; 5 buổi
+  liền từ 60 phút; sách của 4 tác giả; đọc lại 2 vạn chữ; 4 đêm 30 phút sau 22 giờ; chuỗi 14 ngày; 3 buổi từ 90 phút;
+  30 ngày từ 30 phút. Không hạn ngày, chậm không mất gì. Đủ cả hai thì tự bấm phá trọng (chạm hai lần).
+- **Khai Thiên**: phá đủ chín trọng, đạo hữu mở thế giới của riêng mình và đặt tên (bỏ trống thì là Tiên Thư giới). Đạo
+  hiệu «Khai Thiên Đạo Chủ», màn kết của cả trò chơi.
+- **Kỷ nguyên vô tận**: sau Khai Thiên mỗi 50 vạn chữ đọc là một kỷ nguyên (Hồng Hoang kỷ, Thượng Cổ kỷ … Quy Chân kỷ, hết
+  vòng thì đếm lại «thứ 2», «thứ 3»), không bao giờ hết.
+- Màn **Hỗn Độn** ba thẻ: Cửu trọng, Chứng đạo, Khai thiên. Vào từ dòng Hỗn Độn trên Home, hoặc nút cuối trang Quy Nhất ở
+  màn giới. Tiến độ lưu cùng dữ liệu Tiên lộ, có trong sao lưu.
+- **Bỏ hẳn hình tướng nhân vật**: không còn màn Hình tướng, chân dung trên Home; Home trở lại câu chào như 4.4.1.
+- Sửa câu chữ cũ: tiền đình không còn ghi «phần hai chưa mở».
+- versionCode 900.
+
+## Bản 4.5.2 · Hiệp Khách Hành · Họa lại
 
 Vẽ lại bốn hiệp khách thành chân dung, thon gọn và nét cao hơn.
 
 - **Chân dung nửa người**, mặt nghiêng nhẹ (ba phần tư): mắt gần to hơn mắt xa, tai và má bên phải, sống mũi đổ bóng.
-- **Nét gấp đôi**: mỗi hình 80 × 80 ô (8.8.1 là 40 × 44 ô cả người), xuất 240 × 240 điểm ảnh, không nhòe.
+- **Nét gấp đôi**: mỗi hình 80 × 80 ô (4.5.1 là 40 × 44 ô cả người), xuất 240 × 240 điểm ảnh, không nhòe.
 - **Dựng khối, đổ bóng** (`tools/vo_hiep.py`): tóc, giáp vai tròn sáng trên trái; da mịn; áo dải sáng bên trái, tối
   bên phải; bộ phận nằm trên kẻ nét tối lên bộ phận nằm dưới; cả hình có viền ngoài.
 - **Bốn hiệp khách**: Thiếu Hiệp búi tóc, đuôi tóc, dải lụa đỏ; Thư Sinh mũ nho, tóc rẽ ngôi; Lãng Khách nón tre, tóc
@@ -16,18 +35,18 @@ Vẽ lại bốn hiệp khách thành chân dung, thon gọn và nét cao hơn.
   y trắng, giáp vàng, vầng sáng sau đầu. Thu Đông: áo khoác vai, cổ lông.
 - **Đạo cụ hai lớp**: kiếm, búa đeo sau lưng (chuôi nhô qua vai), lá bùa, sách, linh châu, đèn lồng, đỉnh vàng bay
   bên vai; thiên nhãn trên trán; Thể tu giơ nắm tay quấn vải, đeo hộ uyển.
-- Ô hình trên Home gọn hơn (chân dung vuông, nhỏ hơn hình cả người của 8.8.1). Mọi luật của 8.8.1 giữ nguyên.
+- Ô hình trên Home gọn hơn (chân dung vuông, nhỏ hơn hình cả người của 4.5.1). Mọi luật của 4.5.1 giữ nguyên.
   versionCode 882.
 
-Ở 9.0 hình tướng nhân vật bị bỏ hẳn (màn Hình tướng, chân dung trên Home, `tools/vo_hiep.py` cất vào `luu-tru/cong-cu/8.8/`).
+Ở 5.0 hình tướng nhân vật bị bỏ hẳn (màn Hình tướng, chân dung trên Home, `tools/vo_hiep.py` cất vào `luu-tru/cong-cu/4.5/`).
 
-## Bản 8.8.1 · Hiệp Khách Hành
+## Bản 4.5.1 · Hiệp Khách Hành
 
-Sửa lại bản 8.8 theo ý đạo hữu: bỏ những hình vẽ lại chưa đẹp, giữ một bộ hình tướng võ hiệp vẽ kỹ.
+Sửa lại bản 4.5 theo ý đạo hữu: bỏ những hình vẽ lại chưa đẹp, giữ một bộ hình tướng võ hiệp vẽ kỹ.
 
 - **Bỏ hẳn linh thú**: không còn gặp, thuần phục, nuôi; mọi phần thưởng của linh thú cũng bỏ. Luyện bảo, khai lô giữ
   nguyên. Dữ liệu linh thú cũ trong bản lưu được bỏ qua.
-- **Pháp bảo, đan phù** trở lại hình của 4.4.1; khoáng thạch, luyện bảo, icon giữ như 8.8.
+- **Pháp bảo, đan phù** trở lại hình của 4.4.1; khoáng thạch, luyện bảo, icon giữ như 4.5.
 - **Bốn hiệp khách** pixel toàn thân, kiểu chibi võ hiệp, vẽ tay từng ô (`tools/vo_hiep.py`): Thiếu Hiệp (kiếm khách
   búi tóc, dải lụa đỏ), Thư Sinh (khăn nho, tay áo rộng), Lãng Khách (nón tre, râu lún phún), Võ Tăng (đầu trọc, tràng
   hạt, cà sa). Đứng bên trái câu chào trên Home; chạm vào để đổi.
@@ -41,9 +60,9 @@ Sửa lại bản 8.8 theo ý đạo hữu: bỏ những hình vẽ lại chưa 
 - Tông môn, Quy Nhất không còn chân dung đối thủ, sứ giả. Tĩnh tâm khi đọc giữ nguyên.
 - versionCode 881.
 
-Ở 8.8.2 bốn hiệp khách được vẽ lại thành chân dung; xem bản 8.8.2.
+Ở 4.5.2 bốn hiệp khách được vẽ lại thành chân dung; xem bản 4.5.2.
 
-## Bản 8.8 · Vạn Cổ Thư Đăng
+## Bản 4.5 · Vạn Cổ Thư Đăng
 
 Bản cuối, để đọc mãi không cần nâng cấp: ngọn đèn sách muôn đời. Mọi hình trong app một phong cách chibi pixel theo ảnh mẫu
 của đạo hữu (đầu to, mảng màu phẳng ba bốn sắc, viền tối riêng từng phần); trên e-ink hiện bằng các sắc xám của máy.
@@ -72,7 +91,7 @@ của đạo hữu (đầu to, mảng màu phẳng ba bốn sắc, viền tối 
 - Bảo khố: tên dài hai dòng không còn đè lên viền ô.
 - versionCode 880.
 
-Ở 8.8.1 linh thú, 24 nhân vật, sáu khung phẩm và các hình vẽ lại của 8.8 đã bỏ; xem bản 8.8.1.
+Ở 4.5.1 linh thú, 24 nhân vật, sáu khung phẩm và các hình vẽ lại của 4.5 đã bỏ; xem bản 4.5.1.
 
 ## Bản 4.4.1 · Tiên Thư Ấn Ký
 

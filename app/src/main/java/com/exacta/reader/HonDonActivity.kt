@@ -15,7 +15,7 @@ import com.exacta.reader.ui.TabActivity
 import java.time.LocalDate
 
 /**
- * 9.0 Hỗn Độn, part three, in three tabs: the nine trọng, the proof of the one at hand (and the button to
+ * 5.0 Hỗn Độn, part three, in three tabs: the nine trọng, the proof of the one at hand (and the button to
  * break it), Khai Thiên (the world and its ages, the end of the road).
  */
 class HonDonActivity : TabActivity() {

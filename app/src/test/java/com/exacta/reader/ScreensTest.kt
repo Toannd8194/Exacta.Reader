@@ -344,6 +344,7 @@ class ScreensTest {
     }
     @Test fun settings() = tabs(SettingsActivity::class.java, "settings")
     @Test fun bienNien() = tabs(BienNienActivity::class.java, "biennien")
+    @Test fun luat() = tabs(LuatActivity::class.java, "luat")
     /** Popups are framed: the forge's book picker and a kỳ ngộ. */
     @Test fun dialogs() {
         val a = Robolectric.buildActivity(PhapBaoActivity::class.java).setup().get()
@@ -511,7 +512,7 @@ class ScreensTest {
         val h = Robolectric.buildActivity(HomeActivity::class.java).setup().get()
         idle()
         shoot(root(h), "quynhat_home")
-        // 9.0 Hỗn Độn: three trọng broken, the fourth at hand; then Khai Thiên.
+        // 5.0 Hỗn Độn: three trọng broken, the fourth at hand; then Khai Thiên.
         val hd = com.exacta.reader.data.HonDon
         val dw = HashMap(Store.dayWords)
         com.exacta.reader.data.QuyNhat.quyDay = Store.today() - 60

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 5.1: popups read larger: the message (AppCompat Subhead) and the title (AppCompat Title). -->
+    <dimen name="abc_text_size_subhead_material">21sp</dimen>
+    <dimen name="abc_text_size_title_material">24sp</dimen>
+    <dimen name="abc_text_size_medium_material">21sp</dimen>
+</resources>

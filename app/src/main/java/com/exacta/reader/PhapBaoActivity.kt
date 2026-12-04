@@ -517,7 +517,7 @@ class PhapBaoActivity : TabActivity() {
         val sb = k.smallBold
         val small = k.small
         val art = minOf(cellW - 28 * u, 120 * u)
-        val cellH = art + 2 * (k.lineH(sb) - 2 * u) + k.lineH(small) + 24 * u   // 8.8: room for a name on two lines
+        val cellH = art + 2 * (k.lineH(sb) - 2 * u) + k.lineH(small) + 24 * u   // 4.5: room for a name on two lines
         val rows = ((a.height() + gap) / (cellH + gap)).toInt().coerceAtLeast(1)
         val per = rows * cols
         val pages = (beasts.size + per - 1) / per

@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-9.0.apk`](dist/Tien-Thu-Cac-9.0.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.1.apk`](dist/Tien-Thu-Cac-5.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -26,26 +26,27 @@ Bản thiết kế phần hai (sáu giới sau Lục Giới Môn, lộ trình 2.
 Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các (3.1 – 3.4):
 [`docs/Ke-hoach-nang-cap-cong-phap.md`](docs/Ke-hoach-nang-cap-cong-phap.md).
 
-Phần ba (9.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
+Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 9.0 · Hỗn Độn Khai Thiên
+## Bản hiện tại · 5.1 · Huyền Mặc Thanh Văn
 
-Phần ba, cũng là tận cùng con đường tu: sau Quy Nhất, cửa Hỗn Độn mở.
+Bản tu bổ cho mực và trang: chữ đen sâu, sắc hơn trên e-ink, lật trang không trượt, đọc chữ dài theo trang.
 
-- **Hỗn Độn cửu trọng**: Hồng Mông, Thái Sơ, Thái Thủy, Thái Tố, Thái Cực, Lưỡng Nghi, Tứ Tượng, Bát Quái, Vô Cực. Mỗi trọng
-  cần đủ chữ đọc tính từ ngày Quy Nhất (30 vạn tới 640 vạn, cộng dồn) và một lần **chứng đạo**.
-- **Chứng đạo** là một lối đọc đã gặp trên đường tu, đếm từ ngày phá trọng trước: 7 ngày liền; 15 ngày từ 20 phút; 5 buổi
-  liền từ 60 phút; sách của 4 tác giả; đọc lại 2 vạn chữ; 4 đêm 30 phút sau 22 giờ; chuỗi 14 ngày; 3 buổi từ 90 phút;
-  30 ngày từ 30 phút. Không hạn ngày, chậm không mất gì. Đủ cả hai thì tự bấm phá trọng (chạm hai lần).
-- **Khai Thiên**: phá đủ chín trọng, đạo hữu mở thế giới của riêng mình và đặt tên (bỏ trống thì là Tiên Thư giới). Đạo
-  hiệu «Khai Thiên Đạo Chủ», màn kết của cả trò chơi.
-- **Kỷ nguyên vô tận**: sau Khai Thiên mỗi 50 vạn chữ đọc là một kỷ nguyên (Hồng Hoang kỷ, Thượng Cổ kỷ … Quy Chân kỷ, hết
-  vòng thì đếm lại «thứ 2», «thứ 3»), không bao giờ hết.
-- Màn **Hỗn Độn** ba thẻ: Cửu trọng, Chứng đạo, Khai thiên. Vào từ dòng Hỗn Độn trên Home, hoặc nút cuối trang Quy Nhất ở
-  màn giới. Tiến độ lưu cùng dữ liệu Tiên lộ, có trong sao lưu.
-- **Bỏ hẳn hình tướng nhân vật**: không còn màn Hình tướng, chân dung trên Home; Home trở lại câu chào như 4.4.1.
-- Sửa câu chữ cũ: tiền đình không còn ghi «phần hai chưa mở».
-- versionCode 900.
+- **Đánh số lại phiên bản** cho đúng thứ bậc, hết đoạn nhảy cóc: các bản sau 4.4.1 nay là 4.5, 4.5.1, 4.5.2 và 5.0
+  (bản cài đổi tên theo, trong `luu-tru/apk/`). versionCode vẫn tăng dần nên cài đè được.
+- **Độ đen** (Cài đặt › Giao diện, mặc định Sâu nhất): mọi màn, cả trang sách, đi qua một đường cong tương phản, kéo nét
+  xám (mép chữ, chữ phụ) về đen; nền trắng giữ trắng. Bốn mức: Tắt, Nhẹ, Đậm, Sâu nhất. Chữ trong sách đen tuyền
+  (Readium mặc định #121212); chữ phụ của giao diện đậm hơn; chữ giao diện vẽ với hinting và vị trí subpixel cho nét sắc.
+- **Lật trang không trượt**: vuốt ngang trong trang sách giờ nhảy trang như chạm, không còn hiệu ứng trượt để lại bóng
+  mờ. Vuốt trái là trang sau. Nhấn giữ rồi kéo vẫn để chọn chữ.
+- **Icon menu đọc sách** thành nét đơn đen (Mục lục, Chữ, Trang, Khác, Home, Thư viện, Bế quan, Làm sạch), không còn pixel.
+- **Popup** chữ to hơn: lời 21sp, tiêu đề 24sp.
+- **Cài đặt › Thông tin**: bỏ Nhật ký lỗi và dòng lỗi gần nhất (tệp nhật ký vẫn ghi như cũ); thêm đoạn giới thiệu Tiên
+  Thư Các dưới logo.
+- **Biên niên phát triển** viết lại thành một câu chuyện tám hồi (khoảng 1.400 chữ), đọc từng trang bằng ‹ Trước / Sau ›.
+- **Luật tu tiên** thành màn riêng lật trang thay cho popup cuộn, thêm luật Phi thăng và Lục Giới, Cửu Tiêu và các cõi,
+  Hỗn Độn và Khai Thiên.
+- versionCode 910.
 
 ## Các phiên bản
 
@@ -95,10 +96,11 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 4.3 | Ngọc Thiêm Ký Lộ | Đánh dấu trang; lò không kẹt, phong ấn pháp bảo; nút popup to; dấu cảnh giới lưới 64 |
 | 4.4 | Tiên Thư Khai Các | Đổi tên Tiên Thư Các, logo gác sách pixel, dấu cảnh giới là tranh của đạo hữu |
 | 4.4.1 | Tiên Thư Ấn Ký | Icon phần mềm là tranh sách Tiên Nhân của đạo hữu |
-| 8.8 | Vạn Cổ Thư Đăng | Bản vĩnh cửu: 24 nhân vật, 72 linh thú, sáu phẩm sáu khung, mọi hình chibi pixel, Tĩnh tâm |
-| 8.8.1 | Hiệp Khách Hành | Bỏ linh thú, trả lại pháp bảo cũ; bốn hiệp khách võ hiệp, y phục theo cảnh giới và mùa, đạo cụ theo đạo lộ |
-| 8.8.2 | Hiệp Khách Hành · Họa lại | Bốn hiệp khách vẽ lại thành chân dung nghiêng nhẹ, nét gấp đôi; đạo cụ sau lưng, bên vai |
-| 9.0 | Hỗn Độn Khai Thiên | Phần ba: Hỗn Độn cửu trọng, chứng đạo, Khai Thiên, kỷ nguyên vô tận; bỏ hình tướng nhân vật |
+| 4.5 | Vạn Cổ Thư Đăng | Bản vĩnh cửu: 24 nhân vật, 72 linh thú, sáu phẩm sáu khung, mọi hình chibi pixel, Tĩnh tâm |
+| 4.5.1 | Hiệp Khách Hành | Bỏ linh thú, trả lại pháp bảo cũ; bốn hiệp khách võ hiệp, y phục theo cảnh giới và mùa, đạo cụ theo đạo lộ |
+| 4.5.2 | Hiệp Khách Hành · Họa lại | Bốn hiệp khách vẽ lại thành chân dung nghiêng nhẹ, nét gấp đôi; đạo cụ sau lưng, bên vai |
+| 5.0 | Hỗn Độn Khai Thiên | Phần ba: Hỗn Độn cửu trọng, chứng đạo, Khai Thiên, kỷ nguyên vô tận; bỏ hình tướng nhân vật |
+| 5.1 | Huyền Mặc Thanh Văn | Độ đen sâu nhất, chữ sắc; lật trang không trượt; icon đọc nét đơn; popup chữ to; Biên niên thành truyện; Luật tu tiên lật trang |
 
 ## Build (Windows, dòng lệnh)
 
@@ -127,8 +129,8 @@ khóa debug.
 - `art/logo/`: tranh gốc của icon phần mềm (của đạo hữu), `tools/logo_user.py` thu nhỏ cho từng cỡ.
 - `tools/`: script vẽ (khoáng thạch, pháp bảo, luyện bảo, icon) và dựng tài liệu (cẩm nang,
   PDF từ Markdown).
-- `luu-tru/`: những gì của bản cũ: `apk/0.x` … `apk/8.x` (bản cài cũ), `cam-nang/` (cẩm nang PDF theo bản), `anh/`
-  (ảnh màn hình 0.5 – 1.0.1), `cong-cu/` (script đã thôi dùng; `cong-cu/8.8/` bộ vẽ chibi, linh thú, nhân vật của 8.8).
+- `luu-tru/`: những gì của bản cũ: `apk/0.x` … `apk/5.x` (bản cài cũ), `cam-nang/` (cẩm nang PDF theo bản), `anh/`
+  (ảnh màn hình 0.5 – 1.0.1), `cong-cu/` (script đã thôi dùng; `cong-cu/4.5/` bộ vẽ chibi, linh thú, nhân vật của 4.5).
 - `keystore/`, `keystore.properties`: khóa ký, chỉ ở máy này, không đưa lên GitHub.
 
 ## Cấu trúc mã nguồn (`app/src/main/java/com/exacta/reader`)
