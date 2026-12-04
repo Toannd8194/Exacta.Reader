@@ -147,6 +147,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Tìm ra API riêng của iReader: gác sách tự xin máy bật khử răng cưa, bỏ tô đậm và viền chữ cho riêng mình; nhãn menu to hơn, độ đậm hiện 1/5 tới 5/5."),
             Era("5.2.6", "Song Hành Nhất Tuyến",
                 "Thẻ Chữ gọn lại: Font một dòng; Cỡ chữ và Độ đậm chung một dòng, mỗi thứ một giá trị giữa hai nút − +. Menu đọc mở hai bước: thanh thẻ trước, chạm thẻ mới mở. Logo vẽ lại đen trắng cho màn e-ink. Hàng font hiện hai font vừa dùng, nút Tất cả và nút xổ; kèm sẵn Literata, Alegreya, EB Garamond, Aleo; thư mục ExactaReader/fonts tự nhận font chép vào."),
+            Era("5.2.7", "Nhất Song Quy Giản",
+                "Hàng font chỉ còn một ô font đang dùng và một nút xổ tất cả font. Font chép vào thư mục đậm nhạt rõ hơn; có file đậm thì từ mức 4/5 đọc bằng nét đậm thật."),
         )
     }
 }

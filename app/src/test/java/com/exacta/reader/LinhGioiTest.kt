@@ -167,7 +167,7 @@ class LinhGioiTest {
         assertEquals(83, BookCss.pctMin())                // 500 of 600
         Store.fontFamily = "serif"                       // fixed faces: a soft shadow, no Readium weight
         assertNull(BookCss.fontWeight())
-        assertEquals(0.6f, BookCss.shadowPx(), 1e-6f)
+        assertEquals(1.1f, BookCss.shadowPx(), 1e-6f)     // 5.2.7: level 5, no bold file
         BookCss.setLevel(1)
         assertEquals(0f, BookCss.shadowPx())
         Store.fontFamily = "Bitter"

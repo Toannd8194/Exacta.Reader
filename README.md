@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.2.6.apk`](dist/Tien-Thu-Cac-5.2.6.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.2.7.apk`](dist/Tien-Thu-Cac-5.2.7.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,23 +28,18 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.2.6 · Song Hành Nhất Tuyến
+## Bản hiện tại · 5.2.7 · Nhất Song Quy Giản
 
-- Thẻ Chữ khi đọc: **Font** một dòng riêng; **Cỡ chữ** và **Độ đậm** chung một dòng, mỗi thứ một giá trị giữa − và +.
-  Độ đậm còn một ô hiện mức đang chọn (1/5 … 5/5), bấm − + thì số đổi; chạm vào số để về 3/5.
-- **Menu đọc mở hai bước**: chạm giữa trang chỉ hiện thanh thẻ ở đáy (Mục lục, Chữ, Trang, «…», Home); chạm một thẻ mới
-  mở bảng của thẻ ấy; chạm lại thẻ đang mở thì thu về thanh.
-- **Logo đen trắng** (`tools/logo_bw.py`): cuốn sách bìa đen, gáy ba vạch trắng, ấn tròn với hành tinh có vành, khung
-  viền đen trên nền trắng; bỏ sương mù, sao, màu và chuyển sắc để màn e-ink hiện sắc nét. Bản vẽ gốc nhiều màu vẫn giữ
-  trong `art/logo/`.
-- **Hàng Font**: hai font dùng gần nhất (chạm là đổi, font đang dùng nền đen), nút **Tất cả** mở cả danh sách (dòng cuối
-  là «Thêm font từ máy»), nút **▾** xổ một danh sách ngắn các font khác ngay dưới hàng.
-- **Font kèm sẵn** (giấy phép SIL OFL, chép vào máy ở lần mở đầu): Literata, Alegreya, EB Garamond (ba font biến thiên,
-  chỉnh được độ đậm thật), Aleo (đủ thường, nghiêng, đậm). Giấy phép trong `assets/fonts/licenses/`.
-- **Thư mục `ExactaReader/fonts`** trong bộ nhớ máy được tạo sẵn: chép file `.ttf`/`.otf` vào đó (vd. Bookerly của
-  bạn), mở một cuốn sách là app tự nhận. Bookerly không kèm trong app vì là font có bản quyền.
-- Giữ nguyên mọi thứ của 5.2.5 (xin iReader bật khử răng cưa, bỏ tô đậm, viền chữ cho app).
-- versionCode 926.
+- **Hàng Font gọn lại**: một ô ghi font đang dùng và một nút **Tất cả font ▾**. Chạm vào một trong hai thì các font xổ
+  xuống ngay dưới hàng, ba font một dòng (font đang dùng nền đen); chạm một font là đổi, chạm ra ngoài là đóng. Danh
+  sách gồm **Font gốc của sách**, Bitter (font của app) và mọi font trong thư mục font; nhiều quá thì ô cuối «Thêm ›»
+  lật sang trang sau. Bỏ hai nút font gần nhất, nút ▾ riêng và hai font máy (Có chân, Không chân).
+- **Đậm nhạt cho font thêm vào**: font biến thiên (Literata, Alegreya, EB Garamond…) vẫn đậm theo nét thật. Font nét
+  cố định giờ đậm rõ hơn gấp đôi (bóng chữ 0 – 0,25 – 0,5 – 0,8 – 1,1 px; trước đây mỏng tới mức Khử răng cưa xóa
+  mất). Nếu thư mục có **file đậm** cùng họ (vd. `Bookerly.ttf` và `Bookerly Bold.ttf`), từ mức 4/5 app đọc thẳng bằng
+  nét đậm thật của font.
+- Giữ nguyên mọi thứ của 5.2.6 (menu hai bước, logo đen trắng, 4 font OFL kèm sẵn, thư mục `ExactaReader/fonts`).
+- versionCode 927.
 
 ## Các phiên bản
 
@@ -107,7 +102,8 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.2.3 | Chiêu Hiền Thư Lệnh | Tán tu mặc định, thư chiêu mộ; độ đậm 5 mức; bảng chỉnh gọn; màn dò e-ink |
 | 5.2.4 | Nhất Thể Văn Phong | Menu đọc sách một thang chữ; dò e-ink một trang, đầy đủ ra tệp |
 | 5.2.5 | Thư Các Tự Chủ | Gọi EinkAPI của iReader: bật khử răng cưa, bỏ tô đậm, viền chữ; độ đậm n/5 |
-| 5.2.6 | Song Hành Nhất Tuyến | Font một dòng (2 font gần nhất, Tất cả, ▾); 4 font OFL kèm sẵn; thư mục fonts tự nhận; menu hai bước; logo đen trắng |
+| 5.2.6 | Song Hành Nhất Tuyến | Font một dòng; 4 font OFL kèm sẵn; thư mục fonts tự nhận; menu hai bước; logo đen trắng |
+| 5.2.7 | Nhất Song Quy Giản | Hàng font: ô font đang dùng và nút xổ tất cả font; font thêm vào đậm nhạt rõ, dùng file đậm thật |
 
 ## Build (Windows, dòng lệnh)
 

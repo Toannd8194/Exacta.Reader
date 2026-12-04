@@ -729,7 +729,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
     )
 
     override fun fonts(): List<Pair<String, String>> =
-        listOf("Bitter" to "Bitter", "Original" to "Font gốc của sách", "serif" to "Có chân (máy)", "sans-serif" to "Không chân (máy)") +
+        listOf("Original" to "Font gốc của sách", "Bitter" to "Bitter") +
             BookCss.userFonts().map { it.family to it.family }
 
     private val pickFont = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
@@ -749,7 +749,6 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
             }
             // The new @font-face lives in the chapters' CSS: open the page again with it.
             Store.fontFamily = BookCss.userFonts().firstOrNull { f -> f.files.any { it.first.name == name } }?.family ?: Store.fontFamily
-            BookCss.noteFont(Store.fontFamily)
             Store.touch()
             publication?.let { buildNavigator(it, lastLocator) }
             sheet.invalidate()

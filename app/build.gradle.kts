@@ -14,8 +14,8 @@ android {
         applicationId = "com.exacta.reader"
         minSdk = 24
         targetSdk = 34
-        versionCode = 926
-        versionName = "5.2.6"
+        versionCode = 927
+        versionName = "5.2.7"
     }
 
     // The app's own key, kept with the project (keystore/): every later APK must carry the same

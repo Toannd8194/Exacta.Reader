@@ -2,6 +2,24 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2.6 · Song Hành Nhất Tuyến
+
+- Thẻ Chữ khi đọc: **Font** một dòng riêng; **Cỡ chữ** và **Độ đậm** chung một dòng, mỗi thứ một giá trị giữa − và +.
+  Độ đậm còn một ô hiện mức đang chọn (1/5 … 5/5), bấm − + thì số đổi; chạm vào số để về 3/5.
+- **Menu đọc mở hai bước**: chạm giữa trang chỉ hiện thanh thẻ ở đáy (Mục lục, Chữ, Trang, «…», Home); chạm một thẻ mới
+  mở bảng của thẻ ấy; chạm lại thẻ đang mở thì thu về thanh.
+- **Logo đen trắng** (`tools/logo_bw.py`): cuốn sách bìa đen, gáy ba vạch trắng, ấn tròn với hành tinh có vành, khung
+  viền đen trên nền trắng; bỏ sương mù, sao, màu và chuyển sắc để màn e-ink hiện sắc nét. Bản vẽ gốc nhiều màu vẫn giữ
+  trong `art/logo/`.
+- **Hàng Font**: hai font dùng gần nhất (chạm là đổi, font đang dùng nền đen), nút **Tất cả** mở cả danh sách (dòng cuối
+  là «Thêm font từ máy»), nút **▾** xổ một danh sách ngắn các font khác ngay dưới hàng.
+- **Font kèm sẵn** (giấy phép SIL OFL, chép vào máy ở lần mở đầu): Literata, Alegreya, EB Garamond (ba font biến thiên,
+  chỉnh được độ đậm thật), Aleo (đủ thường, nghiêng, đậm). Giấy phép trong `assets/fonts/licenses/`.
+- **Thư mục `ExactaReader/fonts`** trong bộ nhớ máy được tạo sẵn: chép file `.ttf`/`.otf` vào đó (vd. Bookerly của
+  bạn), mở một cuốn sách là app tự nhận. Bookerly không kèm trong app vì là font có bản quyền.
+- Giữ nguyên mọi thứ của 5.2.5 (xin iReader bật khử răng cưa, bỏ tô đậm, viền chữ cho app).
+- versionCode 926.
+
 ## Bản 5.2.5 · Thư Các Tự Chủ
 
 - **Gốc răng cưa trên iReader Neo 3**: tệp dò (`docs/do-eink.txt`) cho thấy firmware có API riêng `android.eink.api.EinkAPI`

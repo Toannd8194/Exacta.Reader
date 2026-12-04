@@ -83,8 +83,25 @@ object BookCss {
 
     private fun variableFamily() = userFonts().firstOrNull { it.family == Store.fontFamily }?.files?.any { isVariable(it.first) } == true
 
-    /** The shadow width in CSS px for a font without its own faces: none at level 1. */
-    fun shadowPx(): Float = if (Store.fontFamily == "Bitter" || variableFamily()) 0f else (level() - 1) * 0.15f
+    /**
+     * 5.2.7: a font with fixed faces and a bold file ("Bookerly Bold.ttf" beside "Bookerly.ttf") reads in its bold
+     * face from level 4: the real weight, not a drawn one.
+     */
+    private fun boldFace(): Boolean {
+        if (level() < 4) return false
+        val font = userFonts().firstOrNull { it.family == Store.fontFamily } ?: return false
+        return font.files.none { isVariable(it.first) } && font.files.any { it.second.first && !it.second.second }
+    }
+
+    /**
+     * The shadow width in CSS px for a font without its own faces: none at level 1. 5.2.7: twice as wide as 5.2.6's
+     * (a fraction of a pixel vanished under Khử răng cưa), and smaller again where the bold face takes over.
+     */
+    fun shadowPx(): Float = when {
+        Store.fontFamily == "Bitter" || variableFamily() -> 0f
+        boldFace() -> if (level() >= 5) 0.3f else 0f
+        else -> floatArrayOf(0f, 0.25f, 0.5f, 0.8f, 1.1f)[level() - 1]
+    }
 
     /** Changing the weight needs the pages built again when the weight is in the chapters' CSS (a shadow). */
     fun weightNeedsRebuild() = Store.fontFamily != "Bitter" && !variableFamily()
@@ -121,15 +138,6 @@ object BookCss {
             Store.bundledFonts = 1
             Store.touch()
         }
-    }
-
-    /** 5.2.6: the fonts last chosen, most recent first (at most [RECENT]). */
-    const val RECENT = 2
-    fun recentFonts(): List<String> = Store.recentFonts.split('|').filter { it.isNotBlank() }
-
-    /** Notes a font as just chosen. */
-    fun noteFont(id: String) {
-        Store.recentFonts = (listOf(id) + recentFonts().filter { it != id }).take(8).joinToString("|")
     }
 
     /** Copies new TTF/OTF files from ExactaReader/fonts on the storage; returns how many. */
@@ -201,11 +209,18 @@ object BookCss {
             sb.append("body, body * { text-shadow: ").append(px).append(" 0 0 currentColor, -").append(px).append(" 0 0 currentColor !important; }")
         }
         // The fonts the reader added.
+        val bold = boldFace()
         for (font in userFonts()) {
+            // 5.2.7: the font in use read in its bold face: the bold files stand for every weight, and the regular
+            // ones drop out (the italic stays when there is no bold italic).
+            val swap = bold && font.family == Store.fontFamily
+            val boldItalic = font.files.any { it.second.first && it.second.second }
             for ((file, style) in font.files) {
+                if (swap && !style.first && (!style.second || boldItalic)) continue
+                val w = if (isVariable(file)) "100 900" else if (swap && style.first) "100 900" else if (style.first) "700" else "400"
                 sb.append("@font-face { font-family: \"").append(font.family).append("\"; src: url(\"").append(SERVE)
                     .append(Url.fromDecodedPath(file.name)?.toString() ?: file.name).append("\"); font-weight: ")
-                    .append(if (isVariable(file)) "100 900" else if (style.first) "700" else "400").append("; font-style: ").append(if (style.second) "italic" else "normal").append("; }")
+                    .append(w).append("; font-style: ").append(if (style.second) "italic" else "normal").append("; }")
             }
         }
         return sb.append("</style>").toString()
