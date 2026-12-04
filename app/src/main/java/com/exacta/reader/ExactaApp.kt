@@ -31,6 +31,7 @@ class ExactaApp : Application() {
         publicationOpener = PublicationOpener(DefaultPublicationParser(this, httpClient, assetRetriever, pdfFactory = null))
         com.exacta.reader.data.Store.load(this)
         com.exacta.reader.data.BookCss.init(this)
+        com.exacta.reader.ui.Epd.tune(this)   // 5.2.5: smooth text on the iReader (EinkAPI per-app settings)
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             log("CRASH " + error.stackTraceToString())

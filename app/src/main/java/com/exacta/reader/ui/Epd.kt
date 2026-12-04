@@ -60,6 +60,7 @@ object Epd {
         val services: List<String>, val serviceCount: Int,
         val props: List<String>, val propCount: Int,
         val jarCount: Int,
+        val ireader: List<String> = emptyList(),   // 5.2.5: the iReader's settings for this app, before and after
     )
 
     fun gather(): Found {
@@ -99,8 +100,14 @@ object Epd {
             val p = Runtime.getRuntime().exec(arrayOf("getprop"))
             p.inputStream.bufferedReader().readLines().also { p.destroy() }
         } catch (_: Throwable) { emptyList() }
+        val app = try { com.exacta.reader.ExactaApp.instance } catch (_: Throwable) { null }
+        val ir = if (isIreader() && app != null) {
+            val pkg = app.packageName
+            listOf("Trước:") + ireaderState(pkg) + listOf("", "Xin chữ mịn:") + ireaderSmooth(app) +
+                listOf("", "Sau:") + ireaderState(pkg) + listOf("", "Hằng số:") + ireaderConstants()
+        } else emptyList()
         return Found(classes.toList(), methods, services.filter { WORDS.containsMatchIn(it) }, services.size,
-            props.filter { WORDS.containsMatchIn(it) }, props.size, jars.size)
+            props.filter { WORDS.containsMatchIn(it) }, props.size, jars.size, ir)
     }
 
     private fun machine() = device() + " · Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ") · API dò được: " + kind
@@ -112,6 +119,7 @@ object Epd {
         appendLine("== Hàm"); f.methods.forEach { (o, ms) -> appendLine(o); ms.forEach { appendLine("    $it") } }; appendLine()
         appendLine("== Dịch vụ (${f.services.size}/${f.serviceCount})"); f.services.forEach { appendLine(it) }; appendLine()
         appendLine("== Thuộc tính (${f.props.size}/${f.propCount})"); f.props.forEach { appendLine(it) }
+        if (f.ireader.isNotEmpty()) { appendLine(); appendLine("== iReader (EinkAPI cho app này)"); f.ireader.forEach { appendLine(it) } }
     }
 
     /** A short summary for the screen: the device, how many of each, and the few names that matter most. */
@@ -124,16 +132,122 @@ object Epd {
         val calls = f.methods.flatMap { (o, ms) -> ms.filter { WORDS.containsMatchIn(it) }.map { o.substringAfterLast('.') + "." + it.substringBefore('(') } }.distinct().take(8)
         if (calls.isNotEmpty()) append("\n\nHàm: ").append(calls.joinToString(" · "))
         if (f.services.isNotEmpty()) append("\n\nDịch vụ: ").append(f.services.take(6).joinToString(" · "))
+        if (f.ireader.isNotEmpty()) {
+            append("\n\n## iReader\n\n")
+            append(f.ireader.filter { it.startsWith("getPackageFontAntiAlias") || it.startsWith("getPackageTextStroke") ||
+                it.startsWith("getPackageFontBold") || it.contains("→") || it.endsWith(":") }.joinToString("\n\n"))
+        }
         append("\n\n## Gửi kết quả\n\n")
         append(if (file != null) "Bản đầy đủ đã ghi vào $file. Cắm máy vào máy tính, chép tệp ấy ra rồi gửi lại, không cần chụp màn hình."
             else "Không ghi được tệp đầy đủ: chụp trang này là đủ.")
+    }
+
+    // --- iReader (MediaTek MT8168, 5.2.5) ------------------------------------------------------------------
+    //
+    // The iReader firmware has its own API, android.eink.api.EinkAPI (found by the probe of 5.2.3). It keeps a
+    // setting per app for the text: anti-aliasing of the font, a forced bold, a text stroke, contrast, refresh
+    // mode. Its canvas hooks (android.ireader.IreaderCanvas.drawText) apply them to every app it does not know,
+    // which is how the same APK draws saw-toothed letters on the iReader and smooth ones on a phone. The fix is
+    // to ask for our own package: anti-aliasing on, no forced bold, no stroke.
+
+    private const val EINK_API = "android.eink.api.EinkAPI"
+    private const val EINK_MODE = "android.eink.api.EinkMode"
+    private val instances = HashMap<Class<*>, Any?>()
+
+    private fun cls(name: String): Class<*>? = try { Class.forName(name) } catch (_: Throwable) { null }
+
+    /** An object to call [cls]'s instance methods on: a static field of its own type, or a new one. */
+    private fun instance(c: Class<*>): Any? = instances.getOrPut(c) {
+        c.declaredFields.firstOrNull { java.lang.reflect.Modifier.isStatic(it.modifiers) && it.type == c }
+            ?.let { f -> f.isAccessible = true; f.get(null) }
+            ?: c.declaredConstructors.firstOrNull { it.parameterTypes.isEmpty() }?.let { k -> k.isAccessible = true; k.newInstance() }
+            ?: c.declaredConstructors.firstOrNull { it.parameterTypes.size == 1 && it.parameterTypes[0] == android.content.Context::class.java }
+                ?.let { k -> k.isAccessible = true; k.newInstance(com.exacta.reader.ExactaApp.instance) }
+    }
+
+    /** Calls method [name] of [c] with [args] (static or on [instance]); throws what it throws. */
+    private fun call(c: Class<*>, name: String, vararg args: Any?): Any? {
+        val m = c.declaredMethods.firstOrNull { it.name == name && it.parameterTypes.size == args.size } ?: throw NoSuchMethodException(name)
+        m.isAccessible = true
+        val target = if (java.lang.reflect.Modifier.isStatic(m.modifiers)) null else instance(c)
+        return m.invoke(target, *args)
+    }
+
+    private fun tryCall(c: Class<*>, name: String, vararg args: Any?): String = try {
+        call(c, name, *args).toString()
+    } catch (e: Throwable) {
+        val t = (e as? java.lang.reflect.InvocationTargetException)?.targetException ?: e
+        "lỗi " + t.javaClass.simpleName + (t.message?.let { ": " + it.take(80) } ?: "")
+    }
+
+    fun isIreader() = cls(EINK_API) != null
+
+    private val IREADER_READS = listOf("getPackageFontAntiAlias", "getPackageFontBold", "getPackageTextStroke", "getPackageMode",
+        "getPackageRegal", "getPackageContrast", "getPackageRefreshFreq", "getPackageAntiFlicker", "packageHasConfig", "isInWhiteList")
+
+    /** What the iReader holds for this app now, one line per setting. */
+    fun ireaderState(pkg: String): List<String> {
+        val c = cls(EINK_API) ?: return emptyList()
+        return IREADER_READS.map { "$it = " + tryCall(c, it, pkg) } +
+            listOf("getSystemRefreshMode = " + tryCall(c, "getSystemRefreshMode"), "getAppConfig = " + tryCall(c, "getAppConfig", pkg))
+    }
+
+    /** Asks the iReader for smooth text in this app: anti-aliasing on, no forced bold, no stroke. Returns each answer. */
+    fun ireaderSmooth(ctx: android.content.Context): List<String> {
+        exempt()
+        val c = cls(EINK_API) ?: return emptyList()
+        val pkg = ctx.packageName
+        return listOf(
+            "setPackageFontAntiAlias(true) → " + tryCall(c, "setPackageFontAntiAlias", pkg, true),
+            "setPackageFontBold(false) → " + tryCall(c, "setPackageFontBold", pkg, false),
+            "setPackageTextStroke(0) → " + tryCall(c, "setPackageTextStroke", pkg, 0),
+        )
+    }
+
+    /** The same for the app in front (the firmware's own per-focus calls), when ours is in front. */
+    private fun ireaderFocus() {
+        val c = cls(EINK_API) ?: return
+        tryCall(c, "setFocusPackageFontAntiAlias", true)
+        tryCall(c, "setFocusPackageFontBold", false)
+        tryCall(c, "setFocusPackageTextStroke", 0)
+    }
+
+    /** Called when a screen of ours comes to the front: the per-app text settings, when Làm tươi mực is on. */
+    fun tune(ctx: android.content.Context) {
+        if (Store.epd == 0 || !isIreader()) return
+        try {
+            ireaderSmooth(ctx)
+            ireaderFocus()
+        } catch (_: Throwable) {
+        }
+    }
+
+    /** The named int constants of the iReader's e-ink classes, to learn its refresh modes. */
+    fun ireaderConstants(): List<String> = listOf(EINK_MODE, EINK_API, "android.eink.EPDCDevice", "android.eink.view.EpdcStash")
+        .mapNotNull { cls(it) }.flatMap { c ->
+            c.declaredFields.filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && (it.type == Int::class.javaPrimitiveType || it.type == String::class.java) }
+                .mapNotNull { f -> try { f.isAccessible = true; c.simpleName + "." + f.name + " = " + f.get(null) } catch (_: Throwable) { null } }
+        }
+
+    /** The post (refresh) mode of a view, as EinkMode reads it. */
+    fun postMode(v: View): String = cls(EINK_MODE)?.let { tryCall(it, "getPostMode", v) } ?: "–"
+
+    /** 16-grey refresh on the iReader: EinkMode.setPostMode with the GC16 (flash) or GL16 constant, when it has them. */
+    private fun ireaderPost(root: View, flash: Boolean) {
+        val c = cls(EINK_MODE) ?: return
+        val consts = c.declaredFields.filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && it.type == Int::class.javaPrimitiveType }
+        val want = if (flash) listOf("GC16") else listOf("GL16", "GLR16", "GC16")
+        val f = want.firstNotNullOfOrNull { w -> consts.firstOrNull { it.name.uppercase().contains(w) } } ?: return
+        f.isAccessible = true
+        tryCall(c, "setPostMode", root, f.getInt(null))
+        root.invalidate()
     }
 
     @Synchronized
     private fun probe() {
         if (kind.isNotEmpty()) return
         exempt()
-        kind = try {
+        kind = (if (cls(EINK_API) != null) "ireader" else null) ?: try {
             val m = Class.forName("android.view.ViewRootImpl").getDeclaredMethod("setRefreshMode", Int::class.javaPrimitiveType)
             m.isAccessible = true
             fn = m
@@ -172,6 +286,7 @@ object Epd {
 
     private fun apply(root: View, flash: Boolean) {
         probe()
+        if (kind == "ireader") { ireaderPost(root, flash); return }
         val f = fn ?: return
         val w = root.width
         val h = root.height

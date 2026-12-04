@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.2.4.apk`](dist/Tien-Thu-Cac-5.2.4.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.2.5.apk`](dist/Tien-Thu-Cac-5.2.5.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,15 +28,19 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.2.4 · Nhất Thể Văn Phong
+## Bản hiện tại · 5.2.5 · Thư Các Tự Chủ
 
-- **Menu đọc sách một thang chữ**: mọi nhãn (Font, Cỡ chữ, Độ đậm, Giãn dòng…) chữ thường; mọi giá trị, lựa chọn, nút
-  chữ đậm cùng một cỡ; chỉ dấu − + ‹ › nhỉnh hơn để đọc ra là dấu. Bỏ ô xám quanh giá trị; ‹ Chương ›, tên font, thẻ «…»
-  cùng cỡ ấy. Chữ không vừa ô thì thu nhỏ, không bao giờ bị cắt.
-- **Dò màn e-ink** gọn một trang: máy, số lớp, hàm, dịch vụ, thuộc tính tìm thấy và vài tên đáng chú ý nhất. Bản đầy đủ
-  ghi vào `ExactaReader/do-eink.txt` để chép ra máy tính. Bỏ chữ «paper» và «flush» khỏi bộ lọc (khớp cả trăm tên
-  không liên quan như wallpaper, nên bản trước ra 20 trang).
-- versionCode 924.
+- **Gốc răng cưa trên iReader Neo 3**: tệp dò (`docs/do-eink.txt`) cho thấy firmware có API riêng `android.eink.api.EinkAPI`
+  giữ thiết lập chữ cho **từng ứng dụng**: khử răng cưa phông (`setPackageFontAntiAlias`), tô đậm (`setPackageFontBold`),
+  viền chữ (`setPackageTextStroke`), độ tương phản, chế độ làm tươi. Lớp vẽ của máy (`android.ireader.IreaderCanvas`) áp
+  các thiết lập ấy vào mọi app nó không quen, nên cùng một APK mà điện thoại mịn, iReader răng cưa.
+- Nay khi mở app và mỗi lần vào sách, gác sách tự xin cho chính mình: **bật khử răng cưa, bỏ tô đậm, bỏ viền chữ** (cả
+  bản theo tên gói lẫn bản cho app đang mở). Làm tươi trang dùng `EinkMode.setPostMode` nếu máy có hằng GC16/GL16. Đặt
+  Làm tươi mực về Mặc định thì thôi không xin nữa.
+- Màn **Dò màn e-ink** thêm mục iReader: thiết lập của app trước và sau khi xin, kết quả từng lệnh, các hằng số chế độ
+  làm tươi; bản đầy đủ vẫn ở `ExactaReader/do-eink.txt`.
+- Menu đọc sách: tên các tinh chỉnh to hơn giá trị một chút; Độ đậm hiện **1/5 … 5/5**.
+- versionCode 925.
 
 ## Các phiên bản
 
@@ -98,6 +102,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.2.2 | Thập Lục Huyền Quang | Theo KOReader: sau mỗi trang xin màn e-ink làm tươi 16 mức xám; tùy chọn Làm tươi mực; độ đậm 6 mức đánh số |
 | 5.2.3 | Chiêu Hiền Thư Lệnh | Tán tu mặc định, thư chiêu mộ; độ đậm 5 mức; bảng chỉnh gọn; màn dò e-ink |
 | 5.2.4 | Nhất Thể Văn Phong | Menu đọc sách một thang chữ; dò e-ink một trang, đầy đủ ra tệp |
+| 5.2.5 | Thư Các Tự Chủ | Gọi EinkAPI của iReader: bật khử răng cưa, bỏ tô đậm, viền chữ; độ đậm n/5 |
 
 ## Build (Windows, dòng lệnh)
 

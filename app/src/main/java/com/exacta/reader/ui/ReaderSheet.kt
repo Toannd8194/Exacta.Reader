@@ -183,7 +183,8 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private fun choices(c: Canvas, k: Ink, r: RectF, label: String, items: List<String>, chosen: Int, onPick: (Int) -> Unit) {
         val u = k.u
         val lw = labelW(k)
-        k.text(c, label, r.left, r.centerY() - k.lineH(k.small) / 2, k.small)
+        val lp = whole(label, lw - 8 * u, label(k))
+        k.text(c, label, r.left, r.centerY() - k.lineH(lp) / 2, lp)
         val gap = 8 * u
         val bw = (r.width() - lw - (items.size - 1) * gap) / items.size
         for ((i, item) in items.withIndex()) {
@@ -201,6 +202,11 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
      * the bold face of the same size; only the − + ‹ › signs a little larger, so they read as signs.
      */
     private fun glyph(k: Ink) = k.paint(Ink.SMALL * 1.4f, bold = true)
+
+    /** 5.2.5: the names of the settings a little larger than their values. */
+    private var labelPaint: Pair<Ink, Paint>? = null
+    private fun label(k: Ink): Paint = labelPaint?.takeIf { it.first === k }?.second
+        ?: k.paint(Ink.SMALL * 1.15f).also { labelPaint = k to it }
 
     /** 5.2.3: a paint that shows [s] whole in [w]: smaller type rather than a cut word. */
     private fun whole(s: String, w: Float, p: Paint): Paint {
@@ -222,7 +228,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private fun stepper(c: Canvas, k: Ink, r: RectF, label: String, value: String, onStep: (Int) -> Unit, onReset: (() -> Unit)? = null,
                         lw: Float = labelW(k), bw: Float = 92 * k.u) {
         val u = k.u
-        val lp = whole(label, lw - 6 * u, k.small)
+        val lp = whole(label, lw - 6 * u, label(k))
         k.text(c, label, r.left, r.centerY() - k.lineH(lp) / 2, lp)
         val minus = RectF(r.left + lw, r.top, r.left + lw + bw, r.bottom)
         val plus = RectF(r.right - bw, r.top, r.right, r.bottom)
@@ -263,7 +269,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         // font is the list's last line (5.2.2).
         val (fr, sr) = halves(k, r[0])
         val lw = 70 * u
-        k.text(c, "Font", fr.left, fr.centerY() - k.lineH(k.small) / 2, k.small)
+        k.text(c, "Font", fr.left, fr.centerY() - k.lineH(label(k)) / 2, label(k))
         val box = RectF(fr.left + lw, fr.top, fr.right, fr.bottom)
         val name = fonts.firstOrNull { it.first == Store.fontFamily }?.second ?: Store.fontFamily
         k.button(c, box, "$name  ▾", whole("$name  ▾", box.width() - 24 * u, k.smallBold))
@@ -293,7 +299,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private fun levels(c: Canvas, k: Ink, r: RectF) {
         val u = k.u
         val lw = labelW(k)
-        k.text(c, "Độ đậm", r.left, r.centerY() - k.lineH(k.small) / 2, k.small)
+        k.text(c, "Độ đậm", r.left, r.centerY() - k.lineH(label(k)) / 2, label(k))
         val gap = 6 * u
         val aw = 56 * u
         val pick = { n: Int ->
@@ -316,7 +322,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             val on = i == BookCss.level()
             // The chosen level black and 15% larger than the others.
             if (on) b.inset(-b.width() * 0.075f, -b.height() * 0.075f)
-            k.button(c, b, "$i", if (on) Paint(k.smallBold).apply { textSize *= 1.15f } else k.small, selected = on)
+            k.button(c, b, "$i/$n", if (on) Paint(k.smallBold).apply { textSize *= 1.15f } else k.small, selected = on)
             hits.add(b) { pick(i); invalidate() }
         }
     }
@@ -455,13 +461,13 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             val r = RectF(x, y, x + cw, y + cardH)
             k.card(c, r)
             val pad = 14 * u
-            val block = k.lineH(k.small) + 4 * u + k.lineH(k.smallBold)
+            val block = k.lineH(label(k)) + 4 * u + k.lineH(k.smallBold)
             val ty = r.top + (cardH - block) / 2
             val tw = r.width() - 2 * pad - 20 * u
-            val np = whole(o.first, tw, k.small)
+            val np = whole(o.first, tw, label(k))
             val vp = whole(o.second, tw, k.smallBold)
             k.text(c, o.first, r.left + pad, ty, np)
-            k.text(c, o.second, r.left + pad, ty + k.lineH(k.small) + 4 * u, vp)
+            k.text(c, o.second, r.left + pad, ty + k.lineH(label(k)) + 4 * u, vp)
             k.right(c, "›", r.right - pad, r.centerY() - k.lineH(glyph(k)) / 2, glyph(k))
             hits.add(r) {
                 o.third()

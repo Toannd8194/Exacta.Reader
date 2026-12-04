@@ -174,6 +174,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         lastTick = lastInput
         sessionStart = lastInput
         ticker.postDelayed(tick, 20_000)
+        com.exacta.reader.ui.Epd.tune(this)
         com.exacta.reader.ui.Epd.sharpen(container, 900)
     }
 

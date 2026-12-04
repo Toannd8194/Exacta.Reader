@@ -143,6 +143,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Không vào tông thì là tán tu, các tông gửi thư chiêu mộ; độ đậm năm mức; bảng chỉnh chữ gọn một dòng; màn dò e-ink cho máy MediaTek."),
             Era("5.2.4", "Nhất Thể Văn Phong",
                 "Menu đọc sách viết lại theo một thang chữ: nhãn chữ thường, giá trị chữ đậm cùng cỡ; màn dò e-ink gọn một trang, bản đầy đủ ghi ra tệp."),
+            Era("5.2.5", "Thư Các Tự Chủ",
+                "Tìm ra API riêng của iReader: gác sách tự xin máy bật khử răng cưa, bỏ tô đậm và viền chữ cho riêng mình; nhãn menu to hơn, độ đậm hiện 1/5 tới 5/5."),
         )
     }
 }

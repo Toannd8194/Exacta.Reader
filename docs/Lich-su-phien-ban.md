@@ -2,6 +2,16 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2.4 · Nhất Thể Văn Phong
+
+- **Menu đọc sách một thang chữ**: mọi nhãn (Font, Cỡ chữ, Độ đậm, Giãn dòng…) chữ thường; mọi giá trị, lựa chọn, nút
+  chữ đậm cùng một cỡ; chỉ dấu − + ‹ › nhỉnh hơn để đọc ra là dấu. Bỏ ô xám quanh giá trị; ‹ Chương ›, tên font, thẻ «…»
+  cùng cỡ ấy. Chữ không vừa ô thì thu nhỏ, không bao giờ bị cắt.
+- **Dò màn e-ink** gọn một trang: máy, số lớp, hàm, dịch vụ, thuộc tính tìm thấy và vài tên đáng chú ý nhất. Bản đầy đủ
+  ghi vào `ExactaReader/do-eink.txt` để chép ra máy tính. Bỏ chữ «paper» và «flush» khỏi bộ lọc (khớp cả trăm tên
+  không liên quan như wallpaper, nên bản trước ra 20 trang).
+- versionCode 924.
+
 ## Bản 5.2.3 · Chiêu Hiền Thư Lệnh
 
 - **Màn e-ink của iReader Neo 3** (chip MediaTek MT8168) không có cách gọi nào trong số KOReader biết (dòng Màn e-ink ghi

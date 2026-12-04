@@ -82,7 +82,7 @@ class SettingsActivity : TabActivity() {
                     }
                 },
                 Row("Làm tươi mực e-ink", Epd.NAMES[Store.epd] + " · " + Epd.NOTES[Store.epd]) {
-                    choose("Làm tươi mực e-ink", Epd.NAMES.mapIndexed { i, s -> s + " · " + Epd.NOTES[i] }, Store.epd) { Store.epd = it }
+                    choose("Làm tươi mực e-ink", Epd.NAMES.mapIndexed { i, s -> s + " · " + Epd.NOTES[i] }, Store.epd) { Store.epd = it; Epd.tune(this) }
                 },
                 Row("Câu nói trên Home", onOff(Store.showProverb) + " · một câu tục ngữ đổi mỗi lần về Home") {
                     Store.showProverb = !Store.showProverb
