@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.1.2.apk`](dist/Tien-Thu-Cac-5.1.2.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.2.apk`](dist/Tien-Thu-Cac-5.2.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,16 +28,34 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.1.2 · Tứ Phẩm Nhu Phong
+## Bản hiện tại · 5.2 · Cửu Giai Tranh Phong
 
-5.1.1 hết răng cưa nhưng chữ chưa mịn bằng trình đọc mặc định. Nay khử răng cưa có bốn mức để tự chọn theo mắt.
+Tông môn làm lại cho vài năm đọc không cần nâng cấp, và khử răng cưa gọn về hai chế độ.
 
-- **Khử răng cưa** bốn mức: **Tắt** (không viền xám, như Sắc của 5.1.1), **Nhẹ**, **Vừa** (mặc định), **Mượt** (khử răng
-  cưa đầy đủ như trình đọc thường). Mức càng cao càng giữ nhiều viền xám quanh nét: mịn hơn, nhưng nếu máy hiển thị app ở
-  chế độ nhanh thì viền xám dễ bị rải chấm thành răng cưa.
-- Chọn ngay khi đọc: chạm giữa trang › thẻ **Chữ** › dòng **Răng cưa**, đổi là thấy liền. Cũng có ở Cài đặt › Giao diện ›
-  Khử răng cưa. Mức Tắt vẽ chữ giao diện không viền xám; các mức khác vẽ có viền.
-- versionCode 912.
+- **Khử răng cưa** (làm mịn chữ) còn hai chế độ: **Nhẹ** và **Mạnh** (mặc định), ở thẻ Chữ khi đọc và Cài đặt › Giao
+  diện. Chữ giữ viền xám mịn, nhưng mỗi mức xám được đưa về đúng một mức xám của màn e-ink (Nhẹ 4 mức, Mạnh 16 mức), để
+  màn không phải rải chấm giả mức xám ở giữa (rải chấm là thứ làm ra răng cưa). Áp cho cả giao diện lẫn trang sách.
+- **Vào tông là vào giao diện của tông**: tên tông làm tiêu đề, chức và cống hiến bên phải; sáu thẻ Đại điện, Tranh cử,
+  Nhiệm vụ, Bảo khố, Bí truyền, Đại bỉ.
+- **Chín bậc**: Ngoại môn, Nội môn, Hạch tâm, Chân truyền, Thánh tử, Trưởng lão, Đại trưởng lão, Phó tông chủ, Tông chủ.
+  Mỗi bậc đòi cống hiến từng có (200 tới 11.000), ngày ở tông (14 tới 730) và cảnh giới (tới Hóa Thần): khoảng hai năm
+  đọc đều mới thành Tông chủ.
+- **Tranh cử, ba đường**: Công lao (cống hiến lập trong 7 ngày), Tỷ thí (chữ đọc 7 ngày vượt ứng viên đọc theo nhịp của
+  mình mà nhỉnh hơn), Nhân vọng (số ngày đọc đủ giờ). Đạt là đắc cử ngay, thưởng hai tuần bổng lộc; hết 7 ngày chưa đạt là
+  thua, nghỉ 7 ngày. Rút lui được.
+- **Thân phận có lợi**: bổng ngày, bổng tuần tăng theo chức; Bảo khố giảm 5 – 20% từ Chân truyền; Bảo khố thêm đổi linh
+  thạch, hai đan phương (từ Chân truyền), khoáng thạch Thánh phẩm (từ Trưởng lão). Tàng Kinh lầu 7, 8, 9 cần Chân truyền,
+  Trưởng lão, Đại trưởng lão.
+- **Trấn tông bí truyền** theo đường tu của tông (Vạn Quyển Quy Nguyên Kinh, Bất Diệt Kim Thân Quyết, Minh Tâm Kiến Tính
+  Lục, Nhất Kiếm Tuyệt Trần Kinh, Bách Nghệ Thông Huyền Thư): ba tầng, từ Nội môn, Chân truyền, Trưởng lão; mỗi tầng chồng
+  thêm lên ưu đãi của tông.
+- **Phản tông nặng theo chức**: truy thu 30% linh thạch cộng 5% mỗi bậc (tối đa 70%), tâm ma +15 cộng 3 mỗi bậc, cấm
+  30 ngày cộng 10 mỗi bậc, mất bí truyền, và bị truy nã 7 ngày mỗi bậc (không có ưu đãi tán tu).
+- **Tán tu có đường riêng**: linh thạch tự lực mỗi ngày đọc 10 phút (2 cộng một mỗi đại cảnh giới), Phường thị rẻ 15%,
+  kỳ ngộ dễ gặp hơn 20%, tham ngộ ngọc giản +10%; thẻ Tán tu ở màn Tông môn.
+- Bản lưu cũ giữ chức theo luật cũ, xếp lên thang mới (Nội môn, Chân truyền, Trưởng lão, Đại trưởng lão).
+- Luật tu tiên thêm phần Tông môn và Tán tu.
+- versionCode 920.
 
 ## Các phiên bản
 
@@ -94,6 +112,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.1 | Huyền Mặc Thanh Văn | Độ đen sâu nhất, chữ sắc; lật trang không trượt; icon đọc nét đơn; popup chữ to; Biên niên thành truyện; Luật tu tiên lật trang |
 | 5.1.1 | Thanh Văn Vô Xỉ | Bỏ làm dày nét; Nét chữ Sắc (mặc định) bỏ viền xám để màn e-ink không làm răng cưa; Mượt như cũ |
 | 5.1.2 | Tứ Phẩm Nhu Phong | Khử răng cưa bốn mức (Tắt, Nhẹ, Vừa, Mượt), chọn trong thẻ Chữ khi đọc |
+| 5.2 | Cửu Giai Tranh Phong | Tông môn chín bậc, tranh cử ba đường, bí truyền, Bảo khố theo chức; tán tu có lợi riêng; khử răng cưa Nhẹ, Mạnh |
 
 ## Build (Windows, dòng lệnh)
 

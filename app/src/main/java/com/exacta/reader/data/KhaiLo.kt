@@ -43,7 +43,7 @@ object KhaiLo {
         Cond(4, "Đã bước lên tiên lộ", { Store.realmCap >= 1 }) { DaoLo.way >= 0 },
         Cond(4, "Công pháp đang vận từ tầng 5", { DaoPhap.activeDef() != null }) { DaoPhap.activeDef() != null && DaoPhap.tang() >= 5 },
         Cond(5, "Cảnh giới từ Luyện Hư", { Store.realmCap >= 4 }) { Store.realmCap >= 5 },
-        Cond(5, "Chân truyền trở lên", { TongMon.joined() && TongMon.rank() >= 1 }) { TongMon.joined() && TongMon.rank() >= 2 },
+        Cond(5, "Chân truyền trở lên", { TongMon.joined() && TongMon.rank() >= 1 }) { TongMon.joined() && TongMon.rank() >= 3 },
         Cond(5, "Công pháp đang vận tầng 9", { DaoPhap.activeDef() != null && DaoPhap.tang() >= 5 }) { DaoPhap.activeDef() != null && DaoPhap.tang() >= 9 },
         Cond(5, "Tâm ma dưới 10") { TuLuyen.tamMa < 10 },
     )

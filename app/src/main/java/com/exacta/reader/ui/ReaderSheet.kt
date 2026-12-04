@@ -86,7 +86,9 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         ink = Ink(context, w)
     }
 
-    override fun onDraw(c: Canvas) {
+    override fun onDraw(c: Canvas) = Ink.drawSmooth(this, c) { paintAll(it) }
+
+    private fun paintAll(c: Canvas) {
         val k = ink ?: return
         val u = k.u
         val w = width.toFloat()
@@ -263,10 +265,12 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             Store.weightPct = 100
             host.applyPrefs(false)
         }
-        // 5.1.2: how much grey edge the letters keep, from none to the full anti-aliasing.
-        choices(c, k, r[3], "Răng cưa", Ink.AA_NAMES, Store.khuRang) {
-            Store.khuRang = it
-            host.applyPrefs(false)
+        // 5.1.3: smoothing, Nhẹ or Mạnh; the pages are built again with the new filter.
+        choices(c, k, r[3], "Khử răng cưa", Ink.AA_NAMES, Store.khuRang) {
+            if (Store.khuRang != it) {
+                Store.khuRang = it
+                host.applyPrefs(true)
+            }
         }
     }
 

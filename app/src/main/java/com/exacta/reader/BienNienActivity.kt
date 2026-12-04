@@ -133,6 +133,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Bỏ làm dày nét; thêm Nét chữ Sắc: chữ không còn viền xám để màn e-ink rải chấm thành răng cưa, nét giữ nguyên độ dày."),
             Era("5.1.2", "Tứ Phẩm Nhu Phong",
                 "Khử răng cưa bốn mức Tắt, Nhẹ, Vừa, Mượt, chọn ngay trong thẻ Chữ khi đọc; mặc định Vừa, cân giữa sắc và mịn."),
+            Era("5.2", "Cửu Giai Tranh Phong",
+                "Tông môn chín bậc, tranh cử theo ba đường; Bảo khố giảm giá theo chức; trấn tông bí truyền; tán tu có lợi riêng; khử răng cưa Nhẹ, Mạnh."),
         )
     }
 }

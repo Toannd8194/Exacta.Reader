@@ -96,7 +96,7 @@ class TangKinhTest {
         assertEquals(2, DaoPhap.shelf.size)
         DaoPhap.onWords(15_000)
         assertTrue(DaoPhap.owns(PhapMon.CONG, 1))
-        assertEquals(5_000L, DaoPhap.shelf[0].done)        // the rest went on to the next
+        assertEquals(6_500L, DaoPhap.shelf[0].done)        // the rest went on to the next (a tán tu studies +10%)
         DaoPhap.toShelf(PhapMon.TAM, PhapMon.TP_THANH_TAM)
         DaoPhap.putOnDesk(1)
         assertEquals(PhapMon.TAM, DaoPhap.shelf[0].kind)

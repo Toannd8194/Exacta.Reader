@@ -105,7 +105,9 @@ class TabView(context: Context, private val host: TabActivity) : View(context) {
         ink = Ink(context, w)
     }
 
-    override fun onDraw(c: Canvas) {
+    override fun onDraw(c: Canvas) = Ink.drawSmooth(this, c) { paintAll(it) }
+
+    private fun paintAll(c: Canvas) {
         val k = ink ?: return
         val u = k.u
         val w = width.toFloat()

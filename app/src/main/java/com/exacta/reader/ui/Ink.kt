@@ -14,6 +14,7 @@ import android.graphics.Typeface
 import android.os.BatteryManager
 import androidx.core.content.res.ResourcesCompat
 import com.exacta.reader.R
+import kotlin.math.roundToInt
 import java.time.LocalTime
 
 /**
@@ -713,39 +714,52 @@ class Ink(private val context: Context, width: Int) {
         val DARK = Color.rgb(60, 60, 60)
         const val TEXT_FLAGS = Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG
 
-        /** 5.1.2 Khử răng cưa, four levels: how much of a letter's grey edge is kept. */
-        val AA_NAMES = listOf("Tắt", "Nhẹ", "Vừa", "Mượt")
-        val AA_NOTES = listOf(
-            "không viền xám, nét gọn nhất",
-            "giữ ít viền xám",
-            "giữ nửa viền xám, cân giữa sắc và mịn",
-            "khử răng cưa đầy đủ như trình đọc thường",
-        )
-        /** How steep the cut at half ink is for each level (Mượt: no cut). */
-        private val AA_STEEP = floatArrayOf(12f, 5f, 2.5f, 1f)
-        fun sharp() = com.exacta.reader.data.Store.khuRang == 0
+        /**
+         * 5.1.3 Khử răng cưa (smoothing), two modes. The letters keep their soft grey edges, but every grey is
+         * snapped to one of the e-ink panel's own grey levels (Nhẹ 4, Mạnh 16). A grey between two panel levels
+         * is what the panel fakes with a dot pattern, the saw teeth along the strokes; a grey on a level is drawn
+         * as a flat grey.
+         */
+        val AA_NAMES = listOf("Nhẹ", "Mạnh")
+        val AA_NOTES = listOf("viền chữ 4 mức xám, nét gọn", "viền chữ 16 mức xám, mịn nhất")
+        val AA_LEVELS = intArrayOf(4, 16)
+        fun aaLevels() = AA_LEVELS[com.exacta.reader.data.Store.khuRang.coerceIn(0, 1)]
 
-        /** 5.1.1: text paints. Tắt draws glyphs without grey edge pixels; every other level anti-aliases them. */
-        fun textFlags() = if (sharp()) Paint.SUBPIXEL_TEXT_FLAG else TEXT_FLAGS
+        fun textFlags() = TEXT_FLAGS
+
+        private val luts = HashMap<Int, IntArray>()
+        private fun lut(n: Int) = luts.getOrPut(n) {
+            IntArray(256) { v -> Math.round(Math.round(v * (n - 1) / 255f) * 255f / (n - 1)).coerceIn(0, 255) }
+        }
+        private val buffers = java.util.WeakHashMap<android.view.View, android.graphics.Bitmap>()
 
         /**
-         * 5.1.1 Sắc for the book's pages: the reader's page view through a threshold at half ink
-         * (out = k·(in − 128) + 128). A letter's grey edge pixels, which an e-ink panel in a fast mode dithers into
-         * saw teeth, become either ink or paper; strokes keep their weight (the cut is at 50%, not toward black).
-         * 5.1.2: a gentler cut (Nhẹ, Vừa) keeps part of the grey edge; Mượt takes the layer off.
+         * 5.1.3: a canvas view drawn through [draw] into a buffer, its greys snapped to the panel's levels, then
+         * put on the screen.
          */
-        fun applySharp(v: android.view.View?) {
-            v ?: return
-            val k = AA_STEEP[com.exacta.reader.data.Store.khuRang.coerceIn(0, 3)]
-            if (k <= 1f) { v.setLayerType(android.view.View.LAYER_TYPE_NONE, null); return }
-            val o = 128f * (1f - k)
-            val m = android.graphics.ColorMatrix(floatArrayOf(
-                k, 0f, 0f, 0f, o,
-                0f, k, 0f, 0f, o,
-                0f, 0f, k, 0f, o,
-                0f, 0f, 0f, 1f, 0f,
-            ))
-            v.setLayerType(android.view.View.LAYER_TYPE_HARDWARE, Paint().apply { colorFilter = android.graphics.ColorMatrixColorFilter(m) })
+        fun drawSmooth(v: android.view.View, c: Canvas, draw: (Canvas) -> Unit) {
+            val w = v.width
+            val h = v.height
+            if (w <= 0 || h <= 0) return
+            var bmp = buffers[v]
+            if (bmp == null || bmp.width != w || bmp.height != h) {
+                bmp = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+                buffers[v] = bmp
+            }
+            bmp!!.eraseColor(Color.WHITE)
+            draw(Canvas(bmp))
+            val t = lut(aaLevels())
+            val px = IntArray(w)
+            for (y in 0 until h) {
+                bmp.getPixels(px, 0, w, 0, y, w, 1)
+                for (x in 0 until w) {
+                    val q = px[x]
+                    if (q == -1 || q == -16777216) continue  // white, black
+                    px[x] = (0xFF shl 24) or (t[(q shr 16) and 0xFF] shl 16) or (t[(q shr 8) and 0xFF] shl 8) or t[q and 0xFF]
+                }
+                bmp.setPixels(px, 0, w, 0, y, w, 1)
+            }
+            c.drawBitmap(bmp, 0f, 0f, null)
         }
     }
 }

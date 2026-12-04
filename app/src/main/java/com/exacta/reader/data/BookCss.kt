@@ -136,6 +136,8 @@ object BookCss {
         // The weight stroke, carried by --USER__wordSpacing; the spacing itself stays normal.
         sb.append(each(":root[style*=\"--USER__wordSpacing\"] &"))
             .append(" { word-spacing: normal !important; -webkit-text-stroke: var(--USER__wordSpacing) currentColor; }")
+        // 5.1.3 Khử răng cưa: the page's greys snapped to the panel's levels (the filter is in [smoothing]).
+        sb.append("body { filter: url(#exacta-aa); }")
         // The fonts the reader added.
         for (font in userFonts()) {
             for ((file, style) in font.files) {
@@ -146,6 +148,24 @@ object BookCss {
         }
         return sb.append("</style>").toString()
     }
+
+    /**
+     * 5.1.3: the SVG filter behind Khử răng cưa, put at the top of every chapter's body: each colour channel to
+     * the nearest of the panel's grey levels (Nhẹ 4, Mạnh 16), in sRGB values. Changing the mode rebuilds the pages.
+     */
+    fun smoothing(): String {
+        val n = com.exacta.reader.ui.Ink.aaLevels()
+        // Discrete takes n bins of equal width; the bins centred on each level are what nearest-level means,
+        // so the table repeats the inner levels: 2n − 2 bins of half width.
+        val bins = buildList { for (i in 0 until n) { add(i); if (i in 1 until n - 1) add(i) } }
+            .joinToString(" ") { String.format(java.util.Locale.US, "%.4f", it / (n - 1f)) }
+        val f = "<feFuncR type=\"discrete\" tableValues=\"$bins\"/><feFuncG type=\"discrete\" tableValues=\"$bins\"/>" +
+            "<feFuncB type=\"discrete\" tableValues=\"$bins\"/>"
+        return "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0\" height=\"0\" style=\"position:absolute;width:0;height:0\" aria-hidden=\"true\">" +
+            "<filter id=\"exacta-aa\" color-interpolation-filters=\"sRGB\"><feComponentTransfer>$f</feComponentTransfer></filter></svg>"
+    }
+
+    private val BODY = Regex("<body[^>]*>", RegexOption.IGNORE_CASE)
 
     private fun isHtml(url: Url): Boolean {
         val path = url.path?.lowercase() ?: return false
@@ -161,7 +181,8 @@ object BookCss {
                 resource.map { bytes ->
                     val html = String(bytes, Charsets.UTF_8)
                     val at = html.indexOf("</head>", ignoreCase = true)
-                    val out = if (at >= 0) html.substring(0, at) + style() + html.substring(at) else style() + html
+                    var out = if (at >= 0) html.substring(0, at) + style() + html.substring(at) else style() + html
+                    BODY.find(out)?.let { m -> out = out.substring(0, m.range.last + 1) + smoothing() + out.substring(m.range.last + 1) }
                     Try.success(out.toByteArray(Charsets.UTF_8))
                 }
             }

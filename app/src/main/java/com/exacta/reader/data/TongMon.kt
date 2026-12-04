@@ -182,19 +182,84 @@ object TongMon {
     /** The line of the sect joined, or -1. */
     fun family() = if (joined()) SECTS[sect].family else -1
 
-    val RANKS = arrayOf("Ngoại môn", "Nội môn", "Chân truyền", "Trưởng lão", "Thái thượng trưởng lão")
-    val RANK_AT = intArrayOf(0, 300, 1_000, 2_500, 5_000)
-    /** The realm each rank asks besides the cống hiến (Trưởng lão: Nguyên Anh; Thái thượng: Hóa Thần). */
-    val RANK_REALM = intArrayOf(0, 0, 2, 3, 4)
-    val SALARY = longArrayOf(20, 40, 80, 150, 250)
-    /** 3.0.1: a rank also asks days in the sect: one stays long to rise. */
-    val RANK_DAYS = intArrayOf(0, 14, 60, 150, 300)
+    /**
+     * 5.2 Tông môn cửu giai: nine ranks. Each step up is won in a tranh cử (an election of seven days) once the
+     * cống hiến, the days in the sect and the realm it asks are there; Tông chủ is the last.
+     */
+    val RANKS = arrayOf("Ngoại môn", "Nội môn", "Hạch tâm", "Chân truyền", "Thánh tử", "Trưởng lão", "Đại trưởng lão", "Phó tông chủ", "Tông chủ")
+    const val TOP = 8
+    /** Cống hiến ever earned, to stand for each rank. */
+    val RANK_AT = intArrayOf(0, 200, 600, 1_200, 2_200, 3_500, 5_500, 8_000, 11_000)
+    /** The realm each rank asks (Hạch tâm Trúc Cơ, Chân truyền and Thánh tử Kim Đan, the elders Nguyên Anh, the heads Hóa Thần). */
+    val RANK_REALM = intArrayOf(0, 0, 1, 2, 2, 3, 3, 4, 4)
+    /** Days in the sect each rank asks: about two years to Tông chủ. */
+    val RANK_DAYS = intArrayOf(0, 14, 45, 90, 150, 240, 360, 540, 730)
+    /** Bổng lộc tuần (all three tasks done), linh thạch. */
+    val SALARY = longArrayOf(20, 40, 70, 100, 150, 220, 300, 400, 520)
     /** Bổng ngày: linh thạch each day of 10 minutes read, by rank; cống hiến adds 1 a 500 (10 at most). */
-    val DAILY = longArrayOf(1, 2, 4, 7, 12)
+    val DAILY = longArrayOf(1, 2, 3, 4, 6, 8, 10, 13, 16)
+    /** Bảo khố: what each rank takes off the price, %. */
+    val DISCOUNT = intArrayOf(0, 0, 0, 5, 5, 10, 10, 15, 20)
+    /** What each rank holds in the sect, for the hall. */
+    val RANK_NOTES = arrayOf(
+        "quét sân, gánh nước, đọc sách ở thiên điện",
+        "vào nội viện, có chỗ ngồi ở giảng đường",
+        "đệ tử hạt giống, Bảo khố giảm giá từ Chân truyền",
+        "được trưởng lão truyền thụ, Bảo khố −5%",
+        "người kế thừa của thế hệ, đứng đầu đệ tử",
+        "giữ một phong, Bảo khố −10%",
+        "ngồi ghế trên nghị sự điện",
+        "thay tông chủ điều hành, Bảo khố −15%",
+        "chủ một tông, Bảo khố −20%",
+    )
+    /** The Tàng Kinh floors 7 – 9 ask a rank. */
+    val FLOOR_RANK = intArrayOf(3, 5, 6)
     const val DAILY_MINUTES = 10
     const val BAN_DAYS = 30
     const val FINE_PERCENT = 30
     const val BETRAY_TAM_MA = 15
+
+    // --- Tranh cử ------------------------------------------------------------------------------------
+
+    /** The three roads of an election. */
+    const val P_CONG = 0
+    const val P_VO = 1
+    const val P_DUC = 2
+    val PATHS = arrayOf("Công lao", "Tỷ thí", "Nhân vọng")
+    val PATH_NOTES = arrayOf(
+        "lập đủ cống hiến trong bảy ngày: nhiệm vụ, bí cảnh, đọc trọn sách",
+        "chữ đọc trong bảy ngày vượt ứng viên đối thủ, người đọc như đạo hữu mà nhỉnh hơn",
+        "đọc đủ giờ đủ số ngày trong bảy ngày: đồng môn tin người bền bỉ",
+    )
+    const val ELECT_DAYS = 7
+    const val REST_DAYS = 7
+
+    /** 5.2: the sect's own art, Trấn tông bí truyền, by line: three tầng, each adds to the line's perks. */
+    val BI_TRUYEN = arrayOf("Vạn Quyển Quy Nguyên Kinh", "Bất Diệt Kim Thân Quyết", "Minh Tâm Kiến Tính Lục", "Nhất Kiếm Tuyệt Trần Kinh", "Bách Nghệ Thông Huyền Thư")
+    val BI_TRUYEN_TANG = arrayOf(
+        "mỗi tầng: Tàng Kinh rẻ thêm 5%, chữ tham ngộ +10%",
+        "mỗi tầng: thể phách +5%",
+        "mỗi tầng: tâm ma tăng chậm thêm 5%",
+        "mỗi tầng: đột phá +1%",
+        "mỗi tầng: dược linh +2 năm mỗi ngày, luyện đan +3%",
+    )
+    /** Each tầng: the rank it asks and its price in cống hiến. */
+    val BT_RANK = intArrayOf(1, 3, 5)
+    val BT_PRICE = intArrayOf(300, 800, 1_500)
+
+    // --- Tán tu --------------------------------------------------------------------------------------
+
+    /** 5.2: the free cultivator's own ways. */
+    val TAN_TU_PERKS = listOf(
+        "Tự lực: mỗi ngày đọc 10 phút nhận linh thạch (2 cộng một mỗi đại cảnh giới)",
+        "Phường thị: khoáng thạch, đan phù rẻ 15%",
+        "Cơ duyên: kỳ ngộ dễ gặp hơn 20%",
+        "Tự ngộ: chữ tham ngộ ngọc giản +10%",
+        "Không ràng buộc: không nhiệm vụ, không tranh cử, rời đi cũng chẳng ai truy",
+    )
+    const val TAN_TU_MARKET = 85
+    const val TAN_TU_LUCK = 120
+    const val TAN_TU_NGO = 110
 
     // --- The weekly tasks -----------------------------------------------------------------------------
 
@@ -245,6 +310,19 @@ object TongMon {
     var betrayals = 0
     val betrayed = ArrayList<Int>()
     var lastLeave = ""
+    // 5.2: the rank held, the election under way, the sect's own art, the tán tu.
+    var rankHeld = 0
+    var bid = -1               // the rank stood for, or -1
+    var bidPath = 0
+    var bidStart = -1L
+    var bidBase = 0L           // cống hiến total at the start (Công lao)
+    var bidGoal = 0L
+    var restUntil = -1L        // after a lost election
+    var lastElection = ""
+    var biTruyen = 0           // tầng learned, 0 – 3
+    var huntUntil = -1L        // a traitor hunted: no tán tu perks till then
+    var tanTuPaid = -1L
+    var tanTuTotal = 0L
     val lastTable = ArrayList<Pair<String, Long>>()
     var rng: Random = Random.Default
 
@@ -255,6 +333,8 @@ object TongMon {
         tasks.clear(); claimed.clear(); bonusClaimed = false; baseMade = 0; baseKyNgo = 0; baseBeQuan = 0
         rivalName = ""; rivalWords = 0.0; rivalDay = -1; ahead = false; quarter = -1; lastRank = 0; lastTable.clear()
         paidDay = -1; paidTotal = 0; banUntil = -1; betrayals = 0; betrayed.clear(); lastLeave = ""
+        rankHeld = 0; bid = -1; bidPath = 0; bidStart = -1; bidBase = 0; bidGoal = 0; restUntil = -1; lastElection = ""
+        biTruyen = 0; huntUntil = -1; tanTuPaid = -1; tanTuTotal = 0
     }
 
     fun joined() = sect >= 0
@@ -264,10 +344,128 @@ object TongMon {
     /** The perks of a line: the founding sect's index is the line's. */
     fun perk(line: Int) = joined() && SECTS[sect].family == line
 
-    fun rank(): Int {
-        var r = 0
-        for (i in RANK_AT.indices) if (gongsTotal >= RANK_AT[i] && Store.realmCap >= RANK_REALM[i] && daysIn() >= RANK_DAYS[i]) r = i
-        return r
+    fun rank(): Int = if (joined()) rankHeld.coerceIn(0, TOP) else 0
+
+    /** The perks' tầng of the sect's own art, for the line given (0 when not of that line). */
+    fun bt(line: Int) = if (perk(line)) biTruyen else 0
+
+    // --- Tranh cử ------------------------------------------------------------------------------------
+
+    /** What standing for the next rank still asks, as lines (empty: may stand). */
+    fun standNeeds(): List<String> {
+        if (!joined()) return listOf("Chưa vào tông")
+        val r = rank() + 1
+        if (r > TOP) return listOf("Đã là ${RANKS[TOP]}")
+        val out = ArrayList<String>()
+        if (gongsTotal < RANK_AT[r]) out.add("Cống hiến từng có ${RANK_AT[r]} (đang $gongsTotal)")
+        if (daysIn() < RANK_DAYS[r]) out.add("Ở tông ${RANK_DAYS[r]} ngày (đang ${daysIn()})")
+        if (Store.realmCap < RANK_REALM[r]) out.add("Cảnh giới ${Realm.baseName(RANK_REALM[r])}")
+        if (bid >= 0) out.add("Đang tranh cử ${RANKS[bid]}")
+        if (today() <= restUntil) out.add("Vừa thua, nghỉ tới hết ${restUntil - today() + 1} ngày nữa")
+        return out
+    }
+
+    fun canStand() = standNeeds().isEmpty()
+
+    /** The goal of a road for the rank `target`, fixed when the election opens. */
+    fun goalOf(path: Int, target: Int = rank() + 1): Long = when (path) {
+        P_CONG -> 40L + 25L * target
+        P_VO -> (pace(today() - 1) * ELECT_DAYS * (1.0 + 0.05 * target)).toLong()
+        else -> minOf(ELECT_DAYS, 3 + (target + 1) / 2).toLong()
+    }
+
+    /** Nhân vọng: the minutes a day must reach to count. */
+    fun ducMinutes(target: Int = bid) = 20 + 5 * target.coerceAtLeast(1)
+
+    fun bidEnd() = bidStart + ELECT_DAYS - 1
+
+    /** How far the election has come on its road. */
+    fun bidScore(): Long {
+        if (bid < 0) return 0
+        val end = minOf(today(), bidEnd())
+        return when (bidPath) {
+            P_CONG -> gongsTotal - bidBase
+            P_VO -> Store.wordsBetween(bidStart, end)
+            else -> (bidStart..end).count { Store.minutes(it) >= ducMinutes() }.toLong()
+        }
+    }
+
+    /** Stands for the next rank on a road. */
+    fun stand(path: Int): Boolean {
+        if (!canStand() || path !in 0..2) return false
+        bid = rank() + 1
+        bidPath = path
+        bidStart = today()
+        bidBase = gongsTotal.toLong()
+        bidGoal = goalOf(path, bid)
+        Store.note("Ghi danh tranh cử ${RANKS[bid]} theo đường ${PATHS[path]}")
+        Store.touch()
+        return true
+    }
+
+    /** Withdraws: no loss but the days of rest. */
+    fun withdraw(): Boolean {
+        if (bid < 0) return false
+        lastElection = "Rút khỏi tranh cử ${RANKS[bid]}"
+        Store.note(lastElection)
+        bid = -1
+        restUntil = today() + REST_DAYS - 1
+        Store.touch()
+        return true
+    }
+
+    /** Ends an election when its goal is met (at once) or its seven days are over. */
+    private fun tickElection() {
+        if (bid < 0) return
+        val score = bidScore()
+        val won = score >= bidGoal
+        if (!won && today() <= bidEnd()) return
+        val target = bid
+        bid = -1
+        if (won) {
+            rankHeld = target
+            val prize = SALARY[target] * 2
+            Store.gainLinhThach(prize)
+            lastElection = "Đắc cử ${RANKS[target]} của ${SECTS[sect].name} (đường ${PATHS[bidPath]}), thưởng $prize linh thạch"
+            Store.note(lastElection)
+            Store.fortune(com.exacta.reader.game.KyNgo.T_DAIBI)
+        } else {
+            restUntil = today() + REST_DAYS - 1
+            lastElection = "Thua tranh cử ${RANKS[target]}: $score/$bidGoal; nghỉ $REST_DAYS ngày rồi ghi danh lại"
+            Store.note(lastElection)
+        }
+        Store.touch()
+    }
+
+    // --- Bí truyền -----------------------------------------------------------------------------------
+
+    fun btPrice() = BT_PRICE.getOrElse(biTruyen) { 0 }
+    fun canLearnBt() = joined() && biTruyen < 3 && rank() >= BT_RANK[biTruyen] && gongs >= btPrice()
+
+    fun learnBt(): Boolean {
+        if (!canLearnBt()) return false
+        gongs -= btPrice()
+        biTruyen++
+        Store.note("Lĩnh ngộ ${BI_TRUYEN[family()]} tầng $biTruyen")
+        Store.touch()
+        return true
+    }
+
+    // --- Tán tu --------------------------------------------------------------------------------------
+
+    /** The free cultivator's perks hold: not in a sect, not hunted for a betrayal. */
+    fun tanTu() = !joined() && today() > huntUntil
+    fun hunted() = !joined() && today() <= huntUntil
+    fun tanTuStipend(): Long = 2L + Store.realmCap
+    fun marketPrice(p: Long) = if (tanTu()) p * TAN_TU_MARKET / 100 else p
+
+    private fun payTanTu() {
+        val t = today()
+        if (!tanTu() || tanTuPaid >= t || Store.minutes(t) < DAILY_MINUTES) return
+        tanTuPaid = t
+        val n = tanTuStipend()
+        tanTuTotal += n
+        Store.gainLinhThach(n)
     }
 
     fun rankName() = if (joined()) RANKS[rank()] else "Tán tu"
@@ -292,6 +490,7 @@ object TongMon {
         if (!check && !DaoPhap.awakened()) return false
         sect = s
         joinDay = today()
+        rankHeld = 0; bid = -1; restUntil = -1; biTruyen = 0; lastElection = ""
         week = -1
         rollWeek()
         val r = Random(joinDay * 31 + s)
@@ -453,12 +652,18 @@ object TongMon {
             Ware("Khoáng thạch Địa phẩm", "Vào túi, rồi tự vào lò", 150, 1),
             Ware("Khoáng thạch Thiên phẩm", "Vào túi, rồi tự vào lò", 400, 2),
             Ware("Nâng linh mạch một giai", "Linh mạch động phủ lên một giai", ((DongPhu.upgradePrice() / 5).toInt()).coerceAtLeast(40), 1),
+            Ware("Đổi linh thạch", "120 linh thạch từ khố của tông", 50, 0),
+            Ware("Khoáng thạch Thánh phẩm", "Vào túi, rồi tự vào lò", 900, 5),
+            Ware("Đan phương thượng phẩm", "Hai đan phương chưa biết", 180, 3),
         )
     }
 
+    /** A ware's price after the rank's discount. */
+    fun priceOf(w: Ware) = w.price * (100 - DISCOUNT[rank()]) / 100
+
     fun canBuy(i: Int): Boolean {
         val w = wares().getOrNull(i) ?: return false
-        if (!joined() || rank() < w.minRank || gongs < w.price) return false
+        if (!joined() || rank() < w.minRank || gongs < priceOf(w)) return false
         return i != 7 || DongPhu.giai < 9
     }
 
@@ -485,12 +690,17 @@ object TongMon {
             4 -> (1..3).joinToString(", ") { DongPhu.dropSeed(rng) }
             5 -> { Store.bag[2]++; Store.fillForge(); "khoáng thạch ${Treasure.TIER_NAMES[2]}" }
             6 -> { Store.bag[3]++; Store.fillForge(); "khoáng thạch ${Treasure.TIER_NAMES[3]}" }
+            8 -> { Store.gainLinhThach(120); "120 linh thạch" }
+            9 -> { Store.bag[4]++; Store.fillForge(); "khoáng thạch ${Treasure.TIER_NAMES[4]}" }
+            10 -> DanDao.RECIPES.indices.filter { it !in DongPhu.known }.shuffled(rng).take(2).takeIf { it.isNotEmpty() }?.let { ids ->
+                ids.forEach { DongPhu.learn(it) }; "đan phương " + ids.joinToString(", ") { DanDao.RECIPES[it].name }
+            } ?: return null
             else -> {
                 DongPhu.giai++
                 "linh mạch ${DongPhu.giaiName()}"
             }
         }
-        gongs -= w.price
+        gongs -= priceOf(w)
         Store.note("Bảo khố tông môn: $text")
         Store.touch()
         return text
@@ -510,8 +720,12 @@ object TongMon {
         Store.gainLinhThach(n)
     }
 
-    /** The fine of leaving: 30% of the linh thạch held. */
-    fun fine(): Long = Store.linhThach * FINE_PERCENT / 100
+    /** 5.2: what leaving costs grows with the rank held: the fine, the tâm ma, the ban, the hunt. */
+    fun finePercent() = (FINE_PERCENT + 5 * rank()).coerceAtMost(70)
+    fun fine(): Long = Store.linhThach * finePercent() / 100
+    fun leaveTamMa() = BETRAY_TAM_MA + 3 * rank()
+    fun banDays() = BAN_DAYS + 10 * rank()
+    fun huntDays() = 7 * (rank() + 1)
 
     /**
      * Phản tông: the cultivator leaves the sect. The cống hiến is struck off, the sect takes 30% of the
@@ -522,14 +736,21 @@ object TongMon {
         if (!joined()) return false
         val name = SECTS[sect].name
         val f = fine()
+        val tm = leaveTamMa()
+        val ban = banDays()
+        val hunt = huntDays()
+        val was = RANKS[rank()]
         Store.linhThach -= f
-        TuLuyen.stir(BETRAY_TAM_MA)
+        TuLuyen.stir(tm)
         betrayed.add(sect)
         betrayals++
-        banUntil = today() + BAN_DAYS
+        banUntil = today() + ban
+        huntUntil = today() + hunt
         sect = -1; joinDay = -1; gongs = 0; gongsTotal = 0; week = -1; tasks.clear(); claimed.clear(); bonusClaimed = false
         rivalName = ""; rivalWords = 0.0
-        lastLeave = "Phản xuất $name: mất cống hiến, nộp $f linh thạch, tâm ma +$BETRAY_TAM_MA, $BAN_DAYS ngày không tông nào nhận"
+        rankHeld = 0; bid = -1; biTruyen = 0
+        lastLeave = "Phản xuất $name (đang là $was): mất cống hiến, chức vụ, bí truyền; nộp $f linh thạch, tâm ma +$tm, " +
+            "$ban ngày không tông nào nhận, bị truy nã $hunt ngày"
         Store.note(lastLeave)
         Store.touch()
         return true
@@ -538,11 +759,13 @@ object TongMon {
     // --- Each day, and saving ---------------------------------------------------------------------
 
     fun check() {
-        if (!started || !joined()) return
+        if (!started) return
+        if (!joined()) { payTanTu(); return }
         pay()
         rollWeek()
         tickRival()
         holdContest()
+        tickElection()
     }
 
     fun onFinish() = gain(20, "Đọc trọn một cuốn")
@@ -563,6 +786,9 @@ object TongMon {
         put("paidDay", paidDay); put("paid", paidTotal); put("ban", banUntil); put("betrayals", betrayals)
         put("betrayed", JSONArray().apply { betrayed.forEach { put(it) } }); put("leave", lastLeave)
         put("table", JSONArray().apply { lastTable.forEach { put(JSONArray().put(it.first).put(it.second)) } })
+        put("rank9", rankHeld); put("bid", bid); put("bidPath", bidPath); put("bidStart", bidStart); put("bidBase", bidBase)
+        put("bidGoal", bidGoal); put("rest", restUntil); put("election", lastElection); put("biTruyen", biTruyen)
+        put("hunt", huntUntil); put("tanTuPaid", tanTuPaid); put("tanTuTotal", tanTuTotal)
     }
 
     fun read(o: JSONObject) {
@@ -582,5 +808,22 @@ object TongMon {
         o.optJSONArray("betrayed")?.let { a -> for (i in 0 until a.length()) betrayed.add(a.getInt(i)) }
         lastLeave = o.optString("leave")
         o.optJSONArray("table")?.let { a -> for (i in 0 until a.length()) a.getJSONArray(i).let { lastTable.add(it.getString(0) to it.getLong(1)) } }
+        // 5.2: the rank is held now; a save from before is given the rank its old rules made, on the new ladder.
+        rankHeld = if (o.has("rank9")) o.optInt("rank9").coerceIn(0, TOP) else if (joined()) OLD_TO_NEW[oldRank()] else 0
+        bid = o.optInt("bid", -1).takeIf { it in 1..TOP } ?: -1; bidPath = o.optInt("bidPath").coerceIn(0, 2)
+        bidStart = o.optLong("bidStart", -1); bidBase = o.optLong("bidBase"); bidGoal = o.optLong("bidGoal")
+        restUntil = o.optLong("rest", -1); lastElection = o.optString("election"); biTruyen = o.optInt("biTruyen").coerceIn(0, 3)
+        huntUntil = o.optLong("hunt", -1); tanTuPaid = o.optLong("tanTuPaid", -1); tanTuTotal = o.optLong("tanTuTotal")
+    }
+
+    /** The five ranks before 5.2 (cống hiến, realm, days), and where each stands on the nine. */
+    private val OLD_TO_NEW = intArrayOf(0, 1, 3, 5, 6)
+    private fun oldRank(): Int {
+        val at = intArrayOf(0, 300, 1_000, 2_500, 5_000)
+        val realm = intArrayOf(0, 0, 2, 3, 4)
+        val days = intArrayOf(0, 14, 60, 150, 300)
+        var r = 0
+        for (i in at.indices) if (gongsTotal >= at[i] && Store.realmCap >= realm[i] && daysIn() >= days[i]) r = i
+        return r
     }
 }

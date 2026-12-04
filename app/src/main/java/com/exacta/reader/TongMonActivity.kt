@@ -15,11 +15,15 @@ import com.exacta.reader.ui.Ink
 import com.exacta.reader.ui.TabActivity
 import java.time.LocalDate
 
-/** 2.3 Tông môn, in tabs: the sect (or the five to choose from), the weekly tasks, the Bảo khố, the đại bỉ. */
+/**
+ * 2.3 Tông môn, in tabs. 5.2: inside a sect the screen is the sect itself: Đại điện (the sect and one's place in it),
+ * Tranh cử (the nine ranks and the election), Nhiệm vụ, Bảo khố, Bí truyền (the sect's own art), Đại bỉ. Outside,
+ * the sects that would take the cultivator, and the tán tu's own ways.
+ */
 class TongMonActivity : TabActivity() {
-    override fun title() = "Tông Môn"
-    override fun right() = if (TongMon.joined()) "${TongMon.gongs} cống hiến" else "Tán tu"
-    override fun tabs() = if (TongMon.joined()) listOf("Tông môn", "Nhiệm vụ", "Bảo khố", "Đại bỉ") else listOf("Tông môn")
+    override fun title() = if (TongMon.joined()) TongMon.SECTS[TongMon.sect].name else "Tông Môn"
+    override fun right() = if (TongMon.joined()) "${TongMon.RANKS[TongMon.rank()]} · ${TongMon.gongs} cống hiến" else if (TongMon.hunted()) "Phản đồ" else "Tán tu"
+    override fun tabs() = if (TongMon.joined()) listOf("Đại điện", "Tranh cử", "Nhiệm vụ", "Bảo khố", "Bí truyền", "Đại bỉ") else listOf("Tông môn", "Tán tu")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Store.checkRealm()
@@ -27,11 +31,13 @@ class TongMonActivity : TabActivity() {
     }
 
     override fun content(c: Canvas, k: Ink, area: RectF, tab: Int, page: Int, hits: Hits): Int {
-        if (!TongMon.joined()) return choose(c, k, area, hits)
+        if (!TongMon.joined()) return if (tab == 0) choose(c, k, area, hits) else tanTu(c, k, area)
         return when (tab) {
             0 -> sect(c, k, area, hits)
-            1 -> tasks(c, k, area, hits)
-            2 -> vault(c, k, area, page, hits)
+            1 -> election(c, k, area, page, hits)
+            2 -> tasks(c, k, area, hits)
+            3 -> vault(c, k, area, page, hits)
+            4 -> biTruyen(c, k, area, hits)
             else -> contest(c, k, area)
         }
     }
@@ -114,7 +120,8 @@ class TongMonActivity : TabActivity() {
         val d = AlertDialog.Builder(this)
             .setTitle("Bái nhập ${s.name}?")
             .setMessage("${s.text}\n\nĐường tu: ${s.way}. Ưu đãi: ${s.perk}.\n\nTông đòi:\n$asks\n\n" +
-                "Ở lâu thì lên chức, mỗi ngày đọc nhận bổng linh thạch theo chức và cống hiến. Bỏ tông là phản tông: mất cống hiến, nộp phạt linh thạch, tâm ma tăng, ${TongMon.BAN_DAYS} ngày không tông nào nhận.")
+                "Trong tông có chín bậc, từ Ngoại môn tới Tông chủ, lên bậc bằng tranh cử; có Bảo khố, bí truyền của tông, bổng ngày và bổng tuần. " +
+                "Vào tông thì mất ưu đãi tán tu. Bỏ tông là phản tông: mất hết, bị phạt, chức càng cao phạt càng nặng.")
         if (TongMon.canJoin()) d.setPositiveButton("Bái nhập") { _, _ ->
             if (TongMon.join(i)) toast("Đã bái nhập ${s.name}")
             refresh()
@@ -138,19 +145,21 @@ class TongMonActivity : TabActivity() {
         val tx = head.left + 2 * pad + 64 * u
         val tw = head.right - pad - tx
         k.text(c, k.fit(s.name, tw, k.ui12Bold), tx, head.top + pad, k.ui12Bold)
-        k.text(c, k.fit("${TongMon.RANKS[rank]} · ${s.way} · nhập môn ${date(TongMon.joinDay)}", tw, sb), tx, head.top + pad + k.lineH(k.ui12Bold) + 4 * u, sb)
+        k.text(c, k.fit("${TongMon.RANKS[rank]} · ${s.way} · nhập môn ${date(TongMon.joinDay)} · ${TongMon.daysIn()} ngày", tw, sb), tx, head.top + pad + k.lineH(k.ui12Bold) + 4 * u, sb)
         para(c, k, "Ưu đãi: ${s.perk}", head.left + pad, head.top + pad + 64 * u + 10 * u, head.width() - 2 * pad, small, 3)
         var y = head.bottom + 16 * u
 
         y = k.section(c, a.left, y, a.width(), "CỐNG HIẾN VÀ THÂN PHẬN")
         k.pair(c, "Cống hiến đang có", "${TongMon.gongs}", a.left, y, a.width()); y += sl + 6 * u
         k.pair(c, "Cống hiến đã nhận", "${TongMon.gongsTotal}", a.left, y, a.width()); y += sl + 6 * u
-        val next = if (rank < 4) {
-            val realm = TongMon.RANK_REALM[rank + 1]
-            val days = TongMon.RANK_DAYS[rank + 1]
-            "${TongMon.RANK_AT[rank + 1]} cống hiến · ${minOf(TongMon.daysIn(), days)}/$days ngày" + if (realm > 0) " · ${Realm.baseName(realm)}" else ""
-        } else "Đã là bậc cao nhất"
-        k.pair(c, if (rank < 4) "Lên ${TongMon.RANKS[rank + 1]}" else "Chức vụ", next, a.left, y, a.width()); y += sl + 6 * u
+        val next = when {
+            rank >= TongMon.TOP -> "Đã là ${TongMon.RANKS[TongMon.TOP]}"
+            TongMon.bid >= 0 -> "Đang tranh cử · ${TongMon.PATHS[TongMon.bidPath]}"
+            TongMon.canStand() -> "Ghi danh được: thẻ Tranh cử"
+            else -> TongMon.standNeeds().first()
+        }
+        k.pair(c, if (rank < TongMon.TOP) "Lên ${TongMon.RANKS[rank + 1]}" else "Chức vụ", next, a.left, y, a.width()); y += sl + 6 * u
+        k.pair(c, "Bảo khố giảm giá theo chức", "${TongMon.DISCOUNT[rank]}%", a.left, y, a.width()); y += sl + 6 * u
         k.pair(c, "Bổng ngày (đọc từ ${TongMon.DAILY_MINUTES} phút)", "${TongMon.stipend()} linh thạch · đã nhận ${TongMon.paidTotal}", a.left, y, a.width()); y += sl + 6 * u
         k.pair(c, "Bổng lộc tuần (xong cả ba nhiệm vụ)", "${TongMon.SALARY[rank]} linh thạch", a.left, y, a.width()); y += sl + 16 * u
 
@@ -179,9 +188,10 @@ class TongMonActivity : TabActivity() {
         val s = TongMon.SECTS[TongMon.sect]
         AlertDialog.Builder(this)
             .setTitle("Phản xuất ${s.name}?")
-            .setMessage("Phản đồ phải trả giá:\n• mất toàn bộ ${TongMon.gongsTotal} cống hiến và chức ${TongMon.RANKS[TongMon.rank()]}\n" +
-                "• tông truy thu ${TongMon.FINE_PERCENT}% linh thạch: ${TongMon.fine()} linh thạch\n• tâm ma +${TongMon.BETRAY_TAM_MA}\n" +
-                "• ${TongMon.BAN_DAYS} ngày không tông nào nhận; ${s.name} không bao giờ nhận lại\n• ác nghiệp: nghiệp lực −10")
+            .setMessage("Phản đồ phải trả giá, chức càng cao càng nặng:\n• mất toàn bộ ${TongMon.gongsTotal} cống hiến, chức ${TongMon.RANKS[TongMon.rank()]} và bí truyền\n" +
+                "• tông truy thu ${TongMon.finePercent()}% linh thạch: ${TongMon.fine()} linh thạch\n• tâm ma +${TongMon.leaveTamMa()}\n" +
+                "• ${TongMon.banDays()} ngày không tông nào nhận; ${s.name} không bao giờ nhận lại\n" +
+                "• bị truy nã ${TongMon.huntDays()} ngày: chưa được hưởng ưu đãi tán tu\n• ác nghiệp: nghiệp lực −10")
             .setPositiveButton("Phản tông") { _, _ ->
                 if (TongMon.leave()) toast("Đã rời ${s.name}")
                 selectTab(0)
@@ -244,13 +254,13 @@ class TongMonActivity : TabActivity() {
         val u = k.u
         val small = k.small
         var y = k.section(c, a.left, a.top, a.width(), "BẢO KHỐ · ${TongMon.gongs} CỐNG HIẾN")
-        y = para(c, k, "Đổi cống hiến lấy ngọc giản, đan phương, khoáng thạch, linh mạch. Món cao cần thân phận cao.", a.left, y, a.width(), small, 2) + 10 * u
+        y = para(c, k, "Đổi cống hiến lấy ngọc giản, đan phương, khoáng thạch, linh mạch, linh thạch. Món cao cần thân phận cao; chức cao được giảm giá (${TongMon.DISCOUNT[TongMon.rank()]}%).", a.left, y, a.width(), small, 2) + 10 * u
         val wares = TongMon.wares()
         val h = 24 * u + k.lineH(k.ui10Bold) + 2 * u + k.lineH(small)
         val per = ((a.bottom - y) / (h + 8 * u)).toInt().coerceAtLeast(1)
         for ((j, w) in wares.withIndex().drop(page * per).take(per)) {
             val rankOk = TongMon.rank() >= w.minRank
-            val btn = if (!rankOk) "Cần ${TongMon.RANKS[w.minRank].lowercase()}" else "Đổi · ${w.price}"
+            val btn = if (!rankOk) "Cần ${TongMon.RANKS[w.minRank].lowercase()}" else "Đổi · ${TongMon.priceOf(w)}"
             row(c, k, RectF(a.left, y, a.right, y + h), w.name, "", listOf(w.text), btn, TongMon.canBuy(j), hits) {
                 val text = TongMon.buy(j)
                 toast(text?.let { "Nhận $it" } ?: "Không đổi được lúc này")
@@ -259,6 +269,146 @@ class TongMonActivity : TabActivity() {
             y += h + 8 * u
         }
         return (wares.size + per - 1) / per
+    }
+
+    // --- Tranh cử -------------------------------------------------------------------------------------------
+
+    private fun election(c: Canvas, k: Ink, a: RectF, page: Int, hits: Hits): Int {
+        if (page == 1) return ladder(c, k, a)
+        val u = k.u
+        val small = k.small
+        val sb = k.smallBold
+        val sl = k.lineH(small)
+        val rank = TongMon.rank()
+        var y = k.section(c, a.left, a.top, a.width(), "TRANH CỬ · ĐANG LÀ ${TongMon.RANKS[rank].uppercase()}")
+        y = para(c, k, "Mỗi bậc phải tranh mới có. Đủ cống hiến, đủ ngày ở tông, đủ cảnh giới thì ghi danh, chọn một trong ba đường; " +
+            "kỳ tranh cử bảy ngày, đạt mục tiêu là đắc cử ngay. Thua thì nghỉ ${TongMon.REST_DAYS} ngày. Trang sau: chín bậc của tông.", a.left, y, a.width(), small, 4) + 12 * u
+        when {
+            rank >= TongMon.TOP -> {
+                y = k.section(c, a.left, y, a.width(), "TÔNG CHỦ")
+                y = para(c, k, "Đạo hữu đã đứng đầu ${TongMon.SECTS[TongMon.sect].name}: Bảo khố −${TongMon.DISCOUNT[rank]}%, bổng ngày ${TongMon.stipend()}, bổng tuần ${TongMon.SALARY[rank]} linh thạch.", a.left, y, a.width(), small, 3)
+            }
+            TongMon.bid >= 0 -> {
+                val target = TongMon.bid
+                y = k.section(c, a.left, y, a.width(), "TRANH ${TongMon.RANKS[target].uppercase()} · ĐƯỜNG ${TongMon.PATHS[TongMon.bidPath].uppercase()}")
+                y = para(c, k, TongMon.PATH_NOTES[TongMon.bidPath].replaceFirstChar { it.uppercase() } + ".", a.left, y, a.width(), small, 2) + 8 * u
+                val score = TongMon.bidScore()
+                val goal = TongMon.bidGoal
+                val shown = when (TongMon.bidPath) {
+                    TongMon.P_CONG -> "$score / $goal cống hiến"
+                    TongMon.P_VO -> "${Realm.van(score)} / ${Realm.van(goal)} vạn chữ"
+                    else -> "$score / $goal ngày từ ${TongMon.ducMinutes()} phút"
+                }
+                k.pair(c, "Tới hôm nay", shown, a.left, y, a.width(), sb, sb); y += sl + 4 * u
+                k.meter(c, a.left, y, a.width(), (score.toFloat() / goal.coerceAtLeast(1)).coerceIn(0f, 1f)); y += 26 * u
+                k.pair(c, "Kỳ tranh cử", "${date(TongMon.bidStart)} – ${date(TongMon.bidEnd())} · còn ${(TongMon.bidEnd() - Store.today() + 1).coerceAtLeast(0)} ngày", a.left, y, a.width()); y += sl + 12 * u
+                val b = RectF(a.left, a.bottom - 50 * u, a.right, a.bottom)
+                k.button(c, b, "Rút lui (nghỉ ${TongMon.REST_DAYS} ngày)", sb)
+                hits.add(b) {
+                    AlertDialog.Builder(this).setTitle("Rút khỏi tranh cử?").setMessage("Không mất gì, nhưng ${TongMon.REST_DAYS} ngày sau mới ghi danh lại được.")
+                        .setPositiveButton("Rút lui") { _, _ -> TongMon.withdraw(); refresh() }.setNegativeButton("Tranh tiếp", null).show()
+                }
+            }
+            TongMon.canStand() -> {
+                val target = rank + 1
+                y = k.section(c, a.left, y, a.width(), "GHI DANH TRANH ${TongMon.RANKS[target].uppercase()}")
+                val h = 2 * 14 * u + k.lineH(k.ui10Bold) + 3 * sl + 6 * u
+                for (p in 0..2) {
+                    val goal = TongMon.goalOf(p, target)
+                    val goalText = when (p) {
+                        TongMon.P_CONG -> "Mục tiêu: $goal cống hiến trong 7 ngày"
+                        TongMon.P_VO -> "Mục tiêu: ${Realm.van(goal)} vạn chữ trong 7 ngày"
+                        else -> "Mục tiêu: $goal ngày đọc từ ${TongMon.ducMinutes(target)} phút trong 7 ngày"
+                    }
+                    row(c, k, RectF(a.left, y, a.right, y + h), "Đường ${TongMon.PATHS[p]}", "", listOf(goalText, TongMon.PATH_NOTES[p]), "Ghi danh", true, hits) {
+                        if (TongMon.stand(p)) toast("Đã ghi danh tranh ${TongMon.RANKS[target]}")
+                        refresh()
+                    }
+                    y += h + 8 * u
+                }
+            }
+            else -> {
+                y = k.section(c, a.left, y, a.width(), "TỚI ${TongMon.RANKS[rank + 1].uppercase()} CÒN THIẾU")
+                for (l in TongMon.standNeeds()) { k.text(c, k.fit("• $l", a.width(), small), a.left, y, small); y += sl + 4 * u }
+            }
+        }
+        if (TongMon.lastElection.isNotEmpty() && TongMon.bid < 0) {
+            y += 10 * u
+            para(c, k, "Lần trước: ${TongMon.lastElection}.", a.left, y, a.width(), small, 2)
+        }
+        return 2
+    }
+
+    /** The nine ranks, the one held marked. */
+    private fun ladder(c: Canvas, k: Ink, a: RectF): Int {
+        val u = k.u
+        val small = k.small
+        val sb = k.smallBold
+        val sl = k.lineH(small)
+        val rank = TongMon.rank()
+        var y = k.section(c, a.left, a.top, a.width(), "CỬU GIAI TÔNG MÔN")
+        val h = ((a.bottom - y) / TongMon.RANKS.size).coerceAtMost(2 * sl + 16 * u)
+        for (i in TongMon.RANKS.indices) {
+            val r = RectF(a.left, y, a.right, y + h - 6 * u)
+            if (i == rank) k.card(c, r, selected = true)
+            val p = if (i == rank) sb else small
+            val asks = if (i == 0) "khi bái nhập" else "${TongMon.RANK_AT[i]} cống hiến · ${TongMon.RANK_DAYS[i]} ngày" +
+                if (TongMon.RANK_REALM[i] > 0) " · ${Realm.baseName(TongMon.RANK_REALM[i])}" else ""
+            k.pair(c, "${i + 1}. ${TongMon.RANKS[i]}", asks, a.left + 10 * u, y + 4 * u, a.width() - 20 * u, p, p)
+            k.text(c, k.fit(TongMon.RANK_NOTES[i], a.width() - 40 * u, small), a.left + 30 * u, y + 4 * u + sl, small)
+            y += h
+        }
+        return 2
+    }
+
+    // --- Bí truyền ------------------------------------------------------------------------------------------
+
+    private fun biTruyen(c: Canvas, k: Ink, a: RectF, hits: Hits): Int {
+        val u = k.u
+        val small = k.small
+        val sl = k.lineH(small)
+        val line = TongMon.family()
+        var y = k.section(c, a.left, a.top, a.width(), "TRẤN TÔNG BÍ TRUYỀN · TẦNG ${TongMon.biTruyen}/3")
+        y = para(c, k, "${TongMon.BI_TRUYEN[line]}: công pháp chỉ đệ tử ${TongMon.WAYS[line].lowercase()} mới được học, chồng lên ưu đãi của tông " +
+            "(${TongMon.BI_TRUYEN_TANG[line]}). Mỗi tầng cần một chức vụ và cống hiến; phản tông là mất cả.", a.left, y, a.width(), small, 4) + 12 * u
+        val h = 2 * 14 * u + k.lineH(k.ui10Bold) + sl + 4 * u
+        for (t in 0 until 3) {
+            val learned = TongMon.biTruyen > t
+            val now = TongMon.biTruyen == t
+            val btn = when {
+                learned -> "Đã lĩnh ngộ"
+                !now -> "Học tầng trước"
+                TongMon.rank() < TongMon.BT_RANK[t] -> "Cần ${TongMon.RANKS[TongMon.BT_RANK[t]].lowercase()}"
+                else -> "Học · ${TongMon.BT_PRICE[t]}"
+            }
+            row(c, k, RectF(a.left, y, a.right, y + h), "Tầng ${t + 1}", if (learned) "đã học" else "",
+                listOf("Từ ${TongMon.RANKS[TongMon.BT_RANK[t]]} · ${TongMon.BT_PRICE[t]} cống hiến"), btn, now && TongMon.canLearnBt(), hits) {
+                if (TongMon.learnBt()) toast("Lĩnh ngộ ${TongMon.BI_TRUYEN[line]} tầng ${TongMon.biTruyen}")
+                refresh()
+            }
+            y += h + 8 * u
+        }
+        return 1
+    }
+
+    // --- Tán tu ---------------------------------------------------------------------------------------------
+
+    private fun tanTu(c: Canvas, k: Ink, a: RectF): Int {
+        val u = k.u
+        val small = k.small
+        val sb = k.smallBold
+        val sl = k.lineH(small)
+        var y = k.section(c, a.left, a.top, a.width(), if (TongMon.hunted()) "PHẢN ĐỒ BỊ TRUY NÃ" else "ĐƯỜNG CỦA TÁN TU")
+        y = para(c, k, if (TongMon.hunted()) "Tông cũ còn truy nã tới ${date(TongMon.huntUntil)}: chưa hưởng được ưu đãi nào của tán tu." else
+            "Không thầy, không tông, không nhiệm vụ, không tranh cử: tán tu tự đi đường mình, và có những cái lợi riêng.", a.left, y, a.width(), small, 3) + 12 * u
+        for (p in TongMon.TAN_TU_PERKS) {
+            for (l in k.wrap("• $p", a.width(), small, 2)) { k.text(c, l, a.left, y, small); y += sl }
+            y += 6 * u
+        }
+        y += 10 * u
+        k.pair(c, "Linh thạch tự lực mỗi ngày", "${TongMon.tanTuStipend()} · đã nhận ${TongMon.tanTuTotal}", a.left, y, a.width(), sb, sb); y += sl + 6 * u
+        k.pair(c, "Đổi lại", "không Bảo khố, bí truyền, Tàng Kinh từ tầng 4", a.left, y, a.width())
+        return 1
     }
 
     // --- Đại bỉ ---------------------------------------------------------------------------------------------

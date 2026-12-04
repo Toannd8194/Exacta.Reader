@@ -2,6 +2,17 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.1.2 · Tứ Phẩm Nhu Phong
+
+5.1.1 hết răng cưa nhưng chữ chưa mịn bằng trình đọc mặc định. Nay khử răng cưa có bốn mức để tự chọn theo mắt.
+
+- **Khử răng cưa** bốn mức: **Tắt** (không viền xám, như Sắc của 5.1.1), **Nhẹ**, **Vừa** (mặc định), **Mượt** (khử răng
+  cưa đầy đủ như trình đọc thường). Mức càng cao càng giữ nhiều viền xám quanh nét: mịn hơn, nhưng nếu máy hiển thị app ở
+  chế độ nhanh thì viền xám dễ bị rải chấm thành răng cưa.
+- Chọn ngay khi đọc: chạm giữa trang › thẻ **Chữ** › dòng **Răng cưa**, đổi là thấy liền. Cũng có ở Cài đặt › Giao diện ›
+  Khử răng cưa. Mức Tắt vẽ chữ giao diện không viền xám; các mức khác vẽ có viền.
+- versionCode 912.
+
 ## Bản 5.1.1 · Thanh Văn Vô Xỉ
 
 Sửa chữ răng cưa của 5.1. Ảnh chụp trên máy cho thấy quanh nét chữ của app có răng cưa đều đặn: viền xám khử răng cưa bị

@@ -359,7 +359,7 @@ class PhapBaoActivity : TabActivity() {
         val ic = minOf(cw - 24 * u, 48 * u)
         for (t in 0 until Treasure.TIERS) {
             val x = a.left + t * (cw + 10 * u)
-            val price = Store.ORE_PRICES[t]
+            val price = Store.orePrice(t)
             val cell = RectF(x, y, x + cw, y + ic + 2 * sl + 10 * u)
             k.ore(c, t, 0, x + (cw - ic) / 2, y, ic, alpha = if (Store.linhThach >= price) 255 else 70)
             k.centered(c, Treasure.TIER_NAMES[t].removeSuffix(" phẩm"), x - 4 * u, cw + 8 * u, y + ic + 2 * u, small)
@@ -376,7 +376,7 @@ class PhapBaoActivity : TabActivity() {
         val ih = ((a.bottom - y - (rows - 1) * gap) / rows).coerceAtMost(90 * u)
         for (i in 0 until Treasure.ITEMS) {
             val r = RectF(a.left + (i % cols) * (iw + gap), y + (i / cols) * (ih + gap), a.left + (i % cols) * (iw + gap) + iw, y + (i / cols) * (ih + gap) + ih)
-            val price = Store.ITEM_PRICES[i]
+            val price = Store.itemPrice(i)
             val afford = Store.linhThach >= price
             k.card(c, r)
             val pic = minOf(ih - 14 * u, 60 * u)

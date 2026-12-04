@@ -248,7 +248,7 @@ object Store {
     var homeStyle = 0           // see HomeView.STYLES
     var showHeader = true       // the book's title above the page
     var showNotices = true      // the cultivation's lines in the footer
-    var khuRang = 2             // 5.1.2 Khử răng cưa: 0 Tắt, 1 Nhẹ, 2 Vừa, 3 Mượt (a cut at half ink, softer each level)
+    var khuRang = 1             // 5.1.3 Khử răng cưa: 0 Nhẹ (4 grey levels), 1 Mạnh (16)
     var tinhTam = false         // 4.5 Tĩnh tâm: nothing of the game shows while reading; all is kept for Home
     var hyphens = false
     var indent = false
@@ -409,7 +409,7 @@ object Store {
             if (!it.optBoolean("homeStyles4")) homeStyle = intArrayOf(0, 0, 1, 2, 1, 3).getOrElse(homeStyle) { 0 }
             homeStyle = homeStyle.coerceIn(0, 3)
             showNotices = it.optBoolean("showNotices", showNotices); hyphens = it.optBoolean("hyphens", hyphens)
-            tinhTam = it.optBoolean("tinhTam", tinhTam); khuRang = it.optInt("khuRang", khuRang).coerceIn(0, 3);
+            tinhTam = it.optBoolean("tinhTam", tinhTam); khuRang = it.optInt("khuRang2", khuRang).coerceIn(0, 1);
             indent = it.optBoolean("indent", indent)
             indentEm = if (it.has("indentEm")) it.optDouble("indentEm") else if (indent) 1.0 else 0.0
             showProverb = it.optBoolean("showProverb", showProverb)
@@ -490,7 +490,7 @@ object Store {
                 .put("fontFamily", fontFamily).put("justify", justify).put("swapTaps", swapTaps)
                 .put("uiScale", uiScale).put("birthDay", birthDay).put("birthMonth", birthMonth)
                 .put("textWeight", textWeight).put("footerMode", footerMode).put("weightRef", weightRef).put("weightPct", weightPct).put("chanTu", chanTu)
-                .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam).put("khuRang", khuRang)
+                .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam).put("khuRang2", khuRang)
                 .put("hyphens", hyphens).put("indent", indentEm > 0).put("indentEm", indentEm).put("showProverb", showProverb)
                 .put("dailyGoal", dailyGoal).put("librarySort", librarySort).put("idleMinutes", idleMinutes)
                 .put("refreshEvery", refreshEvery).put("sizeBase156", true).put("kyNgoPopup", kyNgoPopup).put("homeStyles4", true)
@@ -868,8 +868,12 @@ object Store {
     val ORE_PRICES = longArrayOf(30, 70, 150, 320, 700, 1500)
     val ITEM_PRICES = longArrayOf(120, 60, 300, 100, 50, 150, 250, 120, 600, 200, 300, 80, 120, 60, 200, 90, 100, 60)
 
+    /** 5.2: a tán tu buys 15% cheaper. */
+    fun orePrice(tier: Int) = TongMon.marketPrice(ORE_PRICES[tier])
+    fun itemPrice(i: Int) = TongMon.marketPrice(ITEM_PRICES[i])
+
     fun buyOre(tier: Int): Boolean {
-        val price = ORE_PRICES[tier]
+        val price = orePrice(tier)
         if (linhThach < price) return false
         linhThach -= price
         bag[tier]++
@@ -879,7 +883,7 @@ object Store {
     }
 
     fun buyItem(i: Int): Boolean {
-        val price = ITEM_PRICES[i]
+        val price = itemPrice(i)
         if (linhThach < price) return false
         linhThach -= price
         items[i]++
@@ -1069,7 +1073,7 @@ object Store {
     fun luck(permille: Int): Int {
         if (permille >= 1000) return 1000
         val v = permille.toLong() * (if (setActive(10)) 15 else 10) / 10 * (if (seekWords > 0) 3 else 1) *
-            (if (beQuanTarget > 0) 2 else 1) * (100 + PhapMon.effectValue(PhapMon.E_KY_NGO, DaoPhap.lv(PhapMon.E_KY_NGO)) + TranPhap.kyNgo() - (if (DaoPhap.flaw(PhapMon.F_KY_NGO)) 20 else 0)) / 100
+            (if (beQuanTarget > 0) 2 else 1) * (if (TongMon.tanTu()) TongMon.TAN_TU_LUCK else 100) / 100 * (100 + PhapMon.effectValue(PhapMon.E_KY_NGO, DaoPhap.lv(PhapMon.E_KY_NGO)) + TranPhap.kyNgo() - (if (DaoPhap.flaw(PhapMon.F_KY_NGO)) 20 else 0)) / 100
         return v.coerceAtMost(950).toInt()
     }
 

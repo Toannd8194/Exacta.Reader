@@ -671,6 +671,9 @@ class ScreensTest {
         val t = Robolectric.buildActivity(TongMonActivity::class.java).setup().get()
         idle()
         shoot(root(t), "tongmon_choose")
+        t.selectTab(1)
+        idle()
+        shoot(root(t), "tongmon_tantu")
     }
 
     @Test fun dongPhu() {

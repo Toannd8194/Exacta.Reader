@@ -174,7 +174,6 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         lastTick = lastInput
         sessionStart = lastInput
         ticker.postDelayed(tick, 20_000)
-        Ink.applySharp(container)  // 5.1.2 Khử răng cưa, for the book's pages
     }
 
     override fun onPause() {
@@ -640,7 +639,6 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         Store.touch()
         updateFooter()
         headerTitle.visibility = if (Store.showHeader) View.VISIBLE else View.INVISIBLE
-        Ink.applySharp(container)
         val pub = publication ?: return
         if (rebuild) buildNavigator(pub, lastLocator) else navigator?.submitPreferences(preferences())
         probe("prefs")

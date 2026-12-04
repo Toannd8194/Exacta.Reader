@@ -102,9 +102,10 @@ class TongMonTest {
         TongMon.join(TongMon.VAN_QUYEN, check = false)
         TongMon.gain(1_200, "thử")
         TongMon.joinDay = Store.today() - 90       // 3.0.1: ranks also ask days in the sect
-        assertEquals(1, TongMon.rank())            // Chân truyền asks Kim Đan
+        TongMon.rankHeld = 2                       // 5.2: Hạch tâm, won in an election
+        assertFalse(TongMon.canStand())            // Chân truyền asks Kim Đan
         Store.realmCap = 2
-        assertEquals(2, TongMon.rank())
+        assertTrue(TongMon.canStand())
         // Bảo khố: an Địa phẩm ore for 150.
         val gongs = TongMon.gongs
         assertTrue(TongMon.buy(5) != null)
@@ -274,12 +275,10 @@ class TongMonTest {
         awaken()
         assertTrue(TongMon.join(TongMon.KIEM_LU))
         TongMon.gain(1_200, "thử")
-        assertEquals(0, TongMon.rank())                        // the cống hiến, not yet the days
+        assertFalse(TongMon.canStand())                        // the cống hiến, not yet the days
         TongMon.joinDay = Store.today() - 20
-        assertEquals(1, TongMon.rank())                        // Nội môn after 14 days
-        Store.realmCap = 2
-        TongMon.joinDay = Store.today() - 70
-        assertEquals(2, TongMon.rank())                        // Chân truyền: 60 days and Kim Đan
+        assertTrue(TongMon.canStand())                         // Nội môn after 14 days, by election
+        TongMon.rankHeld = 3                                   // Chân truyền
         assertEquals(4L + 2, TongMon.stipend())                // 4 for the rank, 1 each 500 cống hiến
         TongMon.started = true
         Store.linhThach = 0
@@ -289,6 +288,76 @@ class TongMonTest {
         TongMon.check(); TongMon.check()
         assertEquals(6L, Store.linhThach)                      // once a day
         assertEquals(6L, TongMon.paidTotal)
+    }
+
+    @Test
+    fun electionsWonAndLost() {
+        awaken()
+        TongMon.started = true
+        assertTrue(TongMon.join(TongMon.KIEM_LU))
+        TongMon.gain(250, "thử")
+        TongMon.joinDay = Store.today() - 20
+        assertTrue(TongMon.stand(TongMon.P_CONG))
+        assertEquals(1, TongMon.bid)
+        assertFalse(TongMon.canStand())                        // one election at a time
+        val goal = TongMon.bidGoal
+        assertEquals(65L, goal)
+        TongMon.gain(goal.toInt(), "thử")
+        TongMon.check()
+        assertEquals(1, TongMon.rank())                        // won at once
+        assertEquals(-1, TongMon.bid)
+        // Nhân vọng for Hạch tâm: days of reading; none read, the week runs out.
+        TongMon.gain(400, "thử"); TongMon.joinDay = Store.today() - 60; Store.realmCap = 1
+        assertTrue(TongMon.stand(TongMon.P_DUC))
+        TongMon.bidStart = Store.today() - 7
+        TongMon.check()
+        assertEquals(1, TongMon.rank())
+        assertTrue(TongMon.restUntil >= Store.today())         // rest before standing again
+        assertFalse(TongMon.canStand())
+        // Saved and read.
+        val o = JSONObject(TongMon.toJson().toString())
+        TongMon.reset(); TongMon.read(o)
+        assertEquals(1, TongMon.rank())
+    }
+
+    @Test
+    fun biTruyenAndTanTu() {
+        awaken()
+        TongMon.started = true
+        assertTrue(TongMon.tanTu())
+        Store.linhThach = 0
+        Store.daySeconds[Store.today()] = 600
+        TongMon.check(); TongMon.check()
+        assertEquals(TongMon.tanTuStipend(), Store.linhThach)  // tự lực, once a day
+        assertEquals(Store.ORE_PRICES[1] * 85 / 100, Store.orePrice(1))
+        assertTrue(TongMon.join(TongMon.KIEM_LU))
+        assertFalse(TongMon.tanTu())
+        assertEquals(Store.ORE_PRICES[1], Store.orePrice(1))
+        TongMon.gain(400, "thử")
+        assertFalse(TongMon.canLearnBt())                      // tầng 1 asks Nội môn
+        TongMon.rankHeld = 1
+        assertTrue(TongMon.learnBt())
+        assertEquals(1, TongMon.bt(TongMon.KIEM_LU))
+        assertEquals(0, TongMon.bt(TongMon.VAN_QUYEN))
+        // A Nội môn traitor: a heavier price, and hunted.
+        Store.linhThach = 1_000
+        assertTrue(TongMon.leave())
+        assertEquals(650L, Store.linhThach)                    // 35%
+        assertTrue(TongMon.hunted())
+        assertFalse(TongMon.tanTu())
+        assertEquals(0, TongMon.biTruyen)
+    }
+
+    @Test
+    fun oldSavesKeepTheirRank() {
+        awaken()
+        assertTrue(TongMon.join(TongMon.KIEM_LU))
+        TongMon.gain(1_200, "thử")
+        TongMon.joinDay = Store.today() - 70
+        Store.realmCap = 2
+        val o = JSONObject(TongMon.toJson().toString()).apply { remove("rank9") }
+        TongMon.reset(); TongMon.read(o)
+        assertEquals(3, TongMon.rank())                        // the old Chân truyền
     }
 
     @Test

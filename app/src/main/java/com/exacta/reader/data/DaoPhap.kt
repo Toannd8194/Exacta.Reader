@@ -641,7 +641,7 @@ object DaoPhap {
     /** Percent of a rise of tâm ma that comes through. */
     fun stirPercent() = (if (tamWorks(PhapMon.TP_THANH_TAM)) 50 else 100) * (100 - PhapMon.effectValue(PhapMon.E_TINH_TAM, lv(PhapMon.E_TINH_TAM))).coerceAtLeast(40) / 100 *
         (if (flaw(PhapMon.F_TAM_MA)) 120 else 100) / 100 *
-        (if (TongMon.perk(TongMon.MINH_TAM)) 80 else 100) / 100 *
+        (if (TongMon.perk(TongMon.MINH_TAM)) 80 - 5 * TongMon.bt(TongMon.MINH_TAM) else 100) / 100 *
         (100 + PhapMon.MA_STIR * maCount()) / 100
 
     /** Băng Tâm Quyết: the first broken streak of a month stirs nothing. */
@@ -972,7 +972,9 @@ object DaoPhap {
 
     /** Words read go into the ngọc giản on the án; what is left over flows on to the next. */
     fun study(words: Long) {
-        var left = words * (if (TongMon.perk(TongMon.VAN_QUYEN)) 125 else 100) / 100
+        // 5.2: the sect's own art adds 10% a tầng; a tán tu reads on his own, +10%.
+        var left = words * ((if (TongMon.perk(TongMon.VAN_QUYEN)) 125 else 100) + 10 * TongMon.bt(TongMon.VAN_QUYEN)) / 100 *
+            (if (TongMon.tanTu()) TongMon.TAN_TU_NGO else 100) / 100
         while (left > 0 && shelf.isNotEmpty()) {
             val s = shelf[0]
             val take = minOf(left, s.need - s.done)
@@ -1051,13 +1053,13 @@ object DaoPhap {
         f <= 3 -> true
         !TongMon.joined() -> false
         f <= 6 -> TongMon.gongsTotal >= PhapMon.FLOOR_GONG_TOTAL[f]
-        else -> TongMon.rank() >= f - 5
+        else -> TongMon.rank() >= TongMon.FLOOR_RANK[f - 7]
     }
 
     fun floorNeed(f: Int) = when {
         f <= 3 -> "mở cho mọi người"
         f <= 6 -> "vào tông, cống hiến từng có ${PhapMon.FLOOR_GONG_TOTAL[f]}"
-        else -> "chức ${TongMon.RANKS[f - 5]}"
+        else -> "chức ${TongMon.RANKS[TongMon.FLOOR_RANK[f - 7]]}"
     }
 
     /** The price of an offer: linh thạch below, cống hiến above; a ngọc giản kept higher up costs more down here. */
@@ -1065,7 +1067,7 @@ object DaoPhap {
         o.kind == PhapMon.DAN -> com.exacta.reader.game.DanDao.recipePrice(o.id)
         o.floor >= 4 -> PhapMon.FLOOR_GONG[o.floor].toLong()
         else -> PhapMon.floorOf(o.kind, o.id).let { f -> if (f <= 3) PhapMon.FLOOR_LT[f] else 60L * f }
-    }.let { if (TongMon.perk(TongMon.VAN_QUYEN)) it * 85 / 100 else it }
+    }.let { if (TongMon.perk(TongMon.VAN_QUYEN)) it * (85 - 5 * TongMon.bt(TongMon.VAN_QUYEN)) / 100 else it }
 
     fun paysGong(o: Offer) = o.floor >= 4 && o.kind != PhapMon.DAN
     fun afford(o: Offer) = if (paysGong(o)) TongMon.gongs >= price(o) else Store.linhThach >= price(o)

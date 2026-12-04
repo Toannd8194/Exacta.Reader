@@ -135,7 +135,7 @@ object TuLuyen {
     fun trong(v: Int = thanThuc()) = THAN_THUC_AT.indexOfLast { v >= it }
 
     /** Thể phách: hours read, 3 a sitting of an hour. */
-    fun thePhach(): Int = ((Store.totalSeconds / 3600).toInt() + 3 * dayVeryLong.values.sum() + DongPhu.theBonus).let { it * (100 + PhapMon.effectValue(PhapMon.E_THE_PHACH, DaoPhap.lv(PhapMon.E_THE_PHACH)) + TranPhap.thePart() - (if (DaoPhap.flaw(PhapMon.F_THE_PHACH)) 15 else 0)) / 100 }.let { if (TongMon.perk(TongMon.THIET_COT)) it * 115 / 100 else it }.let { it * DaoLo.thePercent() / 100 * LinhGioi.thePercent() / 100 }
+    fun thePhach(): Int = ((Store.totalSeconds / 3600).toInt() + 3 * dayVeryLong.values.sum() + DongPhu.theBonus).let { it * (100 + PhapMon.effectValue(PhapMon.E_THE_PHACH, DaoPhap.lv(PhapMon.E_THE_PHACH)) + TranPhap.thePart() - (if (DaoPhap.flaw(PhapMon.F_THE_PHACH)) 15 else 0)) / 100 }.let { if (TongMon.perk(TongMon.THIET_COT)) it * (115 + 5 * TongMon.bt(TongMon.THIET_COT)) / 100 else it }.let { it * DaoLo.thePercent() / 100 * LinhGioi.thePercent() / 100 }
     fun theTier(v: Int = thePhach()) = THE_AT.indexOfLast { v >= it }
 
     // --- Realms and tiểu cảnh ----------------------------------------------------------------------
@@ -476,7 +476,7 @@ object TuLuyen {
         if (DaoPhap.phapTuong() > 0) list.add("Pháp Tướng Thiên Địa" to DaoPhap.phapTuong())
         if (TranPhap.breakPart() > 0) list.add("Dẫn Lôi Trận" to TranPhap.breakPart())
         if (DongPhu.breakBonus() > 0) list.add("Linh mạch ${DongPhu.giaiName()}" to DongPhu.breakBonus())
-        if (TongMon.perk(TongMon.KIEM_LU)) list.add("Kiếm Lư kiếm ý" to 3)
+        if (TongMon.perk(TongMon.KIEM_LU)) list.add("Kiếm Lư kiếm ý" to 3 + TongMon.bt(TongMon.KIEM_LU))
         list.addAll(DaoLo.breakParts(g))
         list.addAll(LinhGioi.breakParts(g))
         if ((g == 3 || g >= 5) && TrangBi.guard() > 0) list.add("Pháp bảo hộ thân, ${TrangBi.serving().size} món" to TrangBi.guard())
