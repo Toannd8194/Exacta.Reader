@@ -159,13 +159,19 @@ class LinhGioiTest {
         BookCss.stepWeight(1)
         assertEquals(700, BookCss.weight())
         assertEquals("Bitter Bold", BookCss.bitterFamily())
-        Store.weightPct = 150
-        assertEquals("Bitter Black", BookCss.bitterFamily())
+        assertEquals(5, BookCss.level())
+        Store.weightPct = 150                            // an old 900 stops at level 6
+        assertEquals(6, BookCss.level())
+        assertEquals("Bitter ExtraBold", BookCss.bitterFamily())
+        assertEquals(0f, BookCss.shadowPx())
         assertEquals(50, BookCss.pctMin())
-        Store.fontFamily = "serif"
-        assertEquals(900 / 400.0, BookCss.fontWeight()!!, 1e-9)
+        Store.fontFamily = "serif"                       // fixed faces: a soft shadow, no Readium weight
+        assertNull(BookCss.fontWeight())
+        assertEquals(0.6f, BookCss.shadowPx(), 1e-6f)
+        BookCss.setLevel(2)
+        assertEquals(0f, BookCss.shadowPx())
         Store.fontFamily = "Bitter"
-        Store.weightPct = 50
+        BookCss.setLevel(1)
         assertEquals("Bitter Light", BookCss.bitterFamily())
         Store.weightPct = 100
     }

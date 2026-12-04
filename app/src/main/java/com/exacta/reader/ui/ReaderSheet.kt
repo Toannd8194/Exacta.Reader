@@ -236,21 +236,17 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             return
         }
         val r = rows(k, panel, 4)
-        // Font: the name in a box that drops the list down; "Thêm" beside it.
+        // Font: the name in a box that drops the list down; adding a font is the list's last line (5.2.2).
         val lw = labelW(k)
         k.text(c, "Font", r[0].left, r[0].centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
-        val addW = 130 * u
-        val box = RectF(r[0].left + lw, r[0].top, r[0].right - addW - 10 * u, r[0].bottom)
-        val add = RectF(box.right + 10 * u, r[0].top, r[0].right, r[0].bottom)
+        val box = RectF(r[0].left + lw, r[0].top, r[0].right, r[0].bottom)
         val name = fonts.firstOrNull { it.first == Store.fontFamily }?.second ?: Store.fontFamily
         k.button(c, box, "$name  ▾", k.ui10Bold)
-        k.button(c, add, "+ Thêm", k.smallBold)
         hits.add(box) {
             fontMenu = true
             fontPage = 0
             invalidate()
         }
-        hits.add(add) { host.addFont() }
         stepper(c, k, r[1], "Cỡ chữ", pct(Store.fontSize), { d ->
             Store.fontSize = step(Store.fontSize, d, 0.05, 0.5, 3.0)
             host.applyPrefs(false)
@@ -258,19 +254,43 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             Store.fontSize = 1.0
             host.applyPrefs(false)
         }
-        stepper(c, k, r[2], "Độ đậm", BookCss.weightLabel(), { d ->
-            BookCss.stepWeight(d)
-            host.applyPrefs(false)
-        }) {
-            Store.weightPct = 100
-            host.applyPrefs(false)
-        }
+        levels(c, k, r[2])
         // 5.1.3: smoothing, Nhẹ or Mạnh; the pages are built again with the new filter.
         choices(c, k, r[3], "Khử răng cưa", Ink.AA_NAMES, Store.khuRang) {
             if (Store.khuRang != it) {
                 Store.khuRang = it
                 host.applyPrefs(true)
             }
+        }
+    }
+
+    /** 5.2.2: Độ đậm as six numbered levels between ‹ and ›; the chosen one black with white figures. */
+    private fun levels(c: Canvas, k: Ink, r: RectF) {
+        val u = k.u
+        val lw = labelW(k)
+        k.text(c, "Độ đậm", r.left, r.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
+        val gap = 6 * u
+        val aw = 56 * u
+        val pick = { n: Int ->
+            if (n in 1..BookCss.LEVELS && n != BookCss.level()) {
+                BookCss.setLevel(n)
+                host.applyPrefs(BookCss.weightNeedsRebuild())
+            }
+        }
+        val less = RectF(r.left + lw, r.top, r.left + lw + aw, r.bottom)
+        val more = RectF(r.right - aw, r.top, r.right, r.bottom)
+        k.button(c, less, "‹", k.paint(24f, bold = true))
+        k.button(c, more, "›", k.paint(24f, bold = true))
+        hits.add(less) { pick(BookCss.level() - 1); invalidate() }
+        hits.add(more) { pick(BookCss.level() + 1); invalidate() }
+        val n = BookCss.LEVELS
+        val left = less.right + gap
+        val bw = (more.left - gap - left - (n - 1) * gap) / n
+        for (i in 1..n) {
+            val b = RectF(left + (i - 1) * (bw + gap), r.top, left + (i - 1) * (bw + gap) + bw, r.bottom)
+            val on = i == BookCss.level()
+            k.button(c, b, "$i", if (on) k.ui10Bold else k.ui10, selected = on)
+            hits.add(b) { pick(i); invalidate() }
         }
     }
 
@@ -286,18 +306,27 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         val pagerH = 48 * u
         val rowH = 50 * u
         val per = ((panel.bottom - listTop - pagerH - 8 * u) / rowH).toInt().coerceAtLeast(1)
-        val pages = (fonts.size + per - 1) / per
+        // The last line adds a font from the device (5.2.2: it was a button beside the box).
+        val all = fonts + ("+add" to "+  Thêm font từ máy (.ttf, .otf)")
+        val pages = (all.size + per - 1) / per
         fontPage = fontPage.coerceIn(0, pages - 1)
         var y = listTop
-        for ((id, name) in fonts.drop(fontPage * per).take(per)) {
+        for ((id, name) in all.drop(fontPage * per).take(per)) {
             val r = RectF(panel.left, y, panel.right, y + rowH - 6 * u)
+            if (id == "+add") {
+                k.button(c, r, name, k.smallBold)
+                hits.add(r) { fontMenu = false; invalidate(); host.addFont() }
+                y += rowH
+                continue
+            }
             val on = id == Store.fontFamily
             if (on) k.card(c, r, selected = true) else c.drawRect(r.left, r.bottom + 2 * u, r.right, r.bottom + 3 * u, k.gray)
             k.text(c, (if (on) "✓  " else "    ") + name, r.left + 14 * u, r.centerY() - k.lineH(k.ui10) / 2, if (on) k.ui10Bold else k.ui10)
             hits.add(r) {
+                val before = BookCss.shadowPx()
                 Store.fontFamily = id
                 fontMenu = false
-                host.applyPrefs(false)
+                host.applyPrefs(BookCss.shadowPx() != before)
                 invalidate()
             }
             y += rowH
@@ -348,13 +377,12 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         val u = k.u
         // Where to go, as four buttons with icons.
         val actions = listOf<Triple<String, String, () -> Unit>>(
-            Triple("home", "Home") { host.go("home") },
             Triple("library", "Thư viện") { host.go("library") },
             Triple("bequan", if (Store.beQuanTarget > 0) "Đang bế quan" else "Bế quan") { host.go("bequan") },
             Triple("refresh", "Làm sạch") { host.refreshScreen() },
         )
         val gap = 10 * u
-        val aw = (panel.width() - 3 * gap) / 4
+        val aw = (panel.width() - (actions.size - 1) * gap) / actions.size
         val ah = 60 * u
         for ((i, a) in actions.withIndex()) {
             val r = RectF(panel.left + i * (aw + gap), panel.top, panel.left + i * (aw + gap) + aw, panel.top + ah)
@@ -378,7 +406,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             Triple("Tự làm sạch màn hình", if (Store.refreshEvery > 0) "Mỗi ${Store.refreshEvery} trang" else "Tắt") {
                 Store.refreshEvery = refresh[(refresh.indexOf(Store.refreshEvery) + 1) % refresh.size]
             },
-            Triple("Báo tin tu tiên ở chân trang", if (Store.showNotices) "Bật" else "Tắt") { Store.showNotices = !Store.showNotices },
+            Triple("Làm tươi mực", com.exacta.reader.ui.Epd.NAMES[Store.epd.coerceIn(0, 2)]) { Store.epd = (Store.epd + 1) % 3 },
         )
         val top = panel.top + ah + 14 * u
         val cols = 2

@@ -137,6 +137,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Tông môn chín bậc, tranh cử theo ba đường; Bảo khố giảm giá theo chức; trấn tông bí truyền; tán tu có lợi riêng; khử răng cưa Nhẹ, Mạnh."),
             Era("5.2.1", "Nét Mực Vô Xỉ",
                 "Độ đậm chữ sách dùng đúng các nét của font, bỏ đường viền dày thêm vốn làm răng cưa dọc nét cong."),
+            Era("5.2.2", "Thập Lục Huyền Quang",
+                "Học cách KOReader: sau mỗi lần lật trang, gác sách tự xin màn e-ink vẽ lại bằng mười sáu mức xám, để viền chữ mịn không bị máy ép thành đen trắng. Độ đậm sáu mức đánh số; font thêm vào cũng đổi được độ đậm."),
         )
     }
 }

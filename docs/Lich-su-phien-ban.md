@@ -2,6 +2,18 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2.1 · Nét Mực Vô Xỉ
+
+Tìm ra gốc răng cưa của chữ sách: răng cưa đổi chỗ theo độ đậm.
+
+- Từ 2.5, độ đậm nằm giữa hai nét của font được làm bằng một đường viền vẽ quanh chữ (`-webkit-text-stroke`). Chrome vẽ
+  viền ấy theo đường bao của chữ với góc nhọn, nên dọc các nét cong mọc gai nhỏ: chính là răng cưa, và nó đổi theo độ đậm.
+- Nay bỏ hẳn đường viền. **Độ đậm** đi theo đúng các nét có sẵn của font: Mảnh 300, Thường 400, Vừa 500, Hơi đậm 600, Đậm
+  700, Rất đậm 800, Đậm nhất 900; mỗi lần bấm − + là sang một nét. Bitter dùng đúng mặt chữ của nét ấy; font khác dùng độ
+  đậm của chính font.
+- Độ đậm cũ trên 900 (tới 1300) nay dừng ở 900.
+- versionCode 921.
+
 ## Bản 5.2 · Cửu Giai Tranh Phong
 
 Tông môn làm lại cho vài năm đọc không cần nâng cấp, và khử răng cưa gọn về hai chế độ.

@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import com.exacta.reader.data.BookCss
 import com.exacta.reader.data.Library
 import com.exacta.reader.data.Store
+import com.exacta.reader.ui.Epd
 import com.exacta.reader.ui.HomeView
 import com.exacta.reader.ui.Hits
 import com.exacta.reader.ui.Ink
@@ -80,6 +81,9 @@ class SettingsActivity : TabActivity() {
                         recreate()
                     }
                 },
+                Row("Làm tươi mực e-ink", Epd.NAMES[Store.epd] + " · " + Epd.NOTES[Store.epd]) {
+                    choose("Làm tươi mực e-ink", Epd.NAMES.mapIndexed { i, s -> s + " · " + Epd.NOTES[i] }, Store.epd) { Store.epd = it }
+                },
                 Row("Câu nói trên Home", onOff(Store.showProverb) + " · một câu tục ngữ đổi mỗi lần về Home") {
                     Store.showProverb = !Store.showProverb
                     Store.touch()
@@ -133,6 +137,7 @@ class SettingsActivity : TabActivity() {
         else -> listOf(
                 Row("Tiên Thư Các ${BuildConfigInfo.VERSION} · ${BienNienActivity.CURRENT}", "Gác sách của người tu tiên · máy đọc e-ink Android", null),
                 Row("Biên niên phát triển", "Từ Exacta.OS trên Xteink X4 · ${BienNienActivity.COUNT} thế hệ, nay là ${BienNienActivity.CURRENT}") { startActivity(android.content.Intent(this, BienNienActivity::class.java)) },
+                Row("Màn e-ink · " + Epd.platform(), Epd.device(), null),
                 Row("Sao lưu dữ liệu", "Chép tiến độ, tu vi, pháp bảo, đạo hiệu vào ExactaReader/backup") { backup() },
                 Row("Khôi phục từ bản sao lưu", "Thay toàn bộ dữ liệu bằng một bản sao lưu") { restore() },
         )

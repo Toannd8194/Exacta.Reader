@@ -37,7 +37,7 @@ object BookCss {
     private val BITTER_WEIGHT = intArrayOf(300, 400, 500, 600, 700, 800, 900)
     private val BITTER_BOLD = listOf("SemiBold", "Bold", "ExtraBold", "Black", "Black", "Black", "Black")
     const val WEIGHT_MIN = 300
-    const val WEIGHT_MAX = 900
+    const val WEIGHT_MAX = 800
 
     /**
      * The CSS weight asked for now, on the font's own faces (5.2.1): a whole hundred from 300 to 900. The text
@@ -50,14 +50,44 @@ object BookCss {
     fun pctMin() = Math.round(WEIGHT_MIN * 100f / Store.weightRef)
     fun pctMax() = Math.round(WEIGHT_MAX * 100f / Store.weightRef)
 
-    /** One face lighter or heavier. */
-    fun stepWeight(d: Int) {
-        val w = (weight() + 100 * d).coerceIn(WEIGHT_MIN, WEIGHT_MAX)
-        Store.weightPct = Math.round(w * 100f / Store.weightRef)
+    /** 5.2.2: six levels, numbered 1 to 6 (CSS weight 300 to 800). */
+    const val LEVELS = 6
+    fun level() = (weight() - WEIGHT_MIN) / 100 + 1
+    fun setLevel(n: Int) {
+        Store.weightPct = Math.round((WEIGHT_MIN + 100 * (n.coerceIn(1, LEVELS) - 1)) * 100f / Store.weightRef)
     }
 
-    private val WEIGHT_NAMES = listOf("Mảnh", "Thường", "Vừa", "Hơi đậm", "Đậm", "Rất đậm", "Đậm nhất")
-    fun weightLabel() = WEIGHT_NAMES[(weight() - WEIGHT_MIN) / 100] + " · " + weight()
+    /** One level lighter or heavier. */
+    fun stepWeight(d: Int) = setLevel(level() + d)
+
+    fun weightLabel() = "Mức " + level()
+
+    /**
+     * 5.2.2: a font with a weight axis (an 'fvar' table) draws every level with its own outline. A font with
+     * fixed faces cannot: the browser has its regular face and at most a synthetic bold. Those get their
+     * weight from a soft shadow either side of each letter (round, a fraction of a pixel), never the sharp
+     * text stroke of 2.5 to 5.2.
+     */
+    fun isVariable(f: File): Boolean = try {
+        java.io.RandomAccessFile(f, "r").use { r ->
+            r.seek(4)
+            val n = r.readUnsignedShort()
+            (0 until n.coerceAtMost(64)).any { i ->
+                r.seek(12L + 16L * i)
+                val tag = ByteArray(4)
+                r.readFully(tag)
+                String(tag, Charsets.US_ASCII) == "fvar"
+            }
+        }
+    } catch (_: Exception) { false }
+
+    private fun variableFamily() = userFonts().firstOrNull { it.family == Store.fontFamily }?.files?.any { isVariable(it.first) } == true
+
+    /** The shadow width in CSS px for a font without its own faces: none at levels 1 and 2. */
+    fun shadowPx(): Float = if (Store.fontFamily == "Bitter" || variableFamily()) 0f else maxOf(0, level() - 2) * 0.15f
+
+    /** Changing the weight needs the pages built again when the weight is in the chapters' CSS (a shadow). */
+    fun weightNeedsRebuild() = Store.fontFamily != "Bitter" && !variableFamily()
 
     private fun face(w: Int) = BITTER_WEIGHT.indexOfLast { it <= w }.coerceAtLeast(0)
 
@@ -69,7 +99,7 @@ object BookCss {
     fun bitterFaces() = BITTER_FACES.indices.map { Triple(bitterName(it), BITTER_FACES[it], BITTER_BOLD[it]) }
 
     /** Readium's font weight for the fonts other than Bitter (Bitter takes its face by name): weight / 400. */
-    fun fontWeight(): Double? = if (Store.fontFamily == "Bitter") null else weight() / 400.0
+    fun fontWeight(): Double? = if (variableFamily()) weight() / 400.0 else null
 
     // --- Fonts the reader adds ------------------------------------------------------------------
 
@@ -143,12 +173,18 @@ object BookCss {
             .append(" { padding-left: calc(var(--USER__pageMargins) * 1em) !important; padding-right: calc(var(--USER__pageMargins) * 1em) !important; }")
         // 5.1.3 Khử răng cưa: the page's greys snapped to the panel's levels (the filter is in [smoothing]).
         sb.append("body { filter: url(#exacta-aa); }")
+        // 5.2.2: the weight of a font without its own faces, a soft shadow either side (see [shadowPx]).
+        val sh = shadowPx()
+        if (sh > 0f) {
+            val px = String.format(java.util.Locale.US, "%.2fpx", sh)
+            sb.append("body, body * { text-shadow: ").append(px).append(" 0 0 currentColor, -").append(px).append(" 0 0 currentColor !important; }")
+        }
         // The fonts the reader added.
         for (font in userFonts()) {
             for ((file, style) in font.files) {
                 sb.append("@font-face { font-family: \"").append(font.family).append("\"; src: url(\"").append(SERVE)
                     .append(Url.fromDecodedPath(file.name)?.toString() ?: file.name).append("\"); font-weight: ")
-                    .append(if (style.first) "700" else "400").append("; font-style: ").append(if (style.second) "italic" else "normal").append("; }")
+                    .append(if (isVariable(file)) "100 900" else if (style.first) "700" else "400").append("; font-style: ").append(if (style.second) "italic" else "normal").append("; }")
             }
         }
         return sb.append("</style>").toString()

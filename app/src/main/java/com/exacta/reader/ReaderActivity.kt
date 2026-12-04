@@ -174,6 +174,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         lastTick = lastInput
         sessionStart = lastInput
         ticker.postDelayed(tick, 20_000)
+        com.exacta.reader.ui.Epd.sharpen(container, 900)
     }
 
     override fun onPause() {
@@ -375,6 +376,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         pageTurn = forward
         if (forward) nav.goForward(animated = false) else nav.goBackward(animated = false)
         turns++
+        com.exacta.reader.ui.Epd.sharpen(container)
         if (Store.refreshEvery > 0 && turns % Store.refreshEvery == 0) container.postDelayed({ refreshScreen() }, 250)
     }
 

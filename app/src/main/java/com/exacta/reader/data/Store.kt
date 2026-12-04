@@ -258,6 +258,7 @@ object Store {
     var librarySort = 0         // 0 recent, 1 title, 2 author
     var idleMinutes = 3         // reading time stops counting after this long without a touch
     var paraSpacing: Double? = null   // rem between paragraphs, null = the book's
+    var epd = 1                 // 5.2.2 e-ink waveform after a page: 0 system, 1 GL16, 2 GC16 (ui/Epd)
     var refreshEvery = 8        // full refresh of the e-ink screen every N page turns, 0 = never
 
     private var dirty = false
@@ -416,7 +417,7 @@ object Store {
             dailyGoal = it.optInt("dailyGoal", dailyGoal); librarySort = it.optInt("librarySort", librarySort)
             idleMinutes = it.optInt("idleMinutes", idleMinutes)
             paraSpacing = if (it.has("paraSpacing")) it.optDouble("paraSpacing") else null
-            refreshEvery = it.optInt("refreshEvery", refreshEvery)
+            refreshEvery = it.optInt("refreshEvery", refreshEvery); epd = it.optInt("epd", epd).coerceIn(0, 2)
             kyNgoPopup = it.optBoolean("kyNgoPopup", true)
             // Keep the letters the reader chose when the base moved: Readium's own before 0.5, 1.3 in 0.5.
             val oldBase = if (it.optBoolean("sizeBase156")) BASE_SIZE else if (it.optBoolean("sizeBase130")) 1.3 else 1.0
@@ -493,7 +494,7 @@ object Store {
                 .put("homeStyle", homeStyle).put("showHeader", showHeader).put("showNotices", showNotices).put("tinhTam", tinhTam).put("khuRang2", khuRang)
                 .put("hyphens", hyphens).put("indent", indentEm > 0).put("indentEm", indentEm).put("showProverb", showProverb)
                 .put("dailyGoal", dailyGoal).put("librarySort", librarySort).put("idleMinutes", idleMinutes)
-                .put("refreshEvery", refreshEvery).put("sizeBase156", true).put("kyNgoPopup", kyNgoPopup).put("homeStyles4", true)
+                .put("refreshEvery", refreshEvery).put("epd", epd).put("sizeBase156", true).put("kyNgoPopup", kyNgoPopup).put("homeStyles4", true)
                 .apply { paraSpacing?.let { v -> put("paraSpacing", v) } })
         }
         val tmp = File(file.parentFile, file.name + ".tmp")
