@@ -196,6 +196,12 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         }
     }
 
+    /** 5.2.3: a paint that shows [s] whole in [w]: smaller type rather than a cut word. */
+    private fun whole(s: String, w: Float, p: Paint): Paint {
+        val m = p.measureText(s)
+        return if (m <= w || m <= 0f) p else Paint(p).apply { textSize *= w / m }
+    }
+
     /** 5.2.3: a row split in two, for two settings side by side. */
     private fun halves(k: Ink, r: RectF): Pair<RectF, RectF> {
         val gap = 28 * k.u
@@ -210,14 +216,16 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private fun stepper(c: Canvas, k: Ink, r: RectF, label: String, value: String, onStep: (Int) -> Unit, onReset: (() -> Unit)? = null,
                         lw: Float = labelW(k), bw: Float = 92 * k.u) {
         val u = k.u
-        k.text(c, k.fit(label, lw - 6 * u, k.smallBold), r.left, r.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
+        val lp = whole(label, lw - 6 * u, k.smallBold)
+        k.text(c, label, r.left, r.centerY() - k.lineH(lp) / 2, lp)
         val minus = RectF(r.left + lw, r.top, r.left + lw + bw, r.bottom)
         val plus = RectF(r.right - bw, r.top, r.right, r.bottom)
         val mid = RectF(minus.right + 8 * u, r.top, plus.left - 8 * u, r.bottom)
         k.button(c, minus, "−", k.paint(24f, bold = true))
         k.button(c, plus, "+", k.paint(24f, bold = true))
         c.drawRoundRect(mid, 10 * u, 10 * u, k.gray)
-        k.centered(c, k.fit(value, mid.width() - 8 * u, k.ui10Bold), mid.left, mid.width(), mid.centerY() - k.lineH(k.ui10Bold) / 2, k.ui10Bold)
+        val vp = whole(value, mid.width() - 10 * u, k.ui10Bold)
+        k.centered(c, value, mid.left, mid.width(), mid.centerY() - k.lineH(vp) / 2, vp)
         hits.add(minus) { onStep(-1); invalidate() }
         hits.add(plus) { onStep(+1); invalidate() }
         if (onReset != null) hits.add(mid) { onReset(); invalidate() }
@@ -253,7 +261,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         k.text(c, "Font", fr.left, fr.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
         val box = RectF(fr.left + lw, fr.top, fr.right, fr.bottom)
         val name = fonts.firstOrNull { it.first == Store.fontFamily }?.second ?: Store.fontFamily
-        k.button(c, box, k.fit(name, box.width() - 50 * u, k.ui10Bold) + "  ▾", k.ui10Bold)
+        k.button(c, box, "$name  ▾", whole("$name  ▾", box.width() - 24 * u, k.ui10Bold))
         hits.add(box) {
             fontMenu = true
             fontPage = 0
