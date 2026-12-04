@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.2.2.apk`](dist/Tien-Thu-Cac-5.2.2.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.2.3.apk`](dist/Tien-Thu-Cac-5.2.3.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,26 +28,21 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.2.2 · Thập Lục Huyền Quang
+## Bản hiện tại · 5.2.3 · Chiêu Hiền Thư Lệnh
 
-Chữ mịn trên điện thoại mà răng cưa trên iReader: lỗi nằm ở cách màn e-ink làm tươi, không ở nét chữ.
-
-- Nhiều máy đọc Android cho app ngoài làm tươi bằng sóng nhanh chỉ có đen và trắng (DU, A2). Viền xám làm mịn chữ bị ép
-  thành đen hoặc trắng, nên chữ răng cưa; trình đọc mặc định của máy thì được làm tươi 16 mức xám.
-- KOReader (android-luajit-launcher, `device/epd`) tự xin màn vẽ lại bằng sóng 16 mức xám qua API ẩn của từng hãng chip.
-  Gác sách nay làm y như vậy (`ui/Epd.kt`): dò một lần xem máy có API nào (Allwinner, Rockchip đời 30xx, 33xx, 35xx,
-  Qualcomm, Freescale), rồi sau mỗi lần lật trang và khi mở sách thì xin một khung GL16 (không nháy) hoặc GC16 (có nháy).
-- **Làm tươi mực e-ink** ở Cài đặt › Giao diện và trong menu Thêm khi đọc: Mặc định (để máy tự làm), **Rõ nét** (mặc
-  định, 16 mức xám, không nháy), Rõ nét có nháy.
-- Cài đặt › Thông tin có dòng **Màn e-ink**: tên API dò được và chip của máy; nếu ghi `none` là máy không có API nào
-  trong số đã biết.
-- **Độ đậm** còn sáu mức đánh số **1 – 6**, hiện cả sáu ô giữa hai mũi tên ‹ › ở thẻ Chữ; mức đang chọn nền đen chữ
-  trắng. Bitter dùng đúng mặt chữ của mức (300 – 800). Font thêm vào và font máy: font có trục đậm nhạt (variable) đổi
-  theo trục của chính nó; font chỉ một mặt chữ thì từ mức 3 được tô dày bằng bóng chữ mềm hai bên (tròn, dưới một
-  điểm ảnh), không phải đường viền góc nhọn cũ. Mức 1 và 2 của loại font này như nhau, vì font không có nét mảnh hơn.
-- Thêm font gọn hơn: bỏ nút «+ Thêm» cạnh ô font; dòng cuối danh sách font là «Thêm font từ máy».
-- Menu Thêm khi đọc: bỏ nút Home trùng (đã có ở thanh dưới) và mục Báo tin tu tiên ở chân trang.
-- versionCode 922.
+- **Màn e-ink của iReader Neo 3** (chip MediaTek MT8168) không có cách gọi nào trong số KOReader biết (dòng Màn e-ink ghi
+  `none`). Chạm dòng ấy ở Cài đặt › Thông tin để mở **Dò màn e-ink**: máy tự liệt kê các lớp, hàm, dịch vụ và thuộc tính
+  hệ thống có dính tới e-ink, chia trang để chụp lại. Từ đó mới biết iReader giấu lệnh làm tươi ở đâu.
+- **Độ đậm** còn năm mức 1 – 5 (nét 500 – 900); mức 3 bằng mức 5 cũ (700). Mức đang chọn nền đen chữ trắng và to hơn
+  các mức khác 15%.
+- **Bảng chỉnh khi đọc gọn hơn một dòng**: Font và Cỡ chữ chung một dòng; thẻ Trang hai mục một dòng (Giãn dòng · Lề,
+  Giãn đoạn · Thụt đầu, rồi Căn chữ); thẻ «…» ba cột. Bảng chiếm 47% màn thay vì 56%; Mục lục vẫn cả trang.
+- **Thông tin**: logo một bên, tên, phiên bản và lời giới thiệu một bên, gộp trong một khung.
+- **Tông môn**: chưa vào tông thì là tán tu, một trang không chia thẻ; nút nhỏ **Bái nhập tông môn** ở góc dưới phải mở
+  danh sách tông chịu nhận. Thêm **thư chiêu mộ**: ngày đọc đủ 10 phút, cách lần trước 21 ngày, một tông chịu nhận gửi thư
+  (30 tình huống khác nhau), giữ 7 ngày; nhận thư thì vào tông kèm 100 cống hiến. Vào tông rồi thì không còn trang tán
+  tu. Nút **?** cạnh tiêu đề mở bảng lợi ích của từng đường, vào tông và tán tu.
+- versionCode 923.
 
 ## Các phiên bản
 
@@ -107,6 +102,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.2 | Cửu Giai Tranh Phong | Tông môn chín bậc, tranh cử ba đường, bí truyền, Bảo khố theo chức; tán tu có lợi riêng; khử răng cưa Nhẹ, Mạnh |
 | 5.2.1 | Nét Mực Vô Xỉ | Bỏ đường viền làm đậm chữ sách (gốc của răng cưa); độ đậm theo đúng nét của font |
 | 5.2.2 | Thập Lục Huyền Quang | Theo KOReader: sau mỗi trang xin màn e-ink làm tươi 16 mức xám; tùy chọn Làm tươi mực; độ đậm 6 mức đánh số |
+| 5.2.3 | Chiêu Hiền Thư Lệnh | Tán tu mặc định, thư chiêu mộ; độ đậm 5 mức; bảng chỉnh gọn; màn dò e-ink |
 
 ## Build (Windows, dòng lệnh)
 

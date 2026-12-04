@@ -349,6 +349,25 @@ class TongMonTest {
     }
 
     @Test
+    fun recruitmentLetters() {
+        awaken()
+        TongMon.started = true
+        Store.daySeconds[Store.today()] = 600
+        TongMon.check()
+        val s = TongMon.inviteSect
+        assertTrue(s >= 0)
+        assertTrue(TongMon.invite()!!.contains(TongMon.SECTS[s].name))
+        val o = TongMon.toJson()
+        TongMon.reset()
+        TongMon.read(o)
+        assertEquals(s, TongMon.inviteSect)
+        assertTrue(TongMon.acceptInvite())
+        assertEquals(s, TongMon.sect)
+        assertEquals(TongMon.INVITE_GONG, TongMon.gongs)
+        assertEquals(-1, TongMon.inviteSect)
+    }
+
+    @Test
     fun oldSavesKeepTheirRank() {
         awaken()
         assertTrue(TongMon.join(TongMon.KIEM_LU))

@@ -2,6 +2,27 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2.2 · Thập Lục Huyền Quang
+
+Chữ mịn trên điện thoại mà răng cưa trên iReader: lỗi nằm ở cách màn e-ink làm tươi, không ở nét chữ.
+
+- Nhiều máy đọc Android cho app ngoài làm tươi bằng sóng nhanh chỉ có đen và trắng (DU, A2). Viền xám làm mịn chữ bị ép
+  thành đen hoặc trắng, nên chữ răng cưa; trình đọc mặc định của máy thì được làm tươi 16 mức xám.
+- KOReader (android-luajit-launcher, `device/epd`) tự xin màn vẽ lại bằng sóng 16 mức xám qua API ẩn của từng hãng chip.
+  Gác sách nay làm y như vậy (`ui/Epd.kt`): dò một lần xem máy có API nào (Allwinner, Rockchip đời 30xx, 33xx, 35xx,
+  Qualcomm, Freescale), rồi sau mỗi lần lật trang và khi mở sách thì xin một khung GL16 (không nháy) hoặc GC16 (có nháy).
+- **Làm tươi mực e-ink** ở Cài đặt › Giao diện và trong menu Thêm khi đọc: Mặc định (để máy tự làm), **Rõ nét** (mặc
+  định, 16 mức xám, không nháy), Rõ nét có nháy.
+- Cài đặt › Thông tin có dòng **Màn e-ink**: tên API dò được và chip của máy; nếu ghi `none` là máy không có API nào
+  trong số đã biết.
+- **Độ đậm** còn sáu mức đánh số **1 – 6**, hiện cả sáu ô giữa hai mũi tên ‹ › ở thẻ Chữ; mức đang chọn nền đen chữ
+  trắng. Bitter dùng đúng mặt chữ của mức (300 – 800). Font thêm vào và font máy: font có trục đậm nhạt (variable) đổi
+  theo trục của chính nó; font chỉ một mặt chữ thì từ mức 3 được tô dày bằng bóng chữ mềm hai bên (tròn, dưới một
+  điểm ảnh), không phải đường viền góc nhọn cũ. Mức 1 và 2 của loại font này như nhau, vì font không có nét mảnh hơn.
+- Thêm font gọn hơn: bỏ nút «+ Thêm» cạnh ô font; dòng cuối danh sách font là «Thêm font từ máy».
+- Menu Thêm khi đọc: bỏ nút Home trùng (đã có ở thanh dưới) và mục Báo tin tu tiên ở chân trang.
+- versionCode 922.
+
 ## Bản 5.2.1 · Nét Mực Vô Xỉ
 
 Tìm ra gốc răng cưa của chữ sách: răng cưa đổi chỗ theo độ đậm.

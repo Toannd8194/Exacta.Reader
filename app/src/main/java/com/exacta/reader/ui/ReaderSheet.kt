@@ -3,6 +3,7 @@ package com.exacta.reader.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Color
 import android.graphics.RectF
 import android.view.MotionEvent
@@ -195,19 +196,28 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         }
     }
 
+    /** 5.2.3: a row split in two, for two settings side by side. */
+    private fun halves(k: Ink, r: RectF): Pair<RectF, RectF> {
+        val gap = 28 * k.u
+        val w = (r.width() - gap) / 2
+        return RectF(r.left, r.top, r.left + w, r.bottom) to RectF(r.right - w, r.top, r.right, r.bottom)
+    }
+
+    /** Label width of a half row. */
+    private fun halfLabelW(k: Ink) = 112 * k.u
+
     /** A value with − and + on either side (and an optional reset in the middle). */
-    private fun stepper(c: Canvas, k: Ink, r: RectF, label: String, value: String, onStep: (Int) -> Unit, onReset: (() -> Unit)? = null) {
+    private fun stepper(c: Canvas, k: Ink, r: RectF, label: String, value: String, onStep: (Int) -> Unit, onReset: (() -> Unit)? = null,
+                        lw: Float = labelW(k), bw: Float = 92 * k.u) {
         val u = k.u
-        val lw = labelW(k)
-        k.text(c, label, r.left, r.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
-        val bw = 92 * u
+        k.text(c, k.fit(label, lw - 6 * u, k.smallBold), r.left, r.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
         val minus = RectF(r.left + lw, r.top, r.left + lw + bw, r.bottom)
         val plus = RectF(r.right - bw, r.top, r.right, r.bottom)
-        val mid = RectF(minus.right + 10 * u, r.top, plus.left - 10 * u, r.bottom)
+        val mid = RectF(minus.right + 8 * u, r.top, plus.left - 8 * u, r.bottom)
         k.button(c, minus, "−", k.paint(24f, bold = true))
         k.button(c, plus, "+", k.paint(24f, bold = true))
         c.drawRoundRect(mid, 10 * u, 10 * u, k.gray)
-        k.centered(c, value, mid.left, mid.width(), mid.centerY() - k.lineH(k.ui10Bold) / 2, k.ui10Bold)
+        k.centered(c, k.fit(value, mid.width() - 8 * u, k.ui10Bold), mid.left, mid.width(), mid.centerY() - k.lineH(k.ui10Bold) / 2, k.ui10Bold)
         hits.add(minus) { onStep(-1); invalidate() }
         hits.add(plus) { onStep(+1); invalidate() }
         if (onReset != null) hits.add(mid) { onReset(); invalidate() }
@@ -235,28 +245,30 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             fontList(c, k, panel, fonts)
             return
         }
-        val r = rows(k, panel, 4)
-        // Font: the name in a box that drops the list down; adding a font is the list's last line (5.2.2).
-        val lw = labelW(k)
-        k.text(c, "Font", r[0].left, r[0].centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
-        val box = RectF(r[0].left + lw, r[0].top, r[0].right, r[0].bottom)
+        val r = rows(k, panel, 3)
+        // 5.2.3: Font and Cỡ chữ share the first row. Font: the name in a box that drops the list down; adding a
+        // font is the list's last line (5.2.2).
+        val (fr, sr) = halves(k, r[0])
+        val lw = 70 * u
+        k.text(c, "Font", fr.left, fr.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
+        val box = RectF(fr.left + lw, fr.top, fr.right, fr.bottom)
         val name = fonts.firstOrNull { it.first == Store.fontFamily }?.second ?: Store.fontFamily
-        k.button(c, box, "$name  ▾", k.ui10Bold)
+        k.button(c, box, k.fit(name, box.width() - 50 * u, k.ui10Bold) + "  ▾", k.ui10Bold)
         hits.add(box) {
             fontMenu = true
             fontPage = 0
             invalidate()
         }
-        stepper(c, k, r[1], "Cỡ chữ", pct(Store.fontSize), { d ->
+        stepper(c, k, sr, "Cỡ chữ", pct(Store.fontSize), { d ->
             Store.fontSize = step(Store.fontSize, d, 0.05, 0.5, 3.0)
             host.applyPrefs(false)
-        }) {
+        }, {
             Store.fontSize = 1.0
             host.applyPrefs(false)
-        }
-        levels(c, k, r[2])
+        }, lw = 88 * u, bw = 60 * u)
+        levels(c, k, r[1])
         // 5.1.3: smoothing, Nhẹ or Mạnh; the pages are built again with the new filter.
-        choices(c, k, r[3], "Khử răng cưa", Ink.AA_NAMES, Store.khuRang) {
+        choices(c, k, r[2], "Khử răng cưa", Ink.AA_NAMES, Store.khuRang) {
             if (Store.khuRang != it) {
                 Store.khuRang = it
                 host.applyPrefs(true)
@@ -289,7 +301,9 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         for (i in 1..n) {
             val b = RectF(left + (i - 1) * (bw + gap), r.top, left + (i - 1) * (bw + gap) + bw, r.bottom)
             val on = i == BookCss.level()
-            k.button(c, b, "$i", if (on) k.ui10Bold else k.ui10, selected = on)
+            // The chosen level black and 15% larger than the others.
+            if (on) b.inset(-b.width() * 0.075f, -b.height() * 0.075f)
+            k.button(c, b, "$i", if (on) Paint(k.ui10Bold).apply { textSize *= 1.15f } else k.ui10, selected = on)
             hits.add(b) { pick(i); invalidate() }
         }
     }
@@ -335,40 +349,45 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     }
 
     private fun page(c: Canvas, k: Ink, panel: RectF) {
-        val r = rows(k, panel, 5)
-        stepper(c, k, r[0], "Giãn dòng", em(Store.lineHeight), { d ->
+        // 5.2.3: two settings a row, so the sheet is a row shorter.
+        val r = rows(k, panel, 3)
+        val hl = 100 * k.u
+        val hb = 46 * k.u
+        val (a0, b0) = halves(k, r[0])
+        val (a1, b1) = halves(k, r[1])
+        stepper(c, k, a0, "Giãn dòng", em(Store.lineHeight), { d ->
             Store.lineHeight = step(Store.lineHeight, d, 0.1, 1.0, 2.6)
             host.applyPrefs(false)
-        }) {
+        }, {
             Store.lineHeight = 1.7
             host.applyPrefs(false)
-        }
-        stepper(c, k, r[1], "Lề hai bên", em(Store.margins), { d ->
+        }, hl, hb)
+        stepper(c, k, b0, "Lề hai bên", em(Store.margins), { d ->
             Store.margins = step(Store.margins, d, 0.1, 0.0, 3.0)
             host.applyPrefs(false)
-        }) {
+        }, {
             Store.margins = 1.0
             host.applyPrefs(false)
-        }
+        }, hl, hb)
         val ps = Store.paraSpacing
-        stepper(c, k, r[2], "Giãn đoạn", if (ps == null) "Theo sách" else em(ps), { d ->
+        stepper(c, k, a1, "Giãn đoạn", if (ps == null) "Theo sách" else em(ps), { d ->
             Store.paraSpacing = step(ps ?: 0.5, if (ps == null) 0 else d, 0.1, 0.0, 2.5)
             host.applyPrefs(false)
-        }) {
+        }, {
             Store.paraSpacing = null
             host.applyPrefs(false)
-        }
-        choices(c, k, r[3], "Căn chữ", listOf("Đều hai bên", "Trái"), if (Store.justify) 0 else 1) {
-            Store.justify = it == 0
-            host.applyPrefs(false)
-        }
-        stepper(c, k, r[4], "Thụt đầu dòng", if (Store.indentEm <= 0) "Tắt" else em(Store.indentEm), { d ->
+        }, hl, hb)
+        stepper(c, k, b1, "Thụt đầu", if (Store.indentEm <= 0) "Tắt" else em(Store.indentEm), { d ->
             Store.indentEm = step(Store.indentEm, d, 0.5, 0.0, 4.0)
             Store.indent = Store.indentEm > 0
             host.applyPrefs(false)
-        }) {
+        }, {
             Store.indentEm = 0.0
             Store.indent = false
+            host.applyPrefs(false)
+        }, hl, hb)
+        choices(c, k, r[2], "Căn chữ", listOf("Đều hai bên", "Trái"), if (Store.justify) 0 else 1) {
+            Store.justify = it == 0
             host.applyPrefs(false)
         }
     }
@@ -401,15 +420,15 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         val options = listOf<Triple<String, String, () -> Unit>>(
             Triple("Chạm để lật tới", if (Store.swapTaps) "Bên trái" else "Bên phải") { Store.swapTaps = !Store.swapTaps },
             Triple("Chân trang", footers[Store.footerMode.coerceIn(0, 2)]) { Store.footerMode = (Store.footerMode + 1) % 3 },
-            Triple("Tên sách trên đầu trang", if (Store.showHeader) "Hiện" else "Ẩn") { Store.showHeader = !Store.showHeader },
+            Triple("Tên sách đầu trang", if (Store.showHeader) "Hiện" else "Ẩn") { Store.showHeader = !Store.showHeader },
             Triple("Ngắt từ cuối dòng", if (Store.hyphens) "Bật" else "Tắt") { Store.hyphens = !Store.hyphens },
-            Triple("Tự làm sạch màn hình", if (Store.refreshEvery > 0) "Mỗi ${Store.refreshEvery} trang" else "Tắt") {
+            Triple("Tự làm sạch", if (Store.refreshEvery > 0) "Mỗi ${Store.refreshEvery} trang" else "Tắt") {
                 Store.refreshEvery = refresh[(refresh.indexOf(Store.refreshEvery) + 1) % refresh.size]
             },
             Triple("Làm tươi mực", com.exacta.reader.ui.Epd.NAMES[Store.epd.coerceIn(0, 2)]) { Store.epd = (Store.epd + 1) % 3 },
         )
         val top = panel.top + ah + 14 * u
-        val cols = 2
+        val cols = 3
         // Every option on the one page: the cards share the room left.
         val rowsN = (options.size + cols - 1) / cols
         val cardH = ((panel.bottom - top - (rowsN - 1) * gap) / rowsN).coerceIn(52 * u, 76 * u)

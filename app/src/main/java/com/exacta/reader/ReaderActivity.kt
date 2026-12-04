@@ -132,7 +132,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
             addView(footerRight, LinearLayout.LayoutParams(-2, -2))
         }
         topBar = buildTopBar()
-        val sheetH = (resources.displayMetrics.heightPixels * 0.56f).toInt()
+        val sheetH = (resources.displayMetrics.heightPixels * 0.47f).toInt()   // 5.2.3: a row shorter (0.56 before)
         sheet = ReaderSheet(this, this).apply { visibility = View.GONE; normalHeight = sheetH }
         corner = MarkCorner()
         val page = FrameLayout(this).apply {

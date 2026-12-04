@@ -11,12 +11,14 @@ import android.graphics.RectF
  */
 abstract class PagedTextActivity : TabActivity() {
     abstract fun asset(): String
+    /** The text itself: the asset, unless a screen builds its own (5.2.3, the e-ink probe). */
+    open fun text(): String = assets.open(asset()).bufferedReader(Charsets.UTF_8).readText()
     override fun tabs() = listOf(title())
 
     private class Line(val s: String, val y: Float, val p: Paint, val head: Boolean)
 
     private val blocks by lazy {
-        assets.open(asset()).bufferedReader(Charsets.UTF_8).readText()
+        text()
             .split(Regex("""\r?\n\s*\r?\n""")).map { it.trim().replace(Regex("""\s*\r?\n\s*"""), " ") }.filter { it.isNotEmpty() }
     }
     private var cache: Pair<String, List<List<Line>>>? = null

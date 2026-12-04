@@ -135,9 +135,8 @@ class SettingsActivity : TabActivity() {
             },
         )
         else -> listOf(
-                Row("Tiên Thư Các ${BuildConfigInfo.VERSION} · ${BienNienActivity.CURRENT}", "Gác sách của người tu tiên · máy đọc e-ink Android", null),
                 Row("Biên niên phát triển", "Từ Exacta.OS trên Xteink X4 · ${BienNienActivity.COUNT} thế hệ, nay là ${BienNienActivity.CURRENT}") { startActivity(android.content.Intent(this, BienNienActivity::class.java)) },
-                Row("Màn e-ink · " + Epd.platform(), Epd.device(), null),
+                Row("Màn e-ink · " + Epd.platform(), Epd.device() + " · chạm để dò") { startActivity(android.content.Intent(this, EpdProbeActivity::class.java)) },
                 Row("Sao lưu dữ liệu", "Chép tiến độ, tu vi, pháp bảo, đạo hiệu vào ExactaReader/backup") { backup() },
                 Row("Khôi phục từ bản sao lưu", "Thay toàn bộ dữ liệu bằng một bản sao lưu") { restore() },
         )
@@ -147,14 +146,23 @@ class SettingsActivity : TabActivity() {
         val u = k.u
         val rows = rows(tab)
         var top = area.top
-        // The logo and a few words on the house head the about tab (5.1).
-        val intro = if (tab == 3) k.wrap(INTRO, area.width(), k.small, 9) else emptyList()
-        val logoH = if (tab == 3) 96 * u + 14 * u + intro.size * k.lineH(k.small) + 20 * u else 0f
+        // 5.2.3: one card heads the about tab: the logo on the left; the name, version and a few words on the house
+        // on the right.
+        val pad = 18 * u
+        val s = 112 * u
+        val textW = area.width() - 2 * pad - s - pad
+        val intro = if (tab == 3) k.wrap(INTRO, textW, k.small, 9) else emptyList()
+        val textH = k.lineH(k.ui10Bold) + k.lineH(k.smallBold) + 8 * u + intro.size * k.lineH(k.small)
+        val logoH = if (tab == 3) maxOf(s, textH) + 2 * pad + 10 * u else 0f
         if (tab == 3 && page == 0) {
-            val s = 96 * u
-            k.logo(c, area.centerX() - s / 2, top, s)
-            var ty = top + s + 14 * u
-            for (l in intro) { k.centered(c, l, area.left, area.width(), ty, k.small); ty += k.lineH(k.small) }
+            val card = RectF(area.left, top, area.right, top + logoH - 10 * u)
+            k.card(c, card)
+            k.logo(c, card.left + pad, card.centerY() - s / 2, s)
+            val tx = card.left + pad + s + pad
+            var ty = card.centerY() - textH / 2
+            k.text(c, "Tiên Thư Các ${BuildConfigInfo.VERSION}", tx, ty, k.ui10Bold); ty += k.lineH(k.ui10Bold)
+            k.text(c, BienNienActivity.CURRENT, tx, ty, k.smallBold); ty += k.lineH(k.smallBold) + 8 * u
+            for (l in intro) { k.text(c, l, tx, ty, k.small); ty += k.lineH(k.small) }
             top += logoH
         }
         val rowH = 84 * u

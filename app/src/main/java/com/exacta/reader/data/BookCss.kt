@@ -36,8 +36,8 @@ object BookCss {
     private val BITTER_FACES = listOf("Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black")
     private val BITTER_WEIGHT = intArrayOf(300, 400, 500, 600, 700, 800, 900)
     private val BITTER_BOLD = listOf("SemiBold", "Bold", "ExtraBold", "Black", "Black", "Black", "Black")
-    const val WEIGHT_MIN = 300
-    const val WEIGHT_MAX = 800
+    const val WEIGHT_MIN = 500
+    const val WEIGHT_MAX = 900
 
     /**
      * The CSS weight asked for now, on the font's own faces (5.2.1): a whole hundred from 300 to 900. The text
@@ -50,8 +50,8 @@ object BookCss {
     fun pctMin() = Math.round(WEIGHT_MIN * 100f / Store.weightRef)
     fun pctMax() = Math.round(WEIGHT_MAX * 100f / Store.weightRef)
 
-    /** 5.2.2: six levels, numbered 1 to 6 (CSS weight 300 to 800). */
-    const val LEVELS = 6
+    /** 5.2.3: five levels, numbered 1 to 5 (CSS weight 500 to 900); level 3 is the old level 5 (700). */
+    const val LEVELS = 5
     fun level() = (weight() - WEIGHT_MIN) / 100 + 1
     fun setLevel(n: Int) {
         Store.weightPct = Math.round((WEIGHT_MIN + 100 * (n.coerceIn(1, LEVELS) - 1)) * 100f / Store.weightRef)
@@ -83,8 +83,8 @@ object BookCss {
 
     private fun variableFamily() = userFonts().firstOrNull { it.family == Store.fontFamily }?.files?.any { isVariable(it.first) } == true
 
-    /** The shadow width in CSS px for a font without its own faces: none at levels 1 and 2. */
-    fun shadowPx(): Float = if (Store.fontFamily == "Bitter" || variableFamily()) 0f else maxOf(0, level() - 2) * 0.15f
+    /** The shadow width in CSS px for a font without its own faces: none at level 1. */
+    fun shadowPx(): Float = if (Store.fontFamily == "Bitter" || variableFamily()) 0f else (level() - 1) * 0.15f
 
     /** Changing the weight needs the pages built again when the weight is in the chapters' CSS (a shadow). */
     fun weightNeedsRebuild() = Store.fontFamily != "Bitter" && !variableFamily()

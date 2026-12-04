@@ -668,12 +668,17 @@ class ScreensTest {
         shoot(root(a), "bicanh_master")
         com.exacta.reader.data.TongMon.reset()
         com.exacta.reader.data.TongMon.started = true
+        // 5.2.3: one tán tu page with a letter of recruitment; the sects open from its button.
+        com.exacta.reader.data.TongMon.inviteSect = 0
+        com.exacta.reader.data.TongMon.inviteUntil = Store.today() + 6
         val t = Robolectric.buildActivity(TongMonActivity::class.java).setup().get()
         idle()
-        shoot(root(t), "tongmon_choose")
-        t.selectTab(1)
-        idle()
         shoot(root(t), "tongmon_tantu")
+        com.exacta.reader.data.TongMon.inviteSect = -1
+        t.picking = true
+        t.refresh()
+        idle()
+        shoot(root(t), "tongmon_choose")
     }
 
     @Test fun dongPhu() {
@@ -833,7 +838,7 @@ class ScreensTest {
         for (t in 0..5) {
             // 4: the contents' range grid; 5: the pages marked.
             val sheet = ReaderSheet(a, host).apply { tab = minOf(t, 3); if (t == 4) { tab = 0; rangePick = true }; if (t == 5) { tab = 0; showMarks = true } }
-            val sh = if (t == 0 || t >= 4) h else (h * 0.56f).toInt()
+            val sh = if (t == 0 || t >= 4) h else (h * 0.47f).toInt()
             sheet.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(sh, View.MeasureSpec.EXACTLY))
             sheet.layout(0, 0, w, sh)
             val bmp = Bitmap.createBitmap(w, sh, Bitmap.Config.ARGB_8888)

@@ -23,7 +23,33 @@ import java.time.LocalDate
 class TongMonActivity : TabActivity() {
     override fun title() = if (TongMon.joined()) TongMon.SECTS[TongMon.sect].name else "Tông Môn"
     override fun right() = if (TongMon.joined()) "${TongMon.RANKS[TongMon.rank()]} · ${TongMon.gongs} cống hiến" else if (TongMon.hunted()) "Phản đồ" else "Tán tu"
-    override fun tabs() = if (TongMon.joined()) listOf("Đại điện", "Tranh cử", "Nhiệm vụ", "Bảo khố", "Bí truyền", "Đại bỉ") else listOf("Tông môn", "Tán tu")
+    // 5.2.3: outside a sect the cultivator simply is a tán tu: one page, no tabs; the sects that would take them
+    // open from a small button (or come with a letter of recruitment).
+    override fun tabs() = if (TongMon.joined()) listOf("Đại điện", "Tranh cử", "Nhiệm vụ", "Bảo khố", "Bí truyền", "Đại bỉ") else listOf("Tán tu")
+    override fun titleInfo(): (() -> Unit) = { waysDialog() }
+    internal var picking = false
+    private val NL = System.lineSeparator()
+
+    /** What each way gives: in a sect, and as a tán tu. */
+    private fun waysDialog() {
+        val sectPerk = if (TongMon.joined()) "Ưu đãi riêng của ${TongMon.SECTS[TongMon.sect].name}: ${TongMon.SECTS[TongMon.sect].perk}." else "Mỗi tông một ưu đãi riêng theo đường tu của tông."
+        val msg = (listOf(
+            "VÀO TÔNG",
+            "• $sectPerk",
+            "• Bổng ngày và bổng tuần, tăng theo chức.",
+            "• Chín bậc từ Ngoại môn tới Tông chủ, lên bằng tranh cử theo một trong ba đường: Công lao, Tỷ thí, Nhân vọng.",
+            "• Nhiệm vụ tuần, đại bỉ mỗi quý, đọc trọn sách: lập cống hiến.",
+            "• Bảo khố đổi cống hiến lấy ngọc giản, đan phương, khoáng thạch; từ Chân truyền được giảm giá, tới Tông chủ giảm 20%.",
+            "• Trấn tông bí truyền ba tầng, chồng thêm lên ưu đãi của tông.",
+            "• Đổi lại: bỏ tông là phản tông, mất hết và bị phạt, chức càng cao phạt càng nặng.",
+            "",
+            "TÁN TU",
+        ) + TongMon.TAN_TU_PERKS.map { "• $it." } + listOf(
+            "• Thỉnh thoảng có tông gửi thư chiêu mộ: nhận thư thì vào tông kèm ${TongMon.INVITE_GONG} cống hiến.",
+            "• Đổi lại: không Bảo khố, bí truyền, Tàng Kinh từ tầng 4.",
+        )).joinToString(NL)
+        AlertDialog.Builder(this).setTitle("Lợi ích của từng đường").setMessage(msg).setPositiveButton("Đã hiểu", null).show()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Store.checkRealm()
@@ -31,7 +57,7 @@ class TongMonActivity : TabActivity() {
     }
 
     override fun content(c: Canvas, k: Ink, area: RectF, tab: Int, page: Int, hits: Hits): Int {
-        if (!TongMon.joined()) return if (tab == 0) choose(c, k, area, hits) else tanTu(c, k, area)
+        if (!TongMon.joined()) return if (picking) choose(c, k, area, hits) else tanTu(c, k, area, hits)
         return when (tab) {
             0 -> sect(c, k, area, hits)
             1 -> election(c, k, area, page, hits)
@@ -106,11 +132,14 @@ class TongMonActivity : TabActivity() {
         y = para(c, k, intro, a.left, y, a.width(), small, 4) + 10 * u
         val gap = 8 * u
         val h = minOf(2 * 14 * u + k.lineH(k.ui10Bold) + 4 * u + k.lineH(small), (a.bottom - y - (list.size - 1) * gap) / list.size.coerceAtLeast(1))
+        val back = RectF(a.right - 200 * u, a.bottom - 48 * u, a.right, a.bottom)
         for ((n, i) in list.withIndex()) {
-            if (y + h > a.bottom + u) break
+            if (y + h > back.top - gap + u) break
             sectCard(c, k, RectF(a.left, y, a.right, y + h), i, n == 0, hits)
             y += h + gap
         }
+        k.button(c, back, "‹ Về tán tu", k.smallBold)
+        hits.add(back) { picking = false; refresh() }
         return 1
     }
 
@@ -123,7 +152,11 @@ class TongMonActivity : TabActivity() {
                 "Trong tông có chín bậc, từ Ngoại môn tới Tông chủ, lên bậc bằng tranh cử; có Bảo khố, bí truyền của tông, bổng ngày và bổng tuần. " +
                 "Vào tông thì mất ưu đãi tán tu. Bỏ tông là phản tông: mất hết, bị phạt, chức càng cao phạt càng nặng.")
         if (TongMon.canJoin()) d.setPositiveButton("Bái nhập") { _, _ ->
-            if (TongMon.join(i)) toast("Đã bái nhập ${s.name}")
+            if (TongMon.join(i)) {
+                toast("Đã bái nhập ${s.name}")
+                picking = false
+                selectTab(0)
+            }
             refresh()
         }
         d.setNegativeButton("Suy nghĩ thêm", null).show()
@@ -393,7 +426,7 @@ class TongMonActivity : TabActivity() {
 
     // --- Tán tu ---------------------------------------------------------------------------------------------
 
-    private fun tanTu(c: Canvas, k: Ink, a: RectF): Int {
+    private fun tanTu(c: Canvas, k: Ink, a: RectF, hits: Hits): Int {
         val u = k.u
         val small = k.small
         val sb = k.smallBold
@@ -407,7 +440,34 @@ class TongMonActivity : TabActivity() {
         }
         y += 10 * u
         k.pair(c, "Linh thạch tự lực mỗi ngày", "${TongMon.tanTuStipend()} · đã nhận ${TongMon.tanTuTotal}", a.left, y, a.width(), sb, sb); y += sl + 6 * u
-        k.pair(c, "Đổi lại", "không Bảo khố, bí truyền, Tàng Kinh từ tầng 4", a.left, y, a.width())
+        k.pair(c, "Đổi lại", "không Bảo khố, bí truyền, Tàng Kinh từ tầng 4", a.left, y, a.width()); y += sl + 18 * u
+        // 5.2.3: a sect's letter of recruitment, when one came; then the small button to seek a sect oneself.
+        val bh = 48 * u
+        val join = RectF(a.right - 250 * u, a.bottom - bh, a.right, a.bottom)
+        TongMon.invite()?.let { text ->
+            val lines = k.wrap(text, a.width() - 28 * u, small, 3)
+            val ch = 14 * u + k.lineH(k.ui10Bold) + 4 * u + lines.size * sl + 10 * u + bh + 14 * u
+            val card = RectF(a.left, y, a.right, minOf(y + ch, join.top - 12 * u))
+            k.card(c, card, selected = false)
+            var cy = card.top + 14 * u
+            k.text(c, "THƯ CHIÊU MỘ · còn ${TongMon.inviteUntil - Store.today() + 1} ngày", card.left + 14 * u, cy, k.ui10Bold)
+            cy += k.lineH(k.ui10Bold) + 4 * u
+            for (l in lines) { k.text(c, l, card.left + 14 * u, cy, small); cy += sl }
+            val take = RectF(card.right - 14 * u - 230 * u, card.bottom - 14 * u - bh, card.right - 14 * u, card.bottom - 14 * u)
+            val skip = RectF(take.left - 12 * u - 150 * u, take.top, take.left - 12 * u, take.bottom)
+            k.button(c, take, "Nhận thư (+${TongMon.INVITE_GONG})", k.smallBold, selected = true)
+            k.button(c, skip, "Để sau", k.smallBold)
+            hits.add(take) {
+                if (TongMon.acceptInvite()) { toast("Đã bái nhập ${TongMon.SECTS[TongMon.sect].name}"); selectTab(0) }
+                refresh()
+            }
+            hits.add(skip) { TongMon.declineInvite(); refresh() }
+        }
+        k.button(c, join, "Bái nhập tông môn ›", k.smallBold, enabled = TongMon.canJoin())
+        hits.add(join) {
+            if (TongMon.canJoin()) { picking = true; refresh() }
+            else toast(if (TongMon.banned()) "Tiếng phản đồ còn vang: chưa tông nào nhận" else "Linh căn thức tỉnh (Luyện Khí trung kỳ) thì các tông mới nhận")
+        }
         return 1
     }
 

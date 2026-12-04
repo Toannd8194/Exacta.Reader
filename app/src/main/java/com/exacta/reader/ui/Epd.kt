@@ -31,9 +31,95 @@ object Epd {
     /** The chip and model, for the about tab: tells which API a device should take. */
     fun device(): String = "${Build.MANUFACTURER} ${Build.MODEL} · ${Build.HARDWARE} · ${Build.BOARD}"
 
+    /**
+     * Lifts Android's block on hidden framework methods for this app (the meta-reflection way), so the vendor
+     * calls below and the listing in [report] can see them. Fails quietly where the system forbids it.
+     */
+    private var exempted = false
+    private fun exempt() {
+        if (exempted) return
+        exempted = true
+        try {
+            val forName = Class::class.java.getDeclaredMethod("forName", String::class.java)
+            val getMethod = Class::class.java.getDeclaredMethod("getDeclaredMethod", String::class.java, arrayOf<Class<*>>()::class.java)
+            val vm = forName.invoke(null, "dalvik.system.VMRuntime") as Class<*>
+            val runtime = (getMethod.invoke(vm, "getRuntime", null) as Method).invoke(null)
+            val set = getMethod.invoke(vm, "setHiddenApiExemptions", arrayOf<Class<*>>(Array<String>::class.java)) as Method
+            set.invoke(runtime, arrayOf("L") as Any)
+        } catch (_: Throwable) {
+        }
+    }
+
+    private val WORDS = Regex("(?i)eink|e_ink|epd|tcon|waveform|einkmode|refreshmode|updatemode|ebook|paper|flush|gc16|a2mode|ireader|zhangyue")
+
+    /**
+     * 5.2.3: what this firmware offers for e-ink, as text for a paged screen the reader can photograph. KOReader
+     * has no MediaTek controller, so the iReader's own calls have to be found on the device: classes in the
+     * framework jars, methods of the view and surface classes, system services and properties whose names
+     * speak of e-ink.
+     */
+    fun report(ctx: android.content.Context): String {
+        exempt()
+        probe()
+        val out = StringBuilder()
+        fun head(s: String) = out.append("\n\n## ").append(s).append("\n\n")
+        out.append("## Máy\n\n").append(device()).append(" · Android ").append(Build.VERSION.RELEASE)
+            .append(" (API ").append(Build.VERSION.SDK_INT).append(") · API dò được: ").append(kind)
+            .append("\n\n").append(Build.FINGERPRINT)
+        head("Lớp trong framework")
+        val classes = sortedSetOf<String>()
+        val jars = (java.io.File("/system/framework").listFiles() ?: emptyArray()).filter { it.name.endsWith(".jar") } +
+            listOf("/system_ext/framework", "/vendor/framework", "/product/framework").flatMap { d ->
+                (java.io.File(d).listFiles() ?: emptyArray()).filter { it.name.endsWith(".jar") }
+            }
+        val names = Regex("(?i)framework|mediatek|mtk|eink|epd|ireader|zhangyue|zy")
+        for (jar in jars.filter { names.containsMatchIn(it.name) }) {
+            try {
+                @Suppress("DEPRECATION")
+                val dex = dalvik.system.DexFile(jar.path)
+                for (name in dex.entries()) if (WORDS.containsMatchIn(name.substringAfterLast('.'))) classes.add(name + " (" + jar.name + ")")
+            } catch (_: Throwable) {
+            }
+            if (classes.size > 80) break
+        }
+        out.append(if (classes.isEmpty()) "Không thấy (hoặc không đọc được ${jars.size} tệp jar)." else classes.joinToString("\n\n") { it.replace(".", ". ") })
+        head("Hàm trong các lớp hiển thị")
+        val owners = listOf("android.view.View", "android.view.ViewRootImpl", "android.view.Surface", "android.view.SurfaceControl",
+            "android.view.Window", "android.app.Activity", "android.view.WindowManagerGlobal", "android.view.Display",
+            "android.view.ThreadedRenderer", "android.os.PowerManager") + classes.map { it.substringBefore(" (") }.take(12)
+        var any = false
+        for (o in owners) {
+            val cls = try { Class.forName(o) } catch (_: Throwable) { null } ?: continue
+            val ms = try { cls.declaredMethods.toList() } catch (_: Throwable) { emptyList() }
+            val hit = ms.filter { o in classes.map { c -> c.substringBefore(" (") } || WORDS.containsMatchIn(it.name) }
+                .map { m -> m.name + "(" + m.parameterTypes.joinToString(", ") { p -> p.simpleName } + ")" }.distinct().take(40)
+            if (hit.isNotEmpty()) {
+                any = true
+                out.append(o.substringAfterLast('.')).append(": ").append(hit.joinToString(" · ")).append("\n\n")
+            }
+        }
+        if (!any) out.append("Không thấy.")
+        head("Dịch vụ hệ thống")
+        val services = try {
+            @Suppress("UNCHECKED_CAST")
+            (Class.forName("android.os.ServiceManager").getMethod("listServices").invoke(null) as Array<String>).toList()
+        } catch (_: Throwable) { emptyList() }
+        val sHit = services.filter { WORDS.containsMatchIn(it) || it.contains("display", true) }
+        out.append(if (sHit.isEmpty()) "Không thấy (đọc được ${services.size} dịch vụ)." else sHit.joinToString(" · "))
+        head("Thuộc tính hệ thống")
+        val props = try {
+            val p = Runtime.getRuntime().exec(arrayOf("getprop"))
+            p.inputStream.bufferedReader().readLines().also { p.destroy() }
+        } catch (_: Throwable) { emptyList() }
+        val pHit = props.filter { WORDS.containsMatchIn(it) }.take(40)
+        out.append(if (pHit.isEmpty()) "Không thấy (đọc được ${props.size} dòng)." else pHit.joinToString("\n\n"))
+        return out.toString()
+    }
+
     @Synchronized
     private fun probe() {
         if (kind.isNotEmpty()) return
+        exempt()
         kind = try {
             val m = Class.forName("android.view.ViewRootImpl").getDeclaredMethod("setRefreshMode", Int::class.javaPrimitiveType)
             m.isAccessible = true

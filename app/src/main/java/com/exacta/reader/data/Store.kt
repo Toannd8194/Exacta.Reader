@@ -241,7 +241,7 @@ object Store {
     var birthDay = 0
     var birthMonth = 0
     var textWeight = 3          // 2.4 and before: 0 Mảnh … 5 Rất đậm (read once into weightRef)
-    var weightRef = 600         // CSS weight of 100%: the step the reader had in 2.4
+    var weightRef = 700         // CSS weight of 100%: the step the reader had in 2.4
     var weightPct = 100         // độ đậm, 5% a step
     var chanTu = false          // 2.6: thọ nguyên is real; a span run out is tọa hóa
     var footerMode = 0          // 0 chương · %, 1 chỉ %, 2 ẩn

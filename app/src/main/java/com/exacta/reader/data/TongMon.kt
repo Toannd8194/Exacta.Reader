@@ -257,6 +257,84 @@ object TongMon {
         "Tự ngộ: chữ tham ngộ ngọc giản +10%",
         "Không ràng buộc: không nhiệm vụ, không tranh cử, rời đi cũng chẳng ai truy",
     )
+    // --- Thư chiêu mộ (5.2.3) ------------------------------------------------------------------------------
+
+    /**
+     * While a tán tu reads, now and then a sect comes to recruit: one of thirty happenings, the letter good for
+     * seven days. Taking it joins that sect with a gift of cống hiến; letting it pass costs nothing.
+     */
+    val INVITES = listOf(
+        "Một trưởng lão {s} đi ngang động phủ, thấy đạo hữu đọc sách thâu đêm, để lại một lệnh bài chiêu mộ.",
+        "Hạc giấy của {s} đáp xuống bàn sách, trong cánh hạc là thư mời nhập môn.",
+        "Đệ tử chấp sự {s} tìm tới tận nơi: tông chủ nghe danh người đọc chăm, muốn thu nhận.",
+        "Trên chợ Phường thị, một lão nhân {s} trả hộ đạo hữu tiền khoáng thạch, rồi ngỏ lời mời về tông.",
+        "Giữa bí cảnh, đạo hữu cứu một đệ tử {s} bị thương; hôm sau tông gửi thư cảm tạ kèm lời mời.",
+        "{s} mở đại điển thu đồ mười năm một lần, tên đạo hữu được xướng lên trong danh sách.",
+        "Một kiếm quang hạ xuống trước cửa: sứ giả {s} mang ngọc giản chiêu hiền.",
+        "Trận văn trên cuốn sách đang đọc bỗng sáng: đó là ấn ký tìm người có duyên của {s}.",
+        "Đạo hữu giải được câu đố khắc trên bia đá cổ; {s} vốn treo câu đố ấy để chọn đệ tử.",
+        "Một sư tỷ {s} mượn sách của đạo hữu, trả lại kèm thư tiến cử của sư phụ nàng.",
+        "Đêm rằm, chuông {s} vọng tới chín tiếng: tông đang gọi người có căn cơ đọc sách.",
+        "Tông chủ {s} nằm mộng thấy một ngọn đèn đọc sách ở phương xa, sai người đi tìm, tìm ra đạo hữu.",
+        "{s} mất một bộ kinh thư; đạo hữu chép lại được từ trí nhớ, tông muốn giữ người tài.",
+        "Trận mưa linh khí đổ xuống nơi đạo hữu ngồi đọc; {s} lần theo dấu linh khí mà tới.",
+        "Một đạo đồng {s} đứng chờ ba ngày ngoài cửa, chỉ để trao một phong thư mời.",
+        "Trên đường về, đạo hữu gặp xe ngựa {s} gãy bánh; sửa giúp xong, chủ xe mời về tông làm khách khanh, rồi làm đệ tử.",
+        "Tàng Kinh các của {s} thiếu người hiểu sách; trưởng lão quản các nghe đạo hữu đọc nhiều, đích thân gửi thư.",
+        "Đại bỉ của {s} cần thêm người; tông phá lệ mời tán tu có tiếng chăm đọc.",
+        "Một linh thú nhỏ của {s} lạc tới động phủ, đeo trên cổ thư chiêu mộ chủ nó viết.",
+        "Ngày đạo hữu đọc trọn sách, mây lành kết thành chữ trên trời; {s} thấy điềm lành, sai người tới mời.",
+        "Sư huynh {s} thua đạo hữu một ván cờ, hẹn trả nợ bằng một suất nhập môn.",
+        "{s} vừa mở thêm một mạch linh, cần đệ tử mới giữ mạch; thư mời gửi tới những người đọc chăm nhất vùng.",
+        "Đạo hữu viết vài dòng bình sách treo ở quán trà; một trưởng lão {s} đọc được, để lại danh thiếp.",
+        "Kiếp vân tan qua đỉnh núi đạo hữu ở; {s} cho rằng người ở đó có phúc duyên, sai sứ tới.",
+        "Tán tu cùng đường giới thiệu đạo hữu với {s}: \"người này đọc sách như ăn cơm\".",
+        "Ngọc bội cũ đạo hữu nhặt được hóa ra là tín vật của {s}; tông mời người giữ tín vật về núi.",
+        "Thư viện trấn bên bị cháy, đạo hữu cứu được mấy chục cuốn; {s} cảm phục, mời nhập môn.",
+        "Tông chủ {s} xuất quan, đi một vòng thiên hạ tìm hạt giống đọc sách, dừng lại trước cửa động phủ.",
+        "Đêm Thất tịch, đèn trời thả từ {s} rơi trúng sân, trong đèn có lời mời.",
+        "Một bức họa đạo hữu đang ngồi đọc sách treo ở đại điện {s}; tông muốn mời người trong tranh.",
+    )
+    const val INVITE_DAYS = 7
+    const val INVITE_EVERY = 21
+    const val INVITE_GONG = 100
+    var inviteSect = -1
+    var inviteEvent = 0
+    var inviteUntil = -1L
+    var lastInvite = -1L
+
+    fun invite(): String? = if (inviteSect >= 0) INVITES[inviteEvent % INVITES.size].replace("{s}", SECTS[inviteSect].name) else null
+
+    private fun tickInvite() {
+        val t = today()
+        if (inviteSect >= 0 && (t > inviteUntil || !canJoin())) inviteSect = -1
+        if (inviteSect >= 0 || !canJoin() || Store.minutes(t) < DAILY_MINUTES) return
+        if (lastInvite >= 0 && t - lastInvite < INVITE_EVERY) return
+        val list = choices()
+        if (list.isEmpty()) return
+        val r = Random(t * 131 + 7)
+        inviteSect = list.random(r)
+        inviteEvent = r.nextInt(INVITES.size)
+        inviteUntil = t + INVITE_DAYS - 1
+        lastInvite = t
+        Store.note("Thư chiêu mộ của ${SECTS[inviteSect].name}")
+        Store.touch()
+    }
+
+    /** Takes the letter: joins its sect with [INVITE_GONG] cống hiến to start. */
+    fun acceptInvite(): Boolean {
+        val s = inviteSect
+        if (s < 0 || !canJoin() || !join(s, check = false)) return false
+        inviteSect = -1
+        gain(INVITE_GONG, "Nhập tông theo thư chiêu mộ")
+        return true
+    }
+
+    fun declineInvite() {
+        inviteSect = -1
+        Store.touch()
+    }
+
     const val TAN_TU_MARKET = 85
     const val TAN_TU_LUCK = 120
     const val TAN_TU_NGO = 110
@@ -335,6 +413,7 @@ object TongMon {
         paidDay = -1; paidTotal = 0; banUntil = -1; betrayals = 0; betrayed.clear(); lastLeave = ""
         rankHeld = 0; bid = -1; bidPath = 0; bidStart = -1; bidBase = 0; bidGoal = 0; restUntil = -1; lastElection = ""
         biTruyen = 0; huntUntil = -1; tanTuPaid = -1; tanTuTotal = 0
+        inviteSect = -1; inviteEvent = 0; inviteUntil = -1; lastInvite = -1
     }
 
     fun joined() = sect >= 0
@@ -760,7 +839,7 @@ object TongMon {
 
     fun check() {
         if (!started) return
-        if (!joined()) { payTanTu(); return }
+        if (!joined()) { payTanTu(); tickInvite(); return }
         pay()
         rollWeek()
         tickRival()
@@ -789,6 +868,7 @@ object TongMon {
         put("rank9", rankHeld); put("bid", bid); put("bidPath", bidPath); put("bidStart", bidStart); put("bidBase", bidBase)
         put("bidGoal", bidGoal); put("rest", restUntil); put("election", lastElection); put("biTruyen", biTruyen)
         put("hunt", huntUntil); put("tanTuPaid", tanTuPaid); put("tanTuTotal", tanTuTotal)
+        put("invite", inviteSect); put("inviteEv", inviteEvent); put("inviteUntil", inviteUntil); put("lastInvite", lastInvite)
     }
 
     fun read(o: JSONObject) {
@@ -814,6 +894,7 @@ object TongMon {
         bidStart = o.optLong("bidStart", -1); bidBase = o.optLong("bidBase"); bidGoal = o.optLong("bidGoal")
         restUntil = o.optLong("rest", -1); lastElection = o.optString("election"); biTruyen = o.optInt("biTruyen").coerceIn(0, 3)
         huntUntil = o.optLong("hunt", -1); tanTuPaid = o.optLong("tanTuPaid", -1); tanTuTotal = o.optLong("tanTuTotal")
+        inviteSect = o.optInt("invite", -1).takeIf { it in SECTS.indices } ?: -1; inviteEvent = o.optInt("inviteEv"); inviteUntil = o.optLong("inviteUntil", -1); lastInvite = o.optLong("lastInvite", -1)
     }
 
     /** The five ranks before 5.2 (cống hiến, realm, days), and where each stands on the nine. */

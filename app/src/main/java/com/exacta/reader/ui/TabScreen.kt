@@ -35,6 +35,8 @@ abstract class TabActivity : AppCompatActivity() {
 
     abstract fun title(): String
     open fun right(): String? = null
+    /** 5.2.3: a small "?" right after the title, when the screen has something to explain. */
+    open fun titleInfo(): (() -> Unit)? = null
     abstract fun tabs(): List<String>
 
     /** Draws page `page` of tab `tab` in `area`; returns how many pages the tab has. */
@@ -125,7 +127,17 @@ class TabView(context: Context, private val host: TabActivity) : View(context) {
         val big = k.big
         val right = host.right()
         val rw = right?.let { k.ui10.measureText(it) + 12 * u } ?: 0f
-        k.text(c, k.fit(host.title(), w - back.right - 16 * u - m - rw, big), back.right + 16 * u, hy + (46 * u - k.lineH(big)) / 2, big)
+        val info = host.titleInfo()
+        val iw = if (info != null) 52 * u else 0f
+        val shown = k.fit(host.title(), w - back.right - 16 * u - m - rw - iw, big)
+        k.text(c, shown, back.right + 16 * u, hy + (46 * u - k.lineH(big)) / 2, big)
+        if (info != null) {
+            val cx = back.right + 16 * u + big.measureText(shown) + 26 * u
+            val b = RectF(cx - 18 * u, hy + 5 * u, cx + 18 * u, hy + 41 * u)
+            c.drawCircle(b.centerX(), b.centerY(), 17 * u, k.stroke(2f))
+            k.centered(c, "?", b.left, b.width(), b.centerY() - k.lineH(k.ui10Bold) / 2, k.ui10Bold)
+            hits.add(RectF(b.left - 8 * u, hy, b.right + 8 * u, hy + 46 * u)) { info() }
+        }
         if (right != null) k.right(c, right, w - m, hy + (46 * u - k.lineH(k.ui10)) / 2, k.ui10)
 
         // Tabs.
