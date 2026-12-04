@@ -289,8 +289,8 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         val all = RectF(r[0].right - allW, r[0].top, r[0].right, r[0].bottom)
         val box = RectF(r[0].left + lw, r[0].top, all.left - gap, r[0].bottom)
         val name = fonts.firstOrNull { it.first == Store.fontFamily }?.second ?: Store.fontFamily
-        k.card(c, box)
-        k.text(c, name, box.left + 16 * u, box.centerY() - k.lineH(k.smallBold) / 2, whole(name, box.width() - 32 * u, k.smallBold))
+        // No frame: the name alone, in bold.
+        k.text(c, name, box.left, box.centerY() - k.lineH(k.smallBold) / 2, whole(name, box.width() - 16 * u, k.smallBold))
         val label = if (fontDrop) "Tất cả font ▴" else "Tất cả font ▾"
         k.button(c, all, label, whole(label, allW - 16 * u, k.smallBold), selected = fontDrop)
         val toggle = {
