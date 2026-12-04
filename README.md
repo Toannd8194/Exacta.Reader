@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.2.3.apk`](dist/Tien-Thu-Cac-5.2.3.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.2.4.apk`](dist/Tien-Thu-Cac-5.2.4.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,21 +28,15 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.2.3 · Chiêu Hiền Thư Lệnh
+## Bản hiện tại · 5.2.4 · Nhất Thể Văn Phong
 
-- **Màn e-ink của iReader Neo 3** (chip MediaTek MT8168) không có cách gọi nào trong số KOReader biết (dòng Màn e-ink ghi
-  `none`). Chạm dòng ấy ở Cài đặt › Thông tin để mở **Dò màn e-ink**: máy tự liệt kê các lớp, hàm, dịch vụ và thuộc tính
-  hệ thống có dính tới e-ink, chia trang để chụp lại. Từ đó mới biết iReader giấu lệnh làm tươi ở đâu.
-- **Độ đậm** còn năm mức 1 – 5 (nét 500 – 900); mức 3 bằng mức 5 cũ (700). Mức đang chọn nền đen chữ trắng và to hơn
-  các mức khác 15%.
-- **Bảng chỉnh khi đọc gọn hơn một dòng**: Font và Cỡ chữ chung một dòng; thẻ Trang hai mục một dòng (Giãn dòng · Lề,
-  Giãn đoạn · Thụt đầu, rồi Căn chữ); thẻ «…» ba cột. Bảng chiếm 47% màn thay vì 56%; Mục lục vẫn cả trang.
-- **Thông tin**: logo một bên, tên, phiên bản và lời giới thiệu một bên, gộp trong một khung.
-- **Tông môn**: chưa vào tông thì là tán tu, một trang không chia thẻ; nút nhỏ **Bái nhập tông môn** ở góc dưới phải mở
-  danh sách tông chịu nhận. Thêm **thư chiêu mộ**: ngày đọc đủ 10 phút, cách lần trước 21 ngày, một tông chịu nhận gửi thư
-  (30 tình huống khác nhau), giữ 7 ngày; nhận thư thì vào tông kèm 100 cống hiến. Vào tông rồi thì không còn trang tán
-  tu. Nút **?** cạnh tiêu đề mở bảng lợi ích của từng đường, vào tông và tán tu.
-- versionCode 923.
+- **Menu đọc sách một thang chữ**: mọi nhãn (Font, Cỡ chữ, Độ đậm, Giãn dòng…) chữ thường; mọi giá trị, lựa chọn, nút
+  chữ đậm cùng một cỡ; chỉ dấu − + ‹ › nhỉnh hơn để đọc ra là dấu. Bỏ ô xám quanh giá trị; ‹ Chương ›, tên font, thẻ «…»
+  cùng cỡ ấy. Chữ không vừa ô thì thu nhỏ, không bao giờ bị cắt.
+- **Dò màn e-ink** gọn một trang: máy, số lớp, hàm, dịch vụ, thuộc tính tìm thấy và vài tên đáng chú ý nhất. Bản đầy đủ
+  ghi vào `ExactaReader/do-eink.txt` để chép ra máy tính. Bỏ chữ «paper» và «flush» khỏi bộ lọc (khớp cả trăm tên
+  không liên quan như wallpaper, nên bản trước ra 20 trang).
+- versionCode 924.
 
 ## Các phiên bản
 
@@ -103,6 +97,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.2.1 | Nét Mực Vô Xỉ | Bỏ đường viền làm đậm chữ sách (gốc của răng cưa); độ đậm theo đúng nét của font |
 | 5.2.2 | Thập Lục Huyền Quang | Theo KOReader: sau mỗi trang xin màn e-ink làm tươi 16 mức xám; tùy chọn Làm tươi mực; độ đậm 6 mức đánh số |
 | 5.2.3 | Chiêu Hiền Thư Lệnh | Tán tu mặc định, thư chiêu mộ; độ đậm 5 mức; bảng chỉnh gọn; màn dò e-ink |
+| 5.2.4 | Nhất Thể Văn Phong | Menu đọc sách một thang chữ; dò e-ink một trang, đầy đủ ra tệp |
 
 ## Build (Windows, dòng lệnh)
 

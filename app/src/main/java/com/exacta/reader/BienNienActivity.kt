@@ -141,6 +141,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Học cách KOReader: sau mỗi lần lật trang, gác sách tự xin màn e-ink vẽ lại bằng mười sáu mức xám, để viền chữ mịn không bị máy ép thành đen trắng. Độ đậm sáu mức đánh số; font thêm vào cũng đổi được độ đậm."),
             Era("5.2.3", "Chiêu Hiền Thư Lệnh",
                 "Không vào tông thì là tán tu, các tông gửi thư chiêu mộ; độ đậm năm mức; bảng chỉnh chữ gọn một dòng; màn dò e-ink cho máy MediaTek."),
+            Era("5.2.4", "Nhất Thể Văn Phong",
+                "Menu đọc sách viết lại theo một thang chữ: nhãn chữ thường, giá trị chữ đậm cùng cỡ; màn dò e-ink gọn một trang, bản đầy đủ ghi ra tệp."),
         )
     }
 }

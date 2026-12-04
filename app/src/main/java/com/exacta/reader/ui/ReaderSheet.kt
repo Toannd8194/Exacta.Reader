@@ -114,14 +114,14 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         // Progress: the label, then ‹ track ›.
         val p = if (dragging) dragP else host.progress()
         val label = if (dragging) "Tới ${(dragP * 100).toInt()}%" else host.progressLabel()
-        k.centered(c, label, m, w - 2 * m, y, k.smallBold)
-        y += k.lineH(k.smallBold) + 6 * u
+        k.centered(c, label, m, w - 2 * m, y, k.small)
+        y += k.lineH(k.small) + 6 * u
         val bh = 48 * u
         val cbw = 128 * u
         val prev = RectF(m, y, m + cbw, y + bh)
         val next = RectF(w - m - cbw, y, w - m, y + bh)
-        k.button(c, prev, "‹ Chương", k.ui10Bold)
-        k.button(c, next, "Chương ›", k.ui10Bold)
+        k.button(c, prev, "‹ Chương", k.smallBold)
+        k.button(c, next, "Chương ›", k.smallBold)
         hits.add(prev) { host.chapter(-1) }
         hits.add(next) { host.chapter(+1) }
         val tx0 = prev.right + 26 * u
@@ -183,7 +183,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private fun choices(c: Canvas, k: Ink, r: RectF, label: String, items: List<String>, chosen: Int, onPick: (Int) -> Unit) {
         val u = k.u
         val lw = labelW(k)
-        k.text(c, label, r.left, r.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
+        k.text(c, label, r.left, r.centerY() - k.lineH(k.small) / 2, k.small)
         val gap = 8 * u
         val bw = (r.width() - lw - (items.size - 1) * gap) / items.size
         for ((i, item) in items.withIndex()) {
@@ -195,6 +195,12 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             }
         }
     }
+
+    /**
+     * 5.2.4: one type scale for the whole sheet: every label in the regular face, every value, choice and button in
+     * the bold face of the same size; only the − + ‹ › signs a little larger, so they read as signs.
+     */
+    private fun glyph(k: Ink) = k.paint(Ink.SMALL * 1.4f, bold = true)
 
     /** 5.2.3: a paint that shows [s] whole in [w]: smaller type rather than a cut word. */
     private fun whole(s: String, w: Float, p: Paint): Paint {
@@ -216,15 +222,14 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private fun stepper(c: Canvas, k: Ink, r: RectF, label: String, value: String, onStep: (Int) -> Unit, onReset: (() -> Unit)? = null,
                         lw: Float = labelW(k), bw: Float = 92 * k.u) {
         val u = k.u
-        val lp = whole(label, lw - 6 * u, k.smallBold)
+        val lp = whole(label, lw - 6 * u, k.small)
         k.text(c, label, r.left, r.centerY() - k.lineH(lp) / 2, lp)
         val minus = RectF(r.left + lw, r.top, r.left + lw + bw, r.bottom)
         val plus = RectF(r.right - bw, r.top, r.right, r.bottom)
         val mid = RectF(minus.right + 8 * u, r.top, plus.left - 8 * u, r.bottom)
-        k.button(c, minus, "−", k.paint(24f, bold = true))
-        k.button(c, plus, "+", k.paint(24f, bold = true))
-        c.drawRoundRect(mid, 10 * u, 10 * u, k.gray)
-        val vp = whole(value, mid.width() - 10 * u, k.ui10Bold)
+        k.button(c, minus, "−", glyph(k))
+        k.button(c, plus, "+", glyph(k))
+        val vp = whole(value, mid.width() - 10 * u, k.smallBold)
         k.centered(c, value, mid.left, mid.width(), mid.centerY() - k.lineH(vp) / 2, vp)
         hits.add(minus) { onStep(-1); invalidate() }
         hits.add(plus) { onStep(+1); invalidate() }
@@ -258,10 +263,10 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         // font is the list's last line (5.2.2).
         val (fr, sr) = halves(k, r[0])
         val lw = 70 * u
-        k.text(c, "Font", fr.left, fr.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
+        k.text(c, "Font", fr.left, fr.centerY() - k.lineH(k.small) / 2, k.small)
         val box = RectF(fr.left + lw, fr.top, fr.right, fr.bottom)
         val name = fonts.firstOrNull { it.first == Store.fontFamily }?.second ?: Store.fontFamily
-        k.button(c, box, "$name  ▾", whole("$name  ▾", box.width() - 24 * u, k.ui10Bold))
+        k.button(c, box, "$name  ▾", whole("$name  ▾", box.width() - 24 * u, k.smallBold))
         hits.add(box) {
             fontMenu = true
             fontPage = 0
@@ -288,7 +293,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private fun levels(c: Canvas, k: Ink, r: RectF) {
         val u = k.u
         val lw = labelW(k)
-        k.text(c, "Độ đậm", r.left, r.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
+        k.text(c, "Độ đậm", r.left, r.centerY() - k.lineH(k.small) / 2, k.small)
         val gap = 6 * u
         val aw = 56 * u
         val pick = { n: Int ->
@@ -299,8 +304,8 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         }
         val less = RectF(r.left + lw, r.top, r.left + lw + aw, r.bottom)
         val more = RectF(r.right - aw, r.top, r.right, r.bottom)
-        k.button(c, less, "‹", k.paint(24f, bold = true))
-        k.button(c, more, "›", k.paint(24f, bold = true))
+        k.button(c, less, "‹", glyph(k))
+        k.button(c, more, "›", glyph(k))
         hits.add(less) { pick(BookCss.level() - 1); invalidate() }
         hits.add(more) { pick(BookCss.level() + 1); invalidate() }
         val n = BookCss.LEVELS
@@ -311,7 +316,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             val on = i == BookCss.level()
             // The chosen level black and 15% larger than the others.
             if (on) b.inset(-b.width() * 0.075f, -b.height() * 0.075f)
-            k.button(c, b, "$i", if (on) Paint(k.ui10Bold).apply { textSize *= 1.15f } else k.ui10, selected = on)
+            k.button(c, b, "$i", if (on) Paint(k.smallBold).apply { textSize *= 1.15f } else k.small, selected = on)
             hits.add(b) { pick(i); invalidate() }
         }
     }
@@ -320,7 +325,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private fun fontList(c: Canvas, k: Ink, panel: RectF, fonts: List<Pair<String, String>>) {
         val u = k.u
         val head = RectF(panel.left, panel.top, panel.right, panel.top + 44 * u)
-        k.text(c, "Chọn font", head.left, head.centerY() - k.lineH(k.ui10Bold) / 2, k.ui10Bold)
+        k.text(c, "Chọn font", head.left, head.centerY() - k.lineH(k.smallBold) / 2, k.smallBold)
         val close = RectF(head.right - 120 * u, head.top, head.right, head.bottom)
         k.button(c, close, "Đóng", k.smallBold)
         hits.add(close) { fontMenu = false; invalidate() }
@@ -343,7 +348,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             }
             val on = id == Store.fontFamily
             if (on) k.card(c, r, selected = true) else c.drawRect(r.left, r.bottom + 2 * u, r.right, r.bottom + 3 * u, k.gray)
-            k.text(c, (if (on) "✓  " else "    ") + name, r.left + 14 * u, r.centerY() - k.lineH(k.ui10) / 2, if (on) k.ui10Bold else k.ui10)
+            k.text(c, (if (on) "✓  " else "    ") + name, r.left + 14 * u, r.centerY() - k.lineH(k.small) / 2, if (on) k.smallBold else k.small)
             hits.add(r) {
                 val before = BookCss.shadowPx()
                 Store.fontFamily = id
@@ -450,11 +455,14 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             val r = RectF(x, y, x + cw, y + cardH)
             k.card(c, r)
             val pad = 14 * u
-            val block = k.lineH(k.small) + 4 * u + k.lineH(k.ui10Bold)
+            val block = k.lineH(k.small) + 4 * u + k.lineH(k.smallBold)
             val ty = r.top + (cardH - block) / 2
-            k.text(c, k.fit(o.first, r.width() - 2 * pad, k.small), r.left + pad, ty, k.small)
-            k.text(c, k.fit(o.second, r.width() - 2 * pad - 20 * u, k.ui10Bold), r.left + pad, ty + k.lineH(k.small) + 4 * u, k.ui10Bold)
-            k.right(c, "›", r.right - pad, r.centerY() - k.lineH(k.ui12Bold) / 2, k.ui12Bold)
+            val tw = r.width() - 2 * pad - 20 * u
+            val np = whole(o.first, tw, k.small)
+            val vp = whole(o.second, tw, k.smallBold)
+            k.text(c, o.first, r.left + pad, ty, np)
+            k.text(c, o.second, r.left + pad, ty + k.lineH(k.small) + 4 * u, vp)
+            k.right(c, "›", r.right - pad, r.centerY() - k.lineH(glyph(k)) / 2, glyph(k))
             hits.add(r) {
                 o.third()
                 host.applyPrefs(false)

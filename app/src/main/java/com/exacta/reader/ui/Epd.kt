@@ -50,23 +50,21 @@ object Epd {
         }
     }
 
-    private val WORDS = Regex("(?i)eink|e_ink|epd|tcon|waveform|einkmode|refreshmode|updatemode|ebook|paper|flush|gc16|a2mode|ireader|zhangyue")
+    // Names that speak of e-ink. 5.2.4: "paper" (wallpaper) and "flush" matched hundreds of unrelated names.
+    private val WORDS = Regex("(?i)eink|e_ink|epd|tcon|waveform|refreshmode|updatemode|gc16|a2mode|ireader|zhangyue|hwtcon|epaper|inkmode")
 
-    /**
-     * 5.2.3: what this firmware offers for e-ink, as text for a paged screen the reader can photograph. KOReader
-     * has no MediaTek controller, so the iReader's own calls have to be found on the device: classes in the
-     * framework jars, methods of the view and surface classes, system services and properties whose names
-     * speak of e-ink.
-     */
-    fun report(ctx: android.content.Context): String {
+    /** What the probe found, gathered once and written two ways: a short screen and a full file. */
+    class Found(
+        val classes: List<String>,                       // "pkg.Class (jar)"
+        val methods: List<Pair<String, List<String>>>,   // owner, signatures
+        val services: List<String>, val serviceCount: Int,
+        val props: List<String>, val propCount: Int,
+        val jarCount: Int,
+    )
+
+    fun gather(): Found {
         exempt()
         probe()
-        val out = StringBuilder()
-        fun head(s: String) = out.append("\n\n## ").append(s).append("\n\n")
-        out.append("## Máy\n\n").append(device()).append(" · Android ").append(Build.VERSION.RELEASE)
-            .append(" (API ").append(Build.VERSION.SDK_INT).append(") · API dò được: ").append(kind)
-            .append("\n\n").append(Build.FINGERPRINT)
-        head("Lớp trong framework")
         val classes = sortedSetOf<String>()
         val jars = (java.io.File("/system/framework").listFiles() ?: emptyArray()).filter { it.name.endsWith(".jar") } +
             listOf("/system_ext/framework", "/vendor/framework", "/product/framework").flatMap { d ->
@@ -80,40 +78,55 @@ object Epd {
                 for (name in dex.entries()) if (WORDS.containsMatchIn(name.substringAfterLast('.'))) classes.add(name + " (" + jar.name + ")")
             } catch (_: Throwable) {
             }
-            if (classes.size > 80) break
+            if (classes.size > 200) break
         }
-        out.append(if (classes.isEmpty()) "Không thấy (hoặc không đọc được ${jars.size} tệp jar)." else classes.joinToString("\n\n") { it.replace(".", ". ") })
-        head("Hàm trong các lớp hiển thị")
+        val found = classes.map { it.substringBefore(" (") }
         val owners = listOf("android.view.View", "android.view.ViewRootImpl", "android.view.Surface", "android.view.SurfaceControl",
             "android.view.Window", "android.app.Activity", "android.view.WindowManagerGlobal", "android.view.Display",
-            "android.view.ThreadedRenderer", "android.os.PowerManager") + classes.map { it.substringBefore(" (") }.take(12)
-        var any = false
-        for (o in owners) {
-            val cls = try { Class.forName(o) } catch (_: Throwable) { null } ?: continue
+            "android.view.ThreadedRenderer", "android.os.PowerManager") + found.filter { '$' !in it }.take(20)
+        val methods = owners.mapNotNull { o ->
+            val cls = try { Class.forName(o) } catch (_: Throwable) { null } ?: return@mapNotNull null
             val ms = try { cls.declaredMethods.toList() } catch (_: Throwable) { emptyList() }
-            val hit = ms.filter { o in classes.map { c -> c.substringBefore(" (") } || WORDS.containsMatchIn(it.name) }
-                .map { m -> m.name + "(" + m.parameterTypes.joinToString(", ") { p -> p.simpleName } + ")" }.distinct().take(40)
-            if (hit.isNotEmpty()) {
-                any = true
-                out.append(o.substringAfterLast('.')).append(": ").append(hit.joinToString(" · ")).append("\n\n")
-            }
+            val hit = ms.filter { o in found || WORDS.containsMatchIn(it.name) }
+                .map { m -> m.name + "(" + m.parameterTypes.joinToString(", ") { p -> p.simpleName } + ")" }.distinct().sorted()
+            if (hit.isEmpty()) null else o to hit
         }
-        if (!any) out.append("Không thấy.")
-        head("Dịch vụ hệ thống")
         val services = try {
             @Suppress("UNCHECKED_CAST")
             (Class.forName("android.os.ServiceManager").getMethod("listServices").invoke(null) as Array<String>).toList()
         } catch (_: Throwable) { emptyList() }
-        val sHit = services.filter { WORDS.containsMatchIn(it) || it.contains("display", true) }
-        out.append(if (sHit.isEmpty()) "Không thấy (đọc được ${services.size} dịch vụ)." else sHit.joinToString(" · "))
-        head("Thuộc tính hệ thống")
         val props = try {
             val p = Runtime.getRuntime().exec(arrayOf("getprop"))
             p.inputStream.bufferedReader().readLines().also { p.destroy() }
         } catch (_: Throwable) { emptyList() }
-        val pHit = props.filter { WORDS.containsMatchIn(it) }.take(40)
-        out.append(if (pHit.isEmpty()) "Không thấy (đọc được ${props.size} dòng)." else pHit.joinToString("\n\n"))
-        return out.toString()
+        return Found(classes.toList(), methods, services.filter { WORDS.containsMatchIn(it) }, services.size,
+            props.filter { WORDS.containsMatchIn(it) }, props.size, jars.size)
+    }
+
+    private fun machine() = device() + " · Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ") · API dò được: " + kind
+
+    /** The whole of it, for the file the reader copies to a computer. */
+    fun full(f: Found): String = buildString {
+        appendLine("Tiên Thư Các · Dò màn e-ink"); appendLine(machine()); appendLine(Build.FINGERPRINT); appendLine()
+        appendLine("== Lớp (${f.classes.size}, trong ${f.jarCount} tệp jar)"); f.classes.forEach { appendLine(it) }; appendLine()
+        appendLine("== Hàm"); f.methods.forEach { (o, ms) -> appendLine(o); ms.forEach { appendLine("    $it") } }; appendLine()
+        appendLine("== Dịch vụ (${f.services.size}/${f.serviceCount})"); f.services.forEach { appendLine(it) }; appendLine()
+        appendLine("== Thuộc tính (${f.props.size}/${f.propCount})"); f.props.forEach { appendLine(it) }
+    }
+
+    /** A short summary for the screen: the device, how many of each, and the few names that matter most. */
+    fun short(f: Found, file: String?): String = buildString {
+        append("## Máy\n\n").append(machine())
+        append("\n\n## Tìm thấy\n\n")
+        append("${f.classes.size} lớp · ${f.methods.sumOf { it.second.size }} hàm · ${f.services.size} dịch vụ · ${f.props.size} thuộc tính")
+        val top = f.classes.map { it.substringBefore(" (").substringAfterLast('.') }.filter { '$' !in it }.distinct().take(8)
+        if (top.isNotEmpty()) append("\n\nLớp: ").append(top.joinToString(" · "))
+        val calls = f.methods.flatMap { (o, ms) -> ms.filter { WORDS.containsMatchIn(it) }.map { o.substringAfterLast('.') + "." + it.substringBefore('(') } }.distinct().take(8)
+        if (calls.isNotEmpty()) append("\n\nHàm: ").append(calls.joinToString(" · "))
+        if (f.services.isNotEmpty()) append("\n\nDịch vụ: ").append(f.services.take(6).joinToString(" · "))
+        append("\n\n## Gửi kết quả\n\n")
+        append(if (file != null) "Bản đầy đủ đã ghi vào $file. Cắm máy vào máy tính, chép tệp ấy ra rồi gửi lại, không cần chụp màn hình."
+            else "Không ghi được tệp đầy đủ: chụp trang này là đủ.")
     }
 
     @Synchronized

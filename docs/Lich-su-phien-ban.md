@@ -2,6 +2,22 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2.3 · Chiêu Hiền Thư Lệnh
+
+- **Màn e-ink của iReader Neo 3** (chip MediaTek MT8168) không có cách gọi nào trong số KOReader biết (dòng Màn e-ink ghi
+  `none`). Chạm dòng ấy ở Cài đặt › Thông tin để mở **Dò màn e-ink**: máy tự liệt kê các lớp, hàm, dịch vụ và thuộc tính
+  hệ thống có dính tới e-ink, chia trang để chụp lại. Từ đó mới biết iReader giấu lệnh làm tươi ở đâu.
+- **Độ đậm** còn năm mức 1 – 5 (nét 500 – 900); mức 3 bằng mức 5 cũ (700). Mức đang chọn nền đen chữ trắng và to hơn
+  các mức khác 15%.
+- **Bảng chỉnh khi đọc gọn hơn một dòng**: Font và Cỡ chữ chung một dòng; thẻ Trang hai mục một dòng (Giãn dòng · Lề,
+  Giãn đoạn · Thụt đầu, rồi Căn chữ); thẻ «…» ba cột. Bảng chiếm 47% màn thay vì 56%; Mục lục vẫn cả trang.
+- **Thông tin**: logo một bên, tên, phiên bản và lời giới thiệu một bên, gộp trong một khung.
+- **Tông môn**: chưa vào tông thì là tán tu, một trang không chia thẻ; nút nhỏ **Bái nhập tông môn** ở góc dưới phải mở
+  danh sách tông chịu nhận. Thêm **thư chiêu mộ**: ngày đọc đủ 10 phút, cách lần trước 21 ngày, một tông chịu nhận gửi thư
+  (30 tình huống khác nhau), giữ 7 ngày; nhận thư thì vào tông kèm 100 cống hiến. Vào tông rồi thì không còn trang tán
+  tu. Nút **?** cạnh tiêu đề mở bảng lợi ích của từng đường, vào tông và tán tu.
+- versionCode 923.
+
 ## Bản 5.2.2 · Thập Lục Huyền Quang
 
 Chữ mịn trên điện thoại mà răng cưa trên iReader: lỗi nằm ở cách màn e-ink làm tươi, không ở nét chữ.
