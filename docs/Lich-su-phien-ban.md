@@ -2,6 +2,35 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2 · Cửu Giai Tranh Phong
+
+Tông môn làm lại cho vài năm đọc không cần nâng cấp, và khử răng cưa gọn về hai chế độ.
+
+- **Khử răng cưa** (làm mịn chữ) còn hai chế độ: **Nhẹ** và **Mạnh** (mặc định), ở thẻ Chữ khi đọc và Cài đặt › Giao
+  diện. Chữ giữ viền xám mịn, nhưng mỗi mức xám được đưa về đúng một mức xám của màn e-ink (Nhẹ 4 mức, Mạnh 16 mức), để
+  màn không phải rải chấm giả mức xám ở giữa (rải chấm là thứ làm ra răng cưa). Áp cho cả giao diện lẫn trang sách.
+- **Vào tông là vào giao diện của tông**: tên tông làm tiêu đề, chức và cống hiến bên phải; sáu thẻ Đại điện, Tranh cử,
+  Nhiệm vụ, Bảo khố, Bí truyền, Đại bỉ.
+- **Chín bậc**: Ngoại môn, Nội môn, Hạch tâm, Chân truyền, Thánh tử, Trưởng lão, Đại trưởng lão, Phó tông chủ, Tông chủ.
+  Mỗi bậc đòi cống hiến từng có (200 tới 11.000), ngày ở tông (14 tới 730) và cảnh giới (tới Hóa Thần): khoảng hai năm
+  đọc đều mới thành Tông chủ.
+- **Tranh cử, ba đường**: Công lao (cống hiến lập trong 7 ngày), Tỷ thí (chữ đọc 7 ngày vượt ứng viên đọc theo nhịp của
+  mình mà nhỉnh hơn), Nhân vọng (số ngày đọc đủ giờ). Đạt là đắc cử ngay, thưởng hai tuần bổng lộc; hết 7 ngày chưa đạt là
+  thua, nghỉ 7 ngày. Rút lui được.
+- **Thân phận có lợi**: bổng ngày, bổng tuần tăng theo chức; Bảo khố giảm 5 – 20% từ Chân truyền; Bảo khố thêm đổi linh
+  thạch, hai đan phương (từ Chân truyền), khoáng thạch Thánh phẩm (từ Trưởng lão). Tàng Kinh lầu 7, 8, 9 cần Chân truyền,
+  Trưởng lão, Đại trưởng lão.
+- **Trấn tông bí truyền** theo đường tu của tông (Vạn Quyển Quy Nguyên Kinh, Bất Diệt Kim Thân Quyết, Minh Tâm Kiến Tính
+  Lục, Nhất Kiếm Tuyệt Trần Kinh, Bách Nghệ Thông Huyền Thư): ba tầng, từ Nội môn, Chân truyền, Trưởng lão; mỗi tầng chồng
+  thêm lên ưu đãi của tông.
+- **Phản tông nặng theo chức**: truy thu 30% linh thạch cộng 5% mỗi bậc (tối đa 70%), tâm ma +15 cộng 3 mỗi bậc, cấm
+  30 ngày cộng 10 mỗi bậc, mất bí truyền, và bị truy nã 7 ngày mỗi bậc (không có ưu đãi tán tu).
+- **Tán tu có đường riêng**: linh thạch tự lực mỗi ngày đọc 10 phút (2 cộng một mỗi đại cảnh giới), Phường thị rẻ 15%,
+  kỳ ngộ dễ gặp hơn 20%, tham ngộ ngọc giản +10%; thẻ Tán tu ở màn Tông môn.
+- Bản lưu cũ giữ chức theo luật cũ, xếp lên thang mới (Nội môn, Chân truyền, Trưởng lão, Đại trưởng lão).
+- Luật tu tiên thêm phần Tông môn và Tán tu.
+- versionCode 920.
+
 ## Bản 5.1.2 · Tứ Phẩm Nhu Phong
 
 5.1.1 hết răng cưa nhưng chữ chưa mịn bằng trình đọc mặc định. Nay khử răng cưa có bốn mức để tự chọn theo mắt.

@@ -135,6 +135,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Khử răng cưa bốn mức Tắt, Nhẹ, Vừa, Mượt, chọn ngay trong thẻ Chữ khi đọc; mặc định Vừa, cân giữa sắc và mịn."),
             Era("5.2", "Cửu Giai Tranh Phong",
                 "Tông môn chín bậc, tranh cử theo ba đường; Bảo khố giảm giá theo chức; trấn tông bí truyền; tán tu có lợi riêng; khử răng cưa Nhẹ, Mạnh."),
+            Era("5.2.1", "Nét Mực Vô Xỉ",
+                "Độ đậm chữ sách dùng đúng các nét của font, bỏ đường viền dày thêm vốn làm răng cưa dọc nét cong."),
         )
     }
 }

@@ -258,8 +258,8 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             Store.fontSize = 1.0
             host.applyPrefs(false)
         }
-        stepper(c, k, r[2], "Độ đậm", "${Store.weightPct}%", { d ->
-            Store.weightPct = (Store.weightPct + 5 * d).coerceIn(BookCss.pctMin(), BookCss.pctMax())
+        stepper(c, k, r[2], "Độ đậm", BookCss.weightLabel(), { d ->
+            BookCss.stepWeight(d)
             host.applyPrefs(false)
         }) {
             Store.weightPct = 100

@@ -36,16 +36,28 @@ object BookCss {
     private val BITTER_FACES = listOf("Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black")
     private val BITTER_WEIGHT = intArrayOf(300, 400, 500, 600, 700, 800, 900)
     private val BITTER_BOLD = listOf("SemiBold", "Bold", "ExtraBold", "Black", "Black", "Black", "Black")
-    private const val STROKE_REM = 0.011  // of text stroke for 100 of CSS weight
     const val WEIGHT_MIN = 300
-    const val WEIGHT_MAX = 1300
+    const val WEIGHT_MAX = 900
 
-    /** The CSS weight asked for now. */
-    fun weight() = (Store.weightRef * Store.weightPct / 100).coerceIn(WEIGHT_MIN, WEIGHT_MAX)
+    /**
+     * The CSS weight asked for now, on the font's own faces (5.2.1): a whole hundred from 300 to 900. The text
+     * stroke that thickened between faces is gone: Chrome draws it along the outline with sharp joins, and on
+     * the e-ink it showed as saw teeth along the curves of the letters.
+     */
+    fun weight() = (Math.round(Store.weightRef * Store.weightPct / 100f / 100f) * 100).coerceIn(WEIGHT_MIN, WEIGHT_MAX)
 
-    /** Percents allowed with the reference weight: 5 apart, the weight from 300 to 1300. */
-    fun pctMin() = ((WEIGHT_MIN * 100 + Store.weightRef - 1) / Store.weightRef + 4) / 5 * 5
-    fun pctMax() = (WEIGHT_MAX * 100 / Store.weightRef) / 5 * 5
+    /** Percents allowed with the reference weight. */
+    fun pctMin() = Math.round(WEIGHT_MIN * 100f / Store.weightRef)
+    fun pctMax() = Math.round(WEIGHT_MAX * 100f / Store.weightRef)
+
+    /** One face lighter or heavier. */
+    fun stepWeight(d: Int) {
+        val w = (weight() + 100 * d).coerceIn(WEIGHT_MIN, WEIGHT_MAX)
+        Store.weightPct = Math.round(w * 100f / Store.weightRef)
+    }
+
+    private val WEIGHT_NAMES = listOf("Mảnh", "Thường", "Vừa", "Hơi đậm", "Đậm", "Rất đậm", "Đậm nhất")
+    fun weightLabel() = WEIGHT_NAMES[(weight() - WEIGHT_MIN) / 100] + " · " + weight()
 
     private fun face(w: Int) = BITTER_WEIGHT.indexOfLast { it <= w }.coerceAtLeast(0)
 
@@ -56,12 +68,8 @@ object BookCss {
     /** All Bitter families: name, regular face file, bold face file (italics alongside). */
     fun bitterFaces() = BITTER_FACES.indices.map { Triple(bitterName(it), BITTER_FACES[it], BITTER_BOLD[it]) }
 
-    /** The word-spacing value that carries the text stroke: the weight above the face drawn. */
-    fun strokeCarrier(): Double? {
-        val w = weight()
-        val base = if (Store.fontFamily == "Bitter") BITTER_WEIGHT[face(w)] else 400
-        return if (w <= base) null else (w - base) * STROKE_REM / 100
-    }
+    /** Readium's font weight for the fonts other than Bitter (Bitter takes its face by name): weight / 400. */
+    fun fontWeight(): Double? = if (Store.fontFamily == "Bitter") null else weight() / 400.0
 
     // --- Fonts the reader adds ------------------------------------------------------------------
 
@@ -133,9 +141,6 @@ object BookCss {
         // 3.6: the margins in em of the text, not Readium's gutter in px times a factor.
         sb.append(":root:not(#x1):not(#x2)[style*=\"--USER__pageMargins\"] body")
             .append(" { padding-left: calc(var(--USER__pageMargins) * 1em) !important; padding-right: calc(var(--USER__pageMargins) * 1em) !important; }")
-        // The weight stroke, carried by --USER__wordSpacing; the spacing itself stays normal.
-        sb.append(each(":root[style*=\"--USER__wordSpacing\"] &"))
-            .append(" { word-spacing: normal !important; -webkit-text-stroke: var(--USER__wordSpacing) currentColor; }")
         // 5.1.3 Khử răng cưa: the page's greys snapped to the panel's levels (the filter is in [smoothing]).
         sb.append("body { filter: url(#exacta-aa); }")
         // The fonts the reader added.

@@ -717,7 +717,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         hyphens = Store.hyphens,
         paragraphIndent = Store.indentEm.takeIf { it > 0 },
         paragraphSpacing = Store.paraSpacing,
-        wordSpacing = BookCss.strokeCarrier(),
+        fontWeight = BookCss.fontWeight(),
         publisherStyles = false,
         // 5.1: pure black ink (Readium's default is #121212) on pure white.
         textColor = org.readium.r2.navigator.preferences.Color(Color.BLACK),

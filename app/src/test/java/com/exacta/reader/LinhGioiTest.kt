@@ -155,13 +155,16 @@ class LinhGioiTest {
         Store.fontFamily = "Bitter"
         Store.weightPct = 100
         assertEquals("Bitter SemiBold", BookCss.bitterFamily())
-        assertNull(BookCss.strokeCarrier())
-        Store.weightPct = 105
-        assertEquals("Bitter SemiBold", BookCss.bitterFamily())
-        assertEquals(30 * 0.011 / 100, BookCss.strokeCarrier()!!, 1e-9)
+        assertNull(BookCss.fontWeight())                 // Bitter: the face, never a stroke
+        BookCss.stepWeight(1)
+        assertEquals(700, BookCss.weight())
+        assertEquals("Bitter Bold", BookCss.bitterFamily())
         Store.weightPct = 150
         assertEquals("Bitter Black", BookCss.bitterFamily())
         assertEquals(50, BookCss.pctMin())
+        Store.fontFamily = "serif"
+        assertEquals(900 / 400.0, BookCss.fontWeight()!!, 1e-9)
+        Store.fontFamily = "Bitter"
         Store.weightPct = 50
         assertEquals("Bitter Light", BookCss.bitterFamily())
         Store.weightPct = 100
