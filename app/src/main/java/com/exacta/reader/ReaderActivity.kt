@@ -306,7 +306,9 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         }
         walk(pub.tableOfContents, 0)
         toc = flat
+        // 6.1: a book moved on by an X4C code has no locator, only its progress: open it there.
         val initial = book.locator.takeIf { it.isNotEmpty() }?.let { runCatching { Locator.fromJSON(JSONObject(it)) }.getOrNull() }
+            ?: book.progress.takeIf { it > 0 }?.let { p -> runCatching { pub.locateProgression(p) }.getOrNull() }
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching { BookCss.importFromStorage() }.onFailure { ExactaApp.log("fonts: $it") }
         }

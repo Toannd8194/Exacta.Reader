@@ -381,6 +381,8 @@ object Store {
         }
         o.optJSONObject("dongPhu")?.let { DongPhu.read(it) }
         o.optJSONObject("tongMon")?.let { TongMon.read(it) }
+        DongBo.reset()
+        o.optJSONObject("dongBo")?.let { DongBo.read(it) }
         o.optJSONObject("biCanh2")?.let { BiCanh.read(it) }
         o.optJSONObject("daoLo")?.let { DaoLo.read(it) }
         o.optJSONObject("linhGioi")?.let { LinhGioi.read(it) }
@@ -480,6 +482,7 @@ object Store {
                 .put("days", JSONArray().apply { kyNgoDays.forEach { put(it) } }))
             put("dongPhu", DongPhu.toJson())
             put("tongMon", TongMon.toJson())
+            put("dongBo", DongBo.toJson())
             put("biCanh2", BiCanh.toJson())
             put("daoLo", DaoLo.toJson())
             put("linhGioi", LinhGioi.toJson())
@@ -543,6 +546,7 @@ object Store {
         DaoPhap.reset()
         DongPhu.reset()
         TongMon.reset()
+        DongBo.reset()
         BiCanh.reset()
         DaoLo.reset()
         LinhGioi.reset()
@@ -732,9 +736,8 @@ object Store {
     private const val PAGE_SWIPE = 600L   // a move this small without a tap is a swiped page
     private const val FINISH = 0.95
 
-    private fun credit(book: Book, words: Long) {
+    private fun credit(book: Book, words: Long, d: Long = today()) {
         if (words <= 0) return
-        val d = today()
         dayWords[d] = (dayWords[d] ?: 0) + words
         NhatKy.onCredit(book, words)
         book.wordsRead += words
@@ -1220,6 +1223,32 @@ object Store {
 
     /** The kỳ ngộ to show as a popup, oldest first. */
     fun takePopup(): Pair<String, String>? = popups.removeFirstOrNull()
+
+    /**
+     * 6.1: reading done on the X4C, brought by a day or week code (DongBo): `seconds` and `words` on `day`, the seconds
+     * spread over the hours by the six slot shares; the words credited to `book` (the one matched, else the current).
+     */
+    fun importDay(day: Long, seconds: Long, words: Long, slots: IntArray, book: Book?) {
+        val b = book ?: current() ?: Book("x4c")
+        if (seconds > 0) {
+            daySeconds[day] = (daySeconds[day] ?: 0) + seconds
+            val sum = slots.sum()
+            for (h in 0 until 24) {
+                val share = if (sum > 0) slots[SyncCode.slotOf(h)] / (sum * 4.0) else 1 / 24.0
+                hourSeconds[h] += (seconds * share).toLong()
+            }
+            totalSeconds += seconds
+            b.seconds += seconds
+            b.lastDay = maxOf(b.lastDay, day)
+            if (b.firstDay < 0) b.firstDay = day
+        }
+        credit(b, words, day)
+        checkKiep()
+        checkRealm()
+        checkBiCanh()
+        checkTitles()
+        touch()
+    }
 
     /** 6.0: the summary of the book just closed (title, text), shown once at Home; its kỳ ngộ go with it. */
     var sitting: Pair<String, String>? = null

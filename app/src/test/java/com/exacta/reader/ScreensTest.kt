@@ -343,6 +343,7 @@ class ScreensTest {
         tabs(NienKyActivity::class.java, "nienky")
     }
     @Test fun settings() = tabs(SettingsActivity::class.java, "settings")
+    @Test fun dongBo() = tabs(DongBoActivity::class.java, "dongbo")
     @Test fun bienNien() = tabs(BienNienActivity::class.java, "biennien")
     @Test fun luat() = tabs(LuatActivity::class.java, "luat")
     /** Popups are framed: the forge's book picker and a kỳ ngộ. */

@@ -2,6 +2,18 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 6.0 · Phản Phác Quy Chân
+
+*Đời thứ sáu. Từ đây gác sách thôi lớn thêm hệ thống mới: mọi thay đổi chỉ để người đọc quên chiếc máy, quên cả việc
+dựng app, chỉ còn trang sách. Trò tu tiên vẫn chạy đủ ba phần, lặng lẽ phía sau.*
+
+- **Tóm tắt buổi đọc**: đóng sách về Home thì hiện một bảng «Buổi đọc «tên sách»»: «Buổi này 38 phút, 9.200 chữ, +0,9
+  vạn tu vi», số phút hôm nay so với mục tiêu, và mọi kỳ ngộ gặp trong buổi. Liếc qua dưới 2 phút thì không hiện.
+- **Kỳ ngộ không cắt mạch đọc**: đang đọc chỉ ghi một dòng ở chân trang; popup gom hết vào bảng tóm tắt khi đóng sách.
+- **Nhắc mục tiêu ngày**: còn 5 phút thì chân trang ghi «Còn 5p là đủ 30p hôm nay», đủ rồi thì «Đủ 30p hôm nay»
+  (mỗi ngày một lần, theo Cài đặt › Tu tiên › Mục tiêu đọc mỗi ngày).
+- versionCode 1000.
+
 ## Bản 5.2.8 · Tịnh Song Tri Thời
 
 - **Giờ khi đọc**: đầu trang ghi giờ canh kèm giờ 24 tiếng trong ngoặc, vd. «Giờ Dần 3 khắc (04:45)»; đổi được ở

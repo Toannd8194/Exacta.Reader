@@ -153,6 +153,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Giờ canh kèm giờ 24 tiếng, thời gian còn lại theo giờ phút. Popup khung dày, không phủ xám, không bóng. Cài đặt có thẻ E-ink, thêm font ngay trong Thư viện; mỗi trang tính tới 1.200 chữ."),
             Era("6.0", "Phản Phác Quy Chân",
                 "Đời thứ sáu: thôi dựng thêm, chỉ để người đọc quên chiếc máy. Đóng sách thì một bảng tóm tắt buổi đọc: số phút, số chữ, tu vi thêm và kỳ ngộ gặp trong buổi. Đang đọc, kỳ ngộ chỉ là một dòng ở chân trang; còn 5 phút là đủ mục tiêu ngày thì chân trang nhắc khẽ."),
+            Era("6.1", "Song Thư Hợp Bích",
+                "Hai gác sách một tâm. Đọc trên X4 Classic, mỗi ngày có một mã; sang thứ Hai, các mã ngày gộp thành mã tuần, giữ ba tuần. Gõ mã vào đây thì phút, chữ và tu vi được cộng, mỗi ngày chỉ một lần dù nhập bao nhiêu mã. Ngược lại, ấn tín của gác sách đưa cảnh giới và đạo hiệu sang X4C."),
         )
     }
 }

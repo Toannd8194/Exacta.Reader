@@ -58,6 +58,6 @@ Bản 5.2 Cửu Giai Tranh Phong làm lại tông môn cho những năm đọc d
 
 Răng cưa trên chữ thì phải đi ba lần mới tìm ra. Lần cuối, người ấy mở mã của KOReader ra đọc và thấy họ không vẽ chữ khác ai: họ chỉ xin màn e-ink vẽ lại bằng mười sáu mức xám. Bản 5.2.2 Thập Lục Huyền Quang làm theo, để viền chữ mịn trên iReader như trên điện thoại. Nhưng iReader chạy chip MediaTek, thứ KOReader chưa từng chạm tới; bản 5.2.3 Chiêu Hiền Thư Lệnh vì thế mang theo một màn dò, để chính chiếc máy kể ra nó giấu lệnh làm tươi ở đâu. Cũng bản ấy, tán tu thôi phải tự đi gõ cửa: các tông gửi thư chiêu mộ tới tận động phủ.
 
-Bản 6.0 Phản Phác Quy Chân mở đời thứ sáu: gác sách thôi lớn thêm, chỉ để người đọc quên chiếc máy, chỉ còn chữ.
+Bản 6.0 Phản Phác Quy Chân mở đời thứ sáu: gác sách thôi lớn thêm, chỉ để người đọc quên chiếc máy, chỉ còn chữ. Bản 6.1 nối gác sách với X4C bằng mã gõ tay.
 
 Con đường tu đã tới tận cùng, nhưng gác sách vẫn mở. Chừng nào còn người cầm sách lên, Tiên Thư Các còn thêm trang mới.

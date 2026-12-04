@@ -155,6 +155,7 @@ class SettingsActivity : TabActivity() {
         )
         else -> listOf(
                 Row("Biên niên phát triển", "Từ Exacta.OS trên Xteink X4 · ${BienNienActivity.COUNT} thế hệ, nay là ${BienNienActivity.CURRENT}") { startActivity(android.content.Intent(this, BienNienActivity::class.java)) },
+                Row("Đồng bộ X4C", "Nhập mã ngày, mã tuần của Exacta.OS; lấy mã ấn tín cho X4C") { startActivity(android.content.Intent(this, DongBoActivity::class.java)) },
                 Row("Sao lưu dữ liệu", "Chép tiến độ, tu vi, pháp bảo, đạo hiệu vào ExactaReader/backup") { backup() },
                 Row("Khôi phục từ bản sao lưu", "Thay toàn bộ dữ liệu bằng một bản sao lưu") { restore() },
         )

@@ -28,17 +28,21 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 6.0 · Phản Phác Quy Chân
+## Bản hiện tại · 6.1 · Song Thư Hợp Bích
 
-*Đời thứ sáu. Từ đây gác sách thôi lớn thêm hệ thống mới: mọi thay đổi chỉ để người đọc quên chiếc máy, quên cả việc
-dựng app, chỉ còn trang sách. Trò tu tiên vẫn chạy đủ ba phần, lặng lẽ phía sau.*
+*Hai gác sách một tâm: đọc trên X4 Classic (Exacta.OS) cũng được tính tu vi ở đây, bằng mã gõ tay, không cần mạng
+hay cáp. Đặc tả chung: [`docs/Ma-dong-bo.md`](docs/Ma-dong-bo.md).*
 
-- **Tóm tắt buổi đọc**: đóng sách về Home thì hiện một bảng «Buổi đọc «tên sách»»: «Buổi này 38 phút, 9.200 chữ, +0,9
-  vạn tu vi», số phút hôm nay so với mục tiêu, và mọi kỳ ngộ gặp trong buổi. Liếc qua dưới 2 phút thì không hiện.
-- **Kỳ ngộ không cắt mạch đọc**: đang đọc chỉ ghi một dòng ở chân trang; popup gom hết vào bảng tóm tắt khi đóng sách.
-- **Nhắc mục tiêu ngày**: còn 5 phút thì chân trang ghi «Còn 5p là đủ 30p hôm nay», đủ rồi thì «Đủ 30p hôm nay»
-  (mỗi ngày một lần, theo Cài đặt › Tu tiên › Mục tiêu đọc mỗi ngày).
-- versionCode 1000.
+- **Mã ngày, mã tuần**: mỗi ngày có đọc, X4C sinh một mã ngày (Tu vi › Đồng bộ); ngày không đọc thì không có mã.
+  Sang 0h thứ Hai, X4C gộp tuần qua thành một mã tuần và xóa mọi mã ngày; giữ tối đa ba mã tuần, quá ba tuần là mất.
+- **Nhập mã**: Cài đặt › Thông tin › Đồng bộ X4C › Nhập mã. App cộng phút, chữ, tu vi, giờ đọc, lần đọc dài và
+  tiến độ sách (khớp theo tên sách). Mã ngày chỉ nhận trong tuần này, mã tuần chỉ nhận ba tuần gần nhất.
+- **Không cộng hai lần**: sổ ghi theo từng máy và từng ngày, chỉ cộng phần vượt quá số đã nhận. Nhập sáu mã ngày rồi
+  thêm mã tuần, hay nhập một mã hai lần, đều không thêm gì. Mã có dấu kiểm 20 bit: gõ sai một ký tự là bị từ chối.
+- **Ấn tín**: thẻ Ấn tín hiện mã 21 ký tự (cảnh giới, tu vi, giới, Hỗn Độn, đạo hiệu, tông môn, chuỗi ngày) để gõ
+  vào X4C; X4C hiện đúng cảnh giới và danh hiệu của đạo hữu.
+- Mở sách đã có tiến độ mà chưa có vị trí (từ mã X4C) thì mở đúng chỗ theo phần trăm.
+- versionCode 1001.
 
 ## Các phiên bản
 
@@ -105,6 +109,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 5.2.7 | Nhất Song Quy Giản | Hàng font: ô font đang dùng và nút xổ tất cả font; font thêm vào đậm nhạt rõ, dùng file đậm thật |
 | 5.2.8 | Tịnh Song Tri Thời | Giờ canh kèm 24h, còn lại theo giờ phút; popup khung dày không nháy; Cài đặt có thẻ E-ink, thêm font; trang tính tới 1.200 chữ |
 | 6.0 | Phản Phác Quy Chân | Tóm tắt buổi đọc khi đóng sách; kỳ ngộ gom vào đó; nhắc còn 5 phút đủ mục tiêu ngày |
+| 6.1 | Song Thư Hợp Bích | Đồng bộ tay với X4C: mã ngày, mã tuần, ấn tín; mỗi ngày chỉ cộng một lần |
 
 ## Build (Windows, dòng lệnh)
 
