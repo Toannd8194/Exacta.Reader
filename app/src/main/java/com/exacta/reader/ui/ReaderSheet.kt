@@ -49,6 +49,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     private var rangePage = 0
     var normalHeight = 0           // the sheet's height for the other tabs; the contents take the screen
     private var fontMenu = false
+    internal var fontDrop = false     // 5.2.6: the ▾ beside the quick fonts: a short list dropped under the row
     private var fontPage = 0
     private var morePage = 0
     private var ink: Ink? = null
@@ -69,14 +70,23 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         tocPage = -1
         rangePick = false
         fontMenu = false
+        fontDrop = false
         fitHeight()
         invalidate()
     }
 
-    /** Mục lục takes the whole screen; the other tabs the lower part. */
+    /**
+     * Mục lục takes the whole screen; the other tabs the lower part. 5.2.6: the menu opens in two steps: first only
+     * the bar of tabs (tab −1), then the tab chosen.
+     */
+    private fun barHeight(): Int = Math.round(BAR * Ink(context, resources.displayMetrics.widthPixels).u)
     private fun fitHeight() {
         val lp = layoutParams ?: return
-        val want = if (tab == 0 || normalHeight <= 0) android.view.ViewGroup.LayoutParams.MATCH_PARENT else normalHeight
+        val want = when {
+            tab < 0 && normalHeight > 0 -> barHeight()
+            tab == 0 || normalHeight <= 0 -> android.view.ViewGroup.LayoutParams.MATCH_PARENT
+            else -> normalHeight
+        }
         if (normalHeight > 0 && lp.height != want) {
             lp.height = want
             layoutParams = lp
@@ -99,7 +109,10 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         val m = Ink.MARGIN * u
 
         var y = 12 * u
-        if (tab == 0) {
+        if (tab < 0) {
+            // Only the bar: no progress line, no panel.
+            track = RectF()
+        } else if (tab == 0) {
             // Mục lục over the whole screen: its own heading with Đóng, no progress line.
             track = RectF()
             y += 6 * u
@@ -154,10 +167,19 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
                 continue
             }
             hits.add(slot) {
-                if (tab != i) {
+                if (tab == i) {
+                    // The open tab again: back to the bar alone.
+                    tab = -1
+                    fontMenu = false
+                    fontDrop = false
+                    rangePick = false
+                    fitHeight()
+                    invalidate()
+                } else {
                     tab = i
                     morePage = 0
                     fontMenu = false
+                    fontDrop = false
                     rangePick = false
                     fitHeight()
                     invalidate()
@@ -166,6 +188,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
         }
 
         // The panel.
+        if (tab < 0) return
         val panel = RectF(m, y, w - m, tabTop - 18 * u)
         when (tab) {
             0 -> contents(c, k, panel)
@@ -265,27 +288,57 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             return
         }
         val r = rows(k, panel, 3)
-        // 5.2.3: Font and Cỡ chữ share the first row. Font: the name in a box that drops the list down; adding a
-        // font is the list's last line (5.2.2).
-        val (fr, sr) = halves(k, r[0])
-        val lw = 70 * u
-        k.text(c, "Font", fr.left, fr.centerY() - k.lineH(label(k)) / 2, label(k))
-        val box = RectF(fr.left + lw, fr.top, fr.right, fr.bottom)
-        val name = fonts.firstOrNull { it.first == Store.fontFamily }?.second ?: Store.fontFamily
-        k.button(c, box, "$name  ▾", whole("$name  ▾", box.width() - 24 * u, k.smallBold))
-        hits.add(box) {
+        // 5.2.6: Font on a row of its own: the two fonts chosen last, one tap each (the current one black), «Tất cả»
+        // for the whole list (adding a font is its last line) and «▾» for a short list dropped under the row.
+        // Cỡ chữ and Độ đậm side by side below.
+        val lw = labelW(k)
+        k.text(c, "Font", r[0].left, r[0].centerY() - k.lineH(label(k)) / 2, label(k))
+        val ids = fonts.map { it.first }
+        val quick = (BookCss.recentFonts() + Store.fontFamily + ids).filter { it in ids }.distinct().take(BookCss.RECENT)
+        val gap = 8 * u
+        val dropW = 56 * u
+        val allW = 96 * u
+        val drop = RectF(r[0].right - dropW, r[0].top, r[0].right, r[0].bottom)
+        val all = RectF(drop.left - gap - allW, r[0].top, drop.left - gap, r[0].bottom)
+        val cw = (all.left - gap - (r[0].left + lw) - (quick.size - 1) * gap) / quick.size.coerceAtLeast(1)
+        for ((i, id) in quick.withIndex()) {
+            val x = r[0].left + lw + i * (cw + gap)
+            val chip = RectF(x, r[0].top, x + cw, r[0].bottom)
+            val on = id == Store.fontFamily
+            val name = fonts.first { it.first == id }.second
+            k.button(c, chip, name, whole(name, cw - 16 * u, if (on) k.smallBold else k.small), selected = on)
+            hits.add(chip) { if (!on) chooseFont(id) }
+        }
+        k.button(c, all, "Tất cả", whole("Tất cả", allW - 14 * u, k.smallBold))
+        hits.add(all) {
             fontMenu = true
+            fontDrop = false
             fontPage = 0
             invalidate()
         }
+        k.button(c, drop, if (fontDrop) "▴" else "▾", glyph(k), selected = fontDrop)
+        hits.add(drop) {
+            fontDrop = !fontDrop
+            invalidate()
+        }
+        val (sr, wr) = halves(k, r[1])
+        val hl = 100 * u
+        val hb = 46 * u
         stepper(c, k, sr, "Cỡ chữ", pct(Store.fontSize), { d ->
             Store.fontSize = step(Store.fontSize, d, 0.05, 0.5, 3.0)
             host.applyPrefs(false)
         }, {
             Store.fontSize = 1.0
             host.applyPrefs(false)
-        }, lw = 88 * u, bw = 60 * u)
-        levels(c, k, r[1])
+        }, hl, hb)
+        val weigh = { n: Int ->
+            val to = n.coerceIn(1, BookCss.LEVELS)
+            if (to != BookCss.level()) {
+                BookCss.setLevel(to)
+                host.applyPrefs(BookCss.weightNeedsRebuild())
+            }
+        }
+        stepper(c, k, wr, "Độ đậm", "${BookCss.level()}/${BookCss.LEVELS}", { d -> weigh(BookCss.level() + d) }, { weigh(3) }, hl, hb)
         // 5.1.3: smoothing, Nhẹ or Mạnh; the pages are built again with the new filter.
         choices(c, k, r[2], "Khử răng cưa", Ink.AA_NAMES, Store.khuRang) {
             if (Store.khuRang != it) {
@@ -293,38 +346,48 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
                 host.applyPrefs(true)
             }
         }
+        if (fontDrop) fontDropDown(c, k, panel, r[0], fonts, quick)
     }
 
-    /** 5.2.2: Độ đậm as six numbered levels between ‹ and ›; the chosen one black with white figures. */
-    private fun levels(c: Canvas, k: Ink, r: RectF) {
+    /**
+     * 5.2.6: the ▾ list: the other fonts used lately, then the rest, as many as fit under the font row, drawn over
+     * the rows below. A tap outside it closes it.
+     */
+    private fun fontDropDown(c: Canvas, k: Ink, panel: RectF, row: RectF, fonts: List<Pair<String, String>>, shown: List<String>) {
         val u = k.u
-        val lw = labelW(k)
-        k.text(c, "Độ đậm", r.left, r.centerY() - k.lineH(label(k)) / 2, label(k))
-        val gap = 6 * u
-        val aw = 56 * u
-        val pick = { n: Int ->
-            if (n in 1..BookCss.LEVELS && n != BookCss.level()) {
-                BookCss.setLevel(n)
-                host.applyPrefs(BookCss.weightNeedsRebuild())
-            }
+        val ids = fonts.map { it.first }
+        val rest = (BookCss.recentFonts().filter { it in ids } + ids).distinct().filter { it !in shown }
+        val box = RectF(row.left + labelW(k), row.bottom + 6 * u, row.right, panel.bottom)
+        hits.add(panel) { fontDrop = false; invalidate() }
+        val rowH = 48 * u
+        val fit = ((box.height() - 8 * u) / rowH).toInt().coerceAtLeast(1)
+        val items = rest.take(fit)
+        if (items.isEmpty()) {
+            fontDrop = false
+            return
         }
-        val less = RectF(r.left + lw, r.top, r.left + lw + aw, r.bottom)
-        val more = RectF(r.right - aw, r.top, r.right, r.bottom)
-        k.button(c, less, "‹", glyph(k))
-        k.button(c, more, "›", glyph(k))
-        hits.add(less) { pick(BookCss.level() - 1); invalidate() }
-        hits.add(more) { pick(BookCss.level() + 1); invalidate() }
-        val n = BookCss.LEVELS
-        val left = less.right + gap
-        val bw = (more.left - gap - left - (n - 1) * gap) / n
-        for (i in 1..n) {
-            val b = RectF(left + (i - 1) * (bw + gap), r.top, left + (i - 1) * (bw + gap) + bw, r.bottom)
-            val on = i == BookCss.level()
-            // The chosen level black and 15% larger than the others.
-            if (on) b.inset(-b.width() * 0.075f, -b.height() * 0.075f)
-            k.button(c, b, "$i/$n", if (on) Paint(k.smallBold).apply { textSize *= 1.15f } else k.small, selected = on)
-            hits.add(b) { pick(i); invalidate() }
+        box.bottom = box.top + items.size * rowH + 8 * u
+        c.drawRect(box, k.white)
+        k.card(c, box)
+        var y = box.top + 4 * u
+        for (id in items) {
+            val r = RectF(box.left + 6 * u, y, box.right - 6 * u, y + rowH)
+            val name = fonts.first { it.first == id }.second
+            k.text(c, name, r.left + 12 * u, r.centerY() - k.lineH(k.small) / 2, whole(name, r.width() - 24 * u, k.small))
+            if (id != items.last()) c.drawRect(r.left, r.bottom - u, r.right, r.bottom, k.gray)
+            hits.add(r) { fontDrop = false; chooseFont(id) }
+            y += rowH
         }
+    }
+
+    /** 5.2.6: a font chosen (from the quick row or the list): noted among the recent ones. */
+    private fun chooseFont(id: String) {
+        val before = BookCss.shadowPx()
+        Store.fontFamily = id
+        BookCss.noteFont(id)
+        fontMenu = false
+        host.applyPrefs(BookCss.shadowPx() != before)
+        invalidate()
     }
 
     /** The fonts dropped down over the panel, a page at a time; the current one shaded. */
@@ -356,10 +419,7 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
             if (on) k.card(c, r, selected = true) else c.drawRect(r.left, r.bottom + 2 * u, r.right, r.bottom + 3 * u, k.gray)
             k.text(c, (if (on) "✓  " else "    ") + name, r.left + 14 * u, r.centerY() - k.lineH(k.small) / 2, if (on) k.smallBold else k.small)
             hits.add(r) {
-                val before = BookCss.shadowPx()
-                Store.fontFamily = id
-                fontMenu = false
-                host.applyPrefs(BookCss.shadowPx() != before)
+                chooseFont(id)
                 invalidate()
             }
             y += rowH
@@ -669,6 +729,8 @@ class ReaderSheet(context: Context, private val host: Host) : View(context) {
     }
 
     companion object {
+        /** 5.2.6: the height of the bar of tabs alone, in Ink units (the tabs, their rule, the margins). */
+        const val BAR = 92f
         const val TOC_PER_PAGE = 10
     }
 

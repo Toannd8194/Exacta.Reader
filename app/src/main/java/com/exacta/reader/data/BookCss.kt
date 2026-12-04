@@ -109,6 +109,27 @@ object BookCss {
 
     fun init(context: Context) {
         dir = File(context.filesDir, "fonts").apply { mkdirs() }
+        // 5.2.6: the folder to drop fonts into, made at once so the reader sees it on the device.
+        runCatching { File(Environment.getExternalStorageDirectory(), "ExactaReader/fonts").mkdirs() }
+        // 5.2.6: the fonts packed with the app (Literata, Alegreya, EB Garamond, Aleo, all SIL OFL) join the
+        // reader's own once; a family removed afterwards stays removed.
+        if (Store.bundledFonts < 1) runCatching {
+            for (name in context.assets.list("fonts/extra").orEmpty()) {
+                val target = File(dir, name)
+                if (!target.exists()) context.assets.open("fonts/extra/$name").use { i -> target.outputStream().use { i.copyTo(it) } }
+            }
+            Store.bundledFonts = 1
+            Store.touch()
+        }
+    }
+
+    /** 5.2.6: the fonts last chosen, most recent first (at most [RECENT]). */
+    const val RECENT = 2
+    fun recentFonts(): List<String> = Store.recentFonts.split('|').filter { it.isNotBlank() }
+
+    /** Notes a font as just chosen. */
+    fun noteFont(id: String) {
+        Store.recentFonts = (listOf(id) + recentFonts().filter { it != id }).take(8).joinToString("|")
     }
 
     /** Copies new TTF/OTF files from ExactaReader/fonts on the storage; returns how many. */

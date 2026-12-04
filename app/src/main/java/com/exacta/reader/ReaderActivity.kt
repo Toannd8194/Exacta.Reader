@@ -568,8 +568,8 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
     // --- Bars ---------------------------------------------------------------------------------
 
     private fun showBars() {
-        // The menu opens on Khác, whatever tab was used last.
-        sheet.tab = 3
+        // 5.2.6: the menu opens in two steps: the bar of tabs alone, then the tab tapped.
+        sheet.tab = -1
         sheet.opened()
         // 3.6: no bar with the title over the page; the header line already shows it.
         sheet.visibility = View.VISIBLE
@@ -749,6 +749,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
             }
             // The new @font-face lives in the chapters' CSS: open the page again with it.
             Store.fontFamily = BookCss.userFonts().firstOrNull { f -> f.files.any { it.first.name == name } }?.family ?: Store.fontFamily
+            BookCss.noteFont(Store.fontFamily)
             Store.touch()
             publication?.let { buildNavigator(it, lastLocator) }
             sheet.invalidate()

@@ -827,7 +827,7 @@ class ScreensTest {
             override fun openToc(index: Int) {}
             override fun applyPrefs(rebuild: Boolean) {}
             override fun go(where: String) {}
-            override fun fonts() = listOf("Bitter" to "Bitter", "Original" to "Font gốc của sách")
+            override fun fonts() = listOf("Bitter" to "Bitter", "Original" to "Font gốc của sách", "Literata" to "Literata", "Alegreya" to "Alegreya", "EB Garamond" to "EB Garamond", "Aleo" to "Aleo")
             override fun addFont() {}
             override fun refreshScreen() {}
             override fun close() {}
@@ -847,5 +847,21 @@ class ScreensTest {
             sheet.draw(c)
             File(out, "sheet_$t.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
+        // 5.2.6: the first step of the menu, the bar of tabs alone.
+        val bar = ReaderSheet(a, host).apply { tab = -1 }
+        val bh = Math.round(ReaderSheet.BAR * com.exacta.reader.ui.Ink(a, w).u)
+        bar.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(bh, View.MeasureSpec.EXACTLY))
+        bar.layout(0, 0, w, bh)
+        val bb = Bitmap.createBitmap(w, bh, Bitmap.Config.ARGB_8888)
+        Canvas(bb).also { it.drawColor(Color.WHITE); bar.draw(it) }
+        File(out, "sheet_bar.png").outputStream().use { bb.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        // 5.2.6: the ▾ beside the two recent fonts, its short list open.
+        val drop = ReaderSheet(a, host).apply { tab = 1; fontDrop = true }
+        val dh = (h * 0.47f).toInt()
+        drop.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(dh, View.MeasureSpec.EXACTLY))
+        drop.layout(0, 0, w, dh)
+        val db = Bitmap.createBitmap(w, dh, Bitmap.Config.ARGB_8888)
+        Canvas(db).also { it.drawColor(Color.WHITE); drop.draw(it) }
+        File(out, "sheet_drop.png").outputStream().use { db.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }

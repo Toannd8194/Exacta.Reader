@@ -2,6 +2,20 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.2.5 · Thư Các Tự Chủ
+
+- **Gốc răng cưa trên iReader Neo 3**: tệp dò (`docs/do-eink.txt`) cho thấy firmware có API riêng `android.eink.api.EinkAPI`
+  giữ thiết lập chữ cho **từng ứng dụng**: khử răng cưa phông (`setPackageFontAntiAlias`), tô đậm (`setPackageFontBold`),
+  viền chữ (`setPackageTextStroke`), độ tương phản, chế độ làm tươi. Lớp vẽ của máy (`android.ireader.IreaderCanvas`) áp
+  các thiết lập ấy vào mọi app nó không quen, nên cùng một APK mà điện thoại mịn, iReader răng cưa.
+- Nay khi mở app và mỗi lần vào sách, gác sách tự xin cho chính mình: **bật khử răng cưa, bỏ tô đậm, bỏ viền chữ** (cả
+  bản theo tên gói lẫn bản cho app đang mở). Làm tươi trang dùng `EinkMode.setPostMode` nếu máy có hằng GC16/GL16. Đặt
+  Làm tươi mực về Mặc định thì thôi không xin nữa.
+- Màn **Dò màn e-ink** thêm mục iReader: thiết lập của app trước và sau khi xin, kết quả từng lệnh, các hằng số chế độ
+  làm tươi; bản đầy đủ vẫn ở `ExactaReader/do-eink.txt`.
+- Menu đọc sách: tên các tinh chỉnh to hơn giá trị một chút; Độ đậm hiện **1/5 … 5/5**.
+- versionCode 925.
+
 ## Bản 5.2.4 · Nhất Thể Văn Phong
 
 - **Menu đọc sách một thang chữ**: mọi nhãn (Font, Cỡ chữ, Độ đậm, Giãn dòng…) chữ thường; mọi giá trị, lựa chọn, nút
