@@ -2,6 +2,26 @@
 
 *Tiên Thư Các (tên cũ đến bản 4.3: Vạn Quyển Tiên Đồ). Mọi bản trước bản hiện tại, mới nhất trước. Bản cài của chúng nằm trong `luu-tru/apk/<đời>.x/`, cẩm nang trong `luu-tru/cam-nang/`, ảnh màn hình cũ trong `luu-tru/anh/`.*
 
+## Bản 5.1 · Huyền Mặc Thanh Văn
+
+Bản tu bổ cho mực và trang: chữ đen sâu, sắc hơn trên e-ink, lật trang không trượt, đọc chữ dài theo trang.
+
+- **Đánh số lại phiên bản** cho đúng thứ bậc, hết đoạn nhảy cóc: các bản sau 4.4.1 nay là 4.5, 4.5.1, 4.5.2 và 5.0
+  (bản cài đổi tên theo, trong `luu-tru/apk/`). versionCode vẫn tăng dần nên cài đè được.
+- **Độ đen** (Cài đặt › Giao diện, mặc định Sâu nhất): mọi màn, cả trang sách, đi qua một đường cong tương phản, kéo nét
+  xám (mép chữ, chữ phụ) về đen; nền trắng giữ trắng. Bốn mức: Tắt, Nhẹ, Đậm, Sâu nhất. Chữ trong sách đen tuyền
+  (Readium mặc định #121212); chữ phụ của giao diện đậm hơn; chữ giao diện vẽ với hinting và vị trí subpixel cho nét sắc.
+- **Lật trang không trượt**: vuốt ngang trong trang sách giờ nhảy trang như chạm, không còn hiệu ứng trượt để lại bóng
+  mờ. Vuốt trái là trang sau. Nhấn giữ rồi kéo vẫn để chọn chữ.
+- **Icon menu đọc sách** thành nét đơn đen (Mục lục, Chữ, Trang, Khác, Home, Thư viện, Bế quan, Làm sạch), không còn pixel.
+- **Popup** chữ to hơn: lời 21sp, tiêu đề 24sp.
+- **Cài đặt › Thông tin**: bỏ Nhật ký lỗi và dòng lỗi gần nhất (tệp nhật ký vẫn ghi như cũ); thêm đoạn giới thiệu Tiên
+  Thư Các dưới logo.
+- **Biên niên phát triển** viết lại thành một câu chuyện tám hồi (khoảng 1.400 chữ), đọc từng trang bằng ‹ Trước / Sau ›.
+- **Luật tu tiên** thành màn riêng lật trang thay cho popup cuộn, thêm luật Phi thăng và Lục Giới, Cửu Tiêu và các cõi,
+  Hỗn Độn và Khai Thiên.
+- versionCode 910.
+
 ## Bản 5.0 · Hỗn Độn Khai Thiên
 
 Phần ba, cũng là tận cùng con đường tu: sau Quy Nhất, cửa Hỗn Độn mở.

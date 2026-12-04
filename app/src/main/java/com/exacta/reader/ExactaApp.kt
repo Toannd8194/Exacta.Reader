@@ -31,16 +31,6 @@ class ExactaApp : Application() {
         publicationOpener = PublicationOpener(DefaultPublicationParser(this, httpClient, assetRetriever, pdfFactory = null))
         com.exacta.reader.data.Store.load(this)
         com.exacta.reader.data.BookCss.init(this)
-        // 5.1 Độ đen: every screen through the contrast curve, set again on each resume (the setting may change).
-        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
-            override fun onActivityResumed(a: android.app.Activity) = com.exacta.reader.ui.Ink.applyDepth(a.window)
-            override fun onActivityCreated(a: android.app.Activity, b: android.os.Bundle?) {}
-            override fun onActivityStarted(a: android.app.Activity) {}
-            override fun onActivityPaused(a: android.app.Activity) {}
-            override fun onActivityStopped(a: android.app.Activity) {}
-            override fun onActivitySaveInstanceState(a: android.app.Activity, b: android.os.Bundle) {}
-            override fun onActivityDestroyed(a: android.app.Activity) {}
-        })
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             log("CRASH " + error.stackTraceToString())

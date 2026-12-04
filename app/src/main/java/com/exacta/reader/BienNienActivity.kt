@@ -129,6 +129,8 @@ class BienNienActivity : PagedTextActivity() {
                 "Phần ba, tận cùng con đường: Hỗn Độn cửu trọng sau Quy Nhất, mỗi trọng một lần chứng đạo; Khai Thiên đặt tên thế giới, kỷ nguyên không hết. Bỏ hình tướng nhân vật."),
             Era("5.1", "Huyền Mặc Thanh Văn",
                 "Đánh số lại phiên bản cho đúng thứ bậc; độ đen sâu nhất, chữ sắc hơn trên e-ink; lật trang không trượt; icon menu đọc nét đơn; popup chữ to; Biên niên thành truyện."),
+            Era("5.1.1", "Thanh Văn Vô Xỉ",
+                "Bỏ làm dày nét; thêm Nét chữ Sắc: chữ không còn viền xám để màn e-ink rải chấm thành răng cưa, nét giữ nguyên độ dày."),
         )
     }
 }

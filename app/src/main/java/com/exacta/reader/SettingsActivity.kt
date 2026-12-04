@@ -73,10 +73,11 @@ class SettingsActivity : TabActivity() {
                         recreate()
                     }
                 },
-                Row("Độ đen", Ink.DEPTH_NAMES[Store.inkLevel.coerceIn(0, 3)] + " · kéo nét xám về đen cho chữ đậm, sắc trên e-ink") {
-                    choose("Độ đen", Ink.DEPTH_NAMES, Store.inkLevel) {
-                        Store.inkLevel = it
-                        Ink.applyDepth(window)
+                Row("Nét chữ", Ink.NET_NAMES[Store.netChu] + " · " + Ink.NET_NOTES[Store.netChu]) {
+                    choose("Nét chữ", Ink.NET_NAMES.mapIndexed { i, s -> "$s\n${Ink.NET_NOTES[i]}" }, Store.netChu) {
+                        Store.netChu = it
+                        Store.save()
+                        recreate()
                     }
                 },
                 Row("Câu nói trên Home", onOff(Store.showProverb) + " · một câu tục ngữ đổi mỗi lần về Home") {

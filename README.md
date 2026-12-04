@@ -6,7 +6,7 @@
 cảm ứng, không có phím lật trang), mang lối chơi tu tiên của Exacta.OS: đọc sách là tu luyện.
 Lõi đọc là Readium Kotlin Toolkit; giao diện vẽ riêng theo kiểu Exacta.OS, đen trắng, không hiệu ứng.
 
-Tải bản cài: [`dist/Tien-Thu-Cac-5.1.apk`](dist/Tien-Thu-Cac-5.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
+Tải bản cài: [`dist/Tien-Thu-Cac-5.1.1.apk`](dist/Tien-Thu-Cac-5.1.1.apk) (chép vào máy rồi cài; cài đè lên bản cũ được, dữ liệu giữ nguyên). `dist/` chỉ giữ bản hiện tại; bản cài của mọi bản cũ (từ 0.3) nằm trong `luu-tru/apk/<đời>.x/` (đến 4.3 tên `Van-Quyen-Tien-Do-<bản>.apk`).
 
 Cẩm nang tu tiên (PDF, đúng khổ màn iReader Neo 3, theo luật bản 2.8): [`luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf`](luu-tru/cam-nang/Van-Quyen-Tien-Do-2.8-Cam-nang.pdf).
 Gồm luật chơi, chiến lược cày (xếp lò, phá cảnh, tiêu linh thạch, gom 72 loại), thư viện công pháp, tâm pháp, thuật
@@ -28,25 +28,19 @@ Kế hoạch nâng cấp công pháp, tâm pháp, thuật pháp, Tàng Kinh Các
 
 Phần ba (5.0, tận cùng): Hỗn Độn cửu trọng sau Quy Nhất, Khai Thiên, kỷ nguyên vô tận; xem «Bản hiện tại» dưới đây.
 
-## Bản hiện tại · 5.1 · Huyền Mặc Thanh Văn
+## Bản hiện tại · 5.1.1 · Thanh Văn Vô Xỉ
 
-Bản tu bổ cho mực và trang: chữ đen sâu, sắc hơn trên e-ink, lật trang không trượt, đọc chữ dài theo trang.
+Sửa chữ răng cưa của 5.1. Ảnh chụp trên máy cho thấy quanh nét chữ của app có răng cưa đều đặn: viền xám khử răng cưa bị
+màn e-ink rải chấm (dither) khi hiển thị app ở chế độ nhanh, còn trình đọc mặc định thì không. Độ đen của 5.1 chỉ kéo viền
+ấy về tối, nên nét dày lên mà răng cưa vẫn còn.
 
-- **Đánh số lại phiên bản** cho đúng thứ bậc, hết đoạn nhảy cóc: các bản sau 4.4.1 nay là 4.5, 4.5.1, 4.5.2 và 5.0
-  (bản cài đổi tên theo, trong `luu-tru/apk/`). versionCode vẫn tăng dần nên cài đè được.
-- **Độ đen** (Cài đặt › Giao diện, mặc định Sâu nhất): mọi màn, cả trang sách, đi qua một đường cong tương phản, kéo nét
-  xám (mép chữ, chữ phụ) về đen; nền trắng giữ trắng. Bốn mức: Tắt, Nhẹ, Đậm, Sâu nhất. Chữ trong sách đen tuyền
-  (Readium mặc định #121212); chữ phụ của giao diện đậm hơn; chữ giao diện vẽ với hinting và vị trí subpixel cho nét sắc.
-- **Lật trang không trượt**: vuốt ngang trong trang sách giờ nhảy trang như chạm, không còn hiệu ứng trượt để lại bóng
-  mờ. Vuốt trái là trang sau. Nhấn giữ rồi kéo vẫn để chọn chữ.
-- **Icon menu đọc sách** thành nét đơn đen (Mục lục, Chữ, Trang, Khác, Home, Thư viện, Bế quan, Làm sạch), không còn pixel.
-- **Popup** chữ to hơn: lời 21sp, tiêu đề 24sp.
-- **Cài đặt › Thông tin**: bỏ Nhật ký lỗi và dòng lỗi gần nhất (tệp nhật ký vẫn ghi như cũ); thêm đoạn giới thiệu Tiên
-  Thư Các dưới logo.
-- **Biên niên phát triển** viết lại thành một câu chuyện tám hồi (khoảng 1.400 chữ), đọc từng trang bằng ‹ Trước / Sau ›.
-- **Luật tu tiên** thành màn riêng lật trang thay cho popup cuộn, thêm luật Phi thăng và Lục Giới, Cửu Tiêu và các cõi,
-  Hỗn Độn và Khai Thiên.
-- versionCode 910.
+- Bỏ **Độ đen** (đường cong kéo xám về đen trên mọi màn): nét chữ về đúng độ dày của font.
+- Thêm **Nét chữ** (Cài đặt › Giao diện), mặc định **Sắc**: chữ giao diện vẽ không viền xám; trang sách đi qua ngưỡng cắt
+  đúng nửa mực, mỗi điểm mép chữ hoặc là mực hoặc là giấy, không còn xám để màn hình rải chấm; nét không dày lên.
+  **Mượt** là khử răng cưa như thường, hợp khi máy hiển thị app ở chế độ rõ nét. Ảnh minh họa trong sách cũng thành
+  đen trắng ở chế độ Sắc.
+- Chữ sách vẫn đen tuyền như 5.1.
+- versionCode 911.
 
 ## Các phiên bản
 
@@ -101,6 +95,7 @@ Mỗi bản một danh hiệu riêng (cũng ở Cài đặt › Thông tin › B
 | 4.5.2 | Hiệp Khách Hành · Họa lại | Bốn hiệp khách vẽ lại thành chân dung nghiêng nhẹ, nét gấp đôi; đạo cụ sau lưng, bên vai |
 | 5.0 | Hỗn Độn Khai Thiên | Phần ba: Hỗn Độn cửu trọng, chứng đạo, Khai Thiên, kỷ nguyên vô tận; bỏ hình tướng nhân vật |
 | 5.1 | Huyền Mặc Thanh Văn | Độ đen sâu nhất, chữ sắc; lật trang không trượt; icon đọc nét đơn; popup chữ to; Biên niên thành truyện; Luật tu tiên lật trang |
+| 5.1.1 | Thanh Văn Vô Xỉ | Bỏ làm dày nét; Nét chữ Sắc (mặc định) bỏ viền xám để màn e-ink không làm răng cưa; Mượt như cũ |
 
 ## Build (Windows, dòng lệnh)
 

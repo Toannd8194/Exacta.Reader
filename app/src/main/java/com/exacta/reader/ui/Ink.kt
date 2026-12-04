@@ -30,7 +30,7 @@ class Ink(private val context: Context, width: Int) {
     private val title = ResourcesCompat.getFont(context, R.font.bitter_title) ?: Typeface.DEFAULT_BOLD
 
     // 5.1: subpixel positions and full hinting keep the stems of the letters on whole pixels: crisper on e-ink.
-    fun paint(size: Float, bold: Boolean = false, big: Boolean = false, color: Int = Color.BLACK) = Paint(TEXT_FLAGS).apply {
+    fun paint(size: Float, bold: Boolean = false, big: Boolean = false, color: Int = Color.BLACK) = Paint(textFlags()).apply {
         hinting = Paint.HINTING_ON
         typeface = if (big) title else if (bold) uiBold else ui
         textSize = size * u
@@ -492,7 +492,7 @@ class Ink(private val context: Context, width: Int) {
                 c.drawLine(X(0.34f), yy, X(0.9f), yy, p)
             }
             "font" -> {
-                val t = Paint(TEXT_FLAGS).apply { typeface = uiBold; color = Color.BLACK; textSize = s * 0.78f; textAlign = Paint.Align.CENTER }
+                val t = Paint(textFlags()).apply { typeface = uiBold; color = Color.BLACK; textSize = s * 0.78f; textAlign = Paint.Align.CENTER }
                 c.drawText("Aa", X(0.5f), Y(0.78f), t)
             }
             "page" -> {
@@ -713,20 +713,27 @@ class Ink(private val context: Context, width: Int) {
         val DARK = Color.rgb(60, 60, 60)
         const val TEXT_FLAGS = Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG
 
-        /** 5.1 Độ đen: how hard each level pulls the greys toward black (white stays white). */
-        val DEPTH = floatArrayOf(1f, 1.35f, 1.7f, 2.1f)
-        val DEPTH_NAMES = listOf("Tắt", "Nhẹ", "Đậm", "Sâu nhất")
+        val NET_NAMES = listOf("Mượt", "Sắc")
+        val NET_NOTES = listOf(
+            "khử răng cưa như thường, hợp chế độ hiển thị rõ nét",
+            "bỏ viền xám, e-ink hết răng cưa, nét không dày",
+        )
+        fun sharp() = com.exacta.reader.data.Store.netChu == 1
+
+        /** 5.1.1: text paints. Sắc draws glyphs without grey edge pixels; Mượt anti-aliases them. */
+        fun textFlags() = if (sharp()) Paint.SUBPIXEL_TEXT_FLAG else TEXT_FLAGS
 
         /**
-         * 5.1: the whole window (the reader's pages too) drawn through a contrast curve on a hardware layer:
-         * out = k·in − 255·(k − 1). The soft grey edges of the letters turn to ink, which the e-ink screen
-         * shows as solid black instead of a dithered grey: deeper and sharper.
+         * 5.1.1 Sắc for the book's pages: the reader's page view through a threshold at half ink
+         * (out = k·(in − 128) + 128). A letter's grey edge pixels, which an e-ink panel in a fast mode dithers into
+         * saw teeth, become either ink or paper; strokes keep their weight (the cut is at 50%, not toward black).
+         * Mượt takes the layer off.
          */
-        fun applyDepth(window: android.view.Window?) {
-            val v = window?.decorView ?: return
-            val k = DEPTH[com.exacta.reader.data.Store.inkLevel.coerceIn(0, DEPTH.size - 1)]
-            if (k <= 1f) { v.setLayerType(android.view.View.LAYER_TYPE_NONE, null); return }
-            val o = -255f * (k - 1f)
+        fun applySharp(v: android.view.View?) {
+            v ?: return
+            if (!sharp()) { v.setLayerType(android.view.View.LAYER_TYPE_NONE, null); return }
+            val k = 12f
+            val o = 128f * (1f - k)
             val m = android.graphics.ColorMatrix(floatArrayOf(
                 k, 0f, 0f, 0f, o,
                 0f, k, 0f, 0f, o,

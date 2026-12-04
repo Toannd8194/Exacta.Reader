@@ -174,6 +174,7 @@ class ReaderActivity : AppCompatActivity(), ReaderSheet.Host {
         lastTick = lastInput
         sessionStart = lastInput
         ticker.postDelayed(tick, 20_000)
+        Ink.applySharp(container)  // 5.1.1 Nét chữ, for the book's pages
     }
 
     override fun onPause() {
